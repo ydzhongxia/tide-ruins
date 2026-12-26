@@ -1,0 +1,48 @@
+{
+  "name": "tide-ruins-desktop",
+  "version": "4.6.0",
+  "private": true,
+  "description": "潮汐遗迹 · Windows 离线桌面版",
+  "main": "main.js",
+  "author": "Jingjing",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.jingjing.tideruins",
+    "productName": "潮汐遗迹",
+    "copyright": "潮汐遗迹",
+    "directories": {
+      "output": "../../release/pc",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "app/index.html",
+      "app/version.json",
+      "build/icon.png"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "潮汐遗迹-PC版-${version}.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "潮汐遗迹-PC版-${version}.exe",
+      "requestExecutionLevel": "user",
+      "unpackDirName": "TideRuinsDesktop"
+    }
+  }
+}

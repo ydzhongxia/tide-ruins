@@ -1,0 +1,7 @@
+{
+    "platform":  "windows-x64",
+    "name":  "潮汐遗迹",
+    "version":  "4.6.0",
+    "bundledHtml":  "潮汐遗迹.html",
+    "sourceSha256":  "25bd699db8ca7dcc21be8f8b5c29835587aa42bb6c0cc5ad6164abbadf7da0b3"
+}

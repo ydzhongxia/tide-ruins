@@ -1,0 +1,16 @@
+{
+  "name": "tide-ruins-android",
+  "version": "4.6.0",
+  "private": true,
+  "description": "潮汐遗迹 · Android 离线版",
+  "scripts": {
+    "sync": "cap sync android",
+    "build:debug": "cd android && gradlew.bat assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.2.1",
+    "@capacitor/core": "9.2.1"
+  }
+}

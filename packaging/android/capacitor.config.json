@@ -1,0 +1,15 @@
+{
+  "appId": "com.jingjing.tideruins",
+  "appName": "潮汐遗迹",
+  "webDir": "www",
+  "backgroundColor": "#061922",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#061922"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "disable"
+    }
+  }
+}
