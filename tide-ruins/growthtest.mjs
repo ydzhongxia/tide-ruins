@@ -116,8 +116,8 @@ const gait = await evaluate(`new Promise(res=>{
   const x0=e.x;let samples=[],rockMax=-9,rockMin=9,hopMost=0,blendMax=0,n=0;const start=performance.now();
   const id=setInterval(()=>{const look=T.enemyGaitLook(e);blendMax=Math.max(blendMax,look.blend);rockMax=Math.max(rockMax,look.rock);rockMin=Math.min(rockMin,look.rock);hopMost=Math.min(hopMost,look.hop);
     if(n++%2===0)samples.push({phase:+look.phase.toFixed(3),blend:+look.blend.toFixed(3),rock:+look.rock.toFixed(3),hop:+look.hop.toFixed(2),lean:+(look.rock*180/Math.PI).toFixed(1),x:+e.x.toFixed(1)});
-    if(performance.now()-start>1200&&n>=48){clearInterval(id);res({x0,x1:+e.x.toFixed(1),moved:+(e.x-x0).toFixed(1),blendMax:+blendMax.toFixed(3),rockMax:+rockMax.toFixed(3),rockMin:+rockMin.toFixed(3),hopMost:+hopMost.toFixed(2),samples,hasFeet:'feet' in T.enemyGaitLook(e)})}
-  },24)
+    if(performance.now()-start>1800&&n>=80){clearInterval(id);res({x0,x1:+e.x.toFixed(1),moved:+(e.x-x0).toFixed(1),blendMax:+blendMax.toFixed(3),rockMax:+rockMax.toFixed(3),rockMin:+rockMin.toFixed(3),hopMost:+hopMost.toFixed(2),samples,hasFeet:'feet' in T.enemyGaitLook(e)})}
+  },16)
 })`)
 const distinctGait = new Set(gait.samples.map(s => [s.rock, s.hop].join('|'))).size
 check('自然运行时牡蛎真的在游近：位移 >25px，moveBlend 自动升到 0.8 以上', gait.moved > 25 && gait.blendMax > .8, { fromX: gait.x0, toX: gait.x1, moved: gait.moved, blendMax: gait.blendMax })

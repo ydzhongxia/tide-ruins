@@ -156,7 +156,8 @@ try {
   await clickSel('.map-choice'); await sleep(350)
   s = await ev(`({scene:__tide.state.scene,pending:__tide.state.map.pending,hp:__tide.player.hp,cleared:__tide.state.map.nodes[${staged.target}].cleared,log:__tide.state.map.log[0]})`)
   check('warm coral spring heals 40% and clears the rest node', s.scene === 'map' && !s.pending && s.cleared && s.hp > restHp0 + 20 && s.log.includes('回复'), JSON.stringify({hp0:restHp0,...s}))
-  staged = await stageNode('rest', true); up0 = await upCount()
+  // 第一处泉眼已用过，这里取当前仍空闲的第一处即可；潮图随机布局不保证还剩两处未访问泉眼。
+  staged = await stageNode('rest'); up0 = await upCount()
   await chartNode(staged.target)
   await waitFor(`__tide.state.scene==='map' && __tide.state.map.pending?.kind==='rest'`, 1800)
   await clickSel('[data-map-choice="1"]')

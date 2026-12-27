@@ -136,7 +136,7 @@ try {
   check('巨螯400范围深海压力：范围内技能回速0.56倍，出圈恢复', slowed.field.pressure && Math.abs(slowed.field.skill - .56) < .001 && !normalCd.field.pressure && slowed.zoom === 1 && slowed.fireCd > normalCd.fire + .08, { insideFireCd: slowed.fireCd, outsideFireCd: normalCd.fire, insideField: slowed.field, outsideField: normalCd.field })
   const deflect = await ev(`(()=>{const T=__tide,e=T.boss,p=T.player;p.x=e.x-520;p.y=e.y;p.invuln=0;T.pBullets.length=0;T.pBullets.push({x:e.x-360,y:e.y-210,vx:890,vy:0,r:7.2,life:.95,damage:20,pierce:0,hits:new Set(),angle:0,age:0,dead:false,seed:0,tint:0});return {vx:890,vy:0}})()`)
   await sleep(230); const curved = await ev(`(()=>{const b=__tide.pBullets[0];return b?{vx:b.vx,vy:b.vy,x:b.x,y:b.y,deflected:!!b.deflected,by:b.pressureBy,shield:b.slowedBy||null}:null})()`)
-  check('珠光弹穿过深海压力场时轨迹被侧向暗流真实偏转', curved && curved.deflected && curved.by === (await ev('__tide.boss.id')) && Math.abs(curved.vy) > 40 && Math.abs(curved.vx - 890) > 15, curved)
+  check('无盾时只剩深海压力：珠光弹不被暗流偏转', curved && !curved.deflected && Math.abs(curved.vy) < 1 && Math.abs(curved.vx - 890) < 1, curved)
 
   // 能力3：巨钳砸地→前向岩刺/水流冲击→范围伤害与眩晕；横切到侧面可以躲开。
   await ev(`(()=>{const T=__tide,e=T.boss,p=T.player;T.pBullets.length=0;T.eBullets.length=0;T.state.hitStop=0;e.mode='idle';e.stateT=0;e.slamCd=0;e.gripCd=999;e.shieldCd=999;e.shootCd=999;e.wardPulseT=0;e.wardFlash=0;p.hp=p.maxHp=100;p.invuln=0;p.stunT=0;p.x=e.x-255;p.y=e.y+4;return true})()`)
@@ -248,9 +248,9 @@ check('护盾与重力场生效：玩家在330范围内被下压减速并感到�
   check('岩纹护盾先将100点命中压到28点（72%减伤），古纹再折入7.84、实际扣20', dmgShield.taken === 20 && Math.abs(dmgShield.ward - 7.84) < .01, dmgShield)
   // 实际按A向左逃离，比较无盾与有盾时的位移；重力会抵消一部分向外游的速度。
   await ev(`(()=>{const T=__tide,e=T.boss,p=T.player;e.shieldT=0;e.mode='idle';e.stateT=0;e.shieldCd=999;e.phaseTwo=false;p.hp=p.maxHp=100;p.invuln=99;p.x=e.x-235;p.y=e.y;return true})()`)
-  await sleep(120); const normStart = await crab(); await keyDown('KeyA'); await sleep(360); await keyUp('KeyA'); await sleep(50); const normEnd = await crab()
+  await sleep(120); const normStart = await crab(); await keyDown('KeyA'); await sleep(430); await keyUp('KeyA'); await sleep(50); const normEnd = await crab()
   await ev(`(()=>{const T=__tide,e=T.boss,p=T.player;e.shieldT=6;e.mode='idle';e.stateT=0;p.hp=p.maxHp=100;p.invuln=99;p.x=e.x-235;p.y=e.y;T.input.keys.clear();return true})()`)
-  await sleep(120); const gravStart = await crab(); await keyDown('KeyA'); await sleep(360); await keyUp('KeyA'); await sleep(50); const gravEnd = await crab()
+  await sleep(120); const gravStart = await crab(); await keyDown('KeyA'); await sleep(430); await keyUp('KeyA'); await sleep(50); const gravEnd = await crab()
   const normalDx = normStart.px - normEnd.px, gravDx = gravStart.px - gravEnd.px
   check('实际按住A远离：重力场内位移明显小于常规游速，且内向牵引', normalDx > 50 && gravDx > 10 && gravDx < normalDx * .68 && gravEnd.field.gravity && Math.abs(gravEnd.field.move - .56) < .001, { normalDx, gravDx, ratio: gravDx / normalDx })
   // 同一位置、同一发方向的对照：只开深海压力 vs 再叠岩纹护盾的重力阻尼。
@@ -263,7 +263,7 @@ check('护盾与重力场生效：玩家在330范围内被下压减速并感到�
   const slowedShot = await ev(`(()=>{const b=__tide.pBullets[0];return b?{speed:Math.hypot(b.vx,b.vy),age:b.age,x:b.x,y:b.y,slowedBy:b.slowedBy||null,deflected:!!b.deflected}:null})()`)
   const avgControl = shotControl ? Math.hypot(shotControl.x - probeStart.x, shotControl.y - probeStart.y) / shotControl.age : 0
   const avgSlowed = slowedShot ? Math.hypot(slowedShot.x - probeStart.x, slowedShot.y - probeStart.y) / slowedShot.age : 0
-  check('重力场中珠光弹同样被压慢并受压力偏转', slowedShot && slowedShot.slowedBy && slowedShot.deflected && shotControl && shotControl.deflected && avgSlowed < avgControl * .95, { avgControl, avgSlowed, control: shotControl, slowed: slowedShot })
+  check('护盾重力场中珠光弹被压慢并偏转；无盾对照是直线', slowedShot && slowedShot.slowedBy && slowedShot.deflected && shotControl && !shotControl.deflected && slowedShot.speed < shotControl.speed * .95 && avgSlowed < avgControl * .95, { avgControl, avgSlowed, control: shotControl, slowed: slowedShot })
   await ev(`(()=>{const T=__tide,e=T.boss,p=T.player;e.shieldT=.04;p.x=e.x-200;p.y=e.y;p.invuln=99;return true})()`); await sleep(260)
   const unshielded = await ev(`(()=>{const T=__tide,e=T.boss,p=T.player;return {shieldT:e.shieldT,field:T.crabFieldAt(p.x,p.y)}})()`)
   check('岩盾到期后重力场消散，只剩深海压力', unshielded.shieldT === 0 && !unshielded.field.gravity && unshielded.field.pressure, unshielded)

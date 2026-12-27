@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const read = name => readFileSync(join(here, name), 'utf8');
 let html = read('index.html');
 
- for (const src of ['assets/character-art.js', 'assets/oyster-art.js', 'assets/shrimp-art.js', 'assets/angler-art.js', 'assets/jelly-art.js', 'assets/crab-art.js', 'assets/crab-legs-art.js', 'assets/crab-shield-art.js', 'assets/crab-roar-art.js', 'assets/crab-slam-art.js', 'assets/abyss-bgm-art.js', 'assets/abyss-map-art.js', 'assets/abyss-decor-art.js', 'game.js']) {
+ for (const src of ['assets/character-art.js', 'assets/oyster-art.js', 'assets/shrimp-art.js', 'assets/angler-art.js', 'assets/jelly-art.js', 'assets/crab-art.js', 'assets/crab-legs-art.js', 'assets/crab-shield-art.js', 'assets/crab-roar-art.js', 'assets/crab-slam-art.js', 'assets/abyss-bgm-art.js', 'assets/abyss-map-art.js', 'assets/abyss-decor-art.js', 'assets/card-frames-art.js', 'game.js']) {
   const tag = `<script src="${src}"></script>`;
   if (!html.includes(tag)) throw new Error(`missing script tag: ${tag}`);
   const code = read(src).replace(/^\uFEFF/, '');
@@ -48,7 +48,7 @@ labHtml = labHtml.replace('</head>', () => `<style>\n${style}\n</style>\n</head>
 const bootLab = `<script>\nwindow.__TIDE_LAB__ = ${JSON.stringify({ version: '1.0', mainHash: sha256, mainBytes: bytes.length })};\n${read('lab-preload.js').replace(/^\uFEFF/, '')}\n</script>`;
 if (!labHtml.includes('<script src="assets/character-art.js"></script>')) throw new Error('lab: missing asset entry for preload');
 labHtml = labHtml.replace('<script src="assets/character-art.js"></script>', () => `${bootLab}\n<script src="assets/character-art.js"></script>`);
- for (const src of ['assets/character-art.js', 'assets/oyster-art.js', 'assets/shrimp-art.js', 'assets/angler-art.js', 'assets/jelly-art.js', 'assets/crab-art.js', 'assets/crab-legs-art.js', 'assets/crab-shield-art.js', 'assets/crab-roar-art.js', 'assets/crab-slam-art.js', 'assets/abyss-bgm-art.js', 'assets/abyss-map-art.js', 'assets/abyss-decor-art.js', 'game.js']) {
+ for (const src of ['assets/character-art.js', 'assets/oyster-art.js', 'assets/shrimp-art.js', 'assets/angler-art.js', 'assets/jelly-art.js', 'assets/crab-art.js', 'assets/crab-legs-art.js', 'assets/crab-shield-art.js', 'assets/crab-roar-art.js', 'assets/crab-slam-art.js', 'assets/abyss-bgm-art.js', 'assets/abyss-map-art.js', 'assets/abyss-decor-art.js', 'assets/card-frames-art.js', 'game.js']) {
   labHtml = inline(labHtml, src);
 }
 const labCode = read('lab.js').replace(/^\uFEFF/, '');

@@ -62,7 +62,7 @@ async function snapshot() {
     return {scene:s.scene,mode:s.mode,depth:s.depth,hp:p.hp,maxHp:p.maxHp,x:p.x,y:p.y,weapon:p.weapon,runTime:s.runTime,kills:s.kills,battles:s.battles,
       owned:p.upgrades?Object.values(p.upgrades).reduce((a,b)=>a+(Number(b)||0),0):0,dashCd:p.dashCd,fireCd:p.fireCd,dashTime:p.dashTime,invuln:p.invuln,
       mouseDown:T.input.mouseDown,paused:s.paused,divePaused:s.divePaused,keys:[...T.input.keys],
-      sonar:d?.sonar,guards:d?.sites.filter(x=>x.kind==='guard').map(g=>({id:g.id,cleared:g.cleared,revealed:g.revealed})),
+      sonar:d?.sonar,guards:d?.sites.filter(x=>x.kind==='guard'||x.kind==='elite').map(g=>({id:g.id,kind:g.kind,cleared:g.cleared,revealed:g.revealed})),
       exit:d?.sites.find(x=>x.kind==='exit')?{x:d.sites.find(x=>x.kind==='exit').x,y:d.sites.find(x=>x.kind==='exit').y}:null,
       relic:d?.sites.filter(x=>x.kind==='relic').map(g=>({id:g.id,x:g.x,y:g.y,cleared:g.cleared})),
       bossDefeated:d?.bossDefeated,clearing:s.clearing,bullets:T.pBullets?.length||0,
@@ -83,6 +83,7 @@ async function chooseReward() {
 }
 try {
   await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable')
+  await send('Emulation.setDeviceMetricsOverride', { width: 1600, height: 1000, deviceScaleFactor: 1, mobile: false })
   await send('Page.navigate', { url: pathToFileURL(target).href }); await sleep(900); await send('Page.bringToFront')
   await ev('localStorage.clear()'); await send('Page.reload', { ignoreCache: true }); await sleep(800)
   if (!await waitFor(`!!window.__tide && __tide.state.scene==='menu' && __tide.artReady && __tide.oysterArtReady`, 9000)) throw new Error('menu/art not ready')
@@ -111,16 +112,16 @@ try {
     phase = 'dive'; maxAwake = Math.max(maxAwake, s.alive); maxBullets = Math.max(maxBullets, s.bullets)
     if (s.depth !== lastDepth) { timeline.push({ at: s.runTime, event: 'descend', from: lastDepth, to: s.depth }); lastDepth = s.depth; lastSonar = 0; orbit *= -1 }
     // 真实 F：只在已经有一小群醒着时偶尔用，作为战术探知，避免一开始就唤醒整张地图。
-    if (s.sonar > 0 && s.alive >= 1 && s.alive <= 6 && Date.now() - lastSonar > 9000 && sonarUsed < 4) {
+    if (!process.env.TIDE_PLAY_NO_SONAR && s.sonar > 0 && s.alive >= 1 && s.alive <= 6 && Date.now() - lastSonar > 9000 && sonarUsed < 4) {
       const [key, vk] = KEYS.KeyF; await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', code: 'KeyF', key, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); await sleep(45); await keyUp('KeyF')
       sonarUsed++; lastSonar = Date.now(); timeline.push({ at: s.runTime, event: 'sonar', depth: s.depth, left: s.sonar - 1, awakeBefore: s.alive })
     }
     // 真实 Space：清醒接战时每约 1.25 秒用一次闪避，让角色确实用过位移和无敌帧。
-    if (s.alive > 0 && Date.now() - lastDash > 1250) {
+    if (s.alive > 0 && s.foes.some(e => e.aggro && Math.hypot(e.x-s.x,e.y-s.y) < 175) && Date.now() - lastDash > 1700) {
       const [key, vk] = KEYS.Space; await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', code: 'Space', key, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }); await sleep(42); await keyUp('Space')
       dashUsed++; lastDash = Date.now()
     }
-    const guards = s.guards || []; const exitReady = s.exit && guards.every(g => g.cleared)
+    const guards = s.guards || []; const exitReady = s.exit && guards.some(g => g.cleared)
     let target = null
     if (s.alive > 0) {
       target = s.foes.filter(e => e.aggro).sort((a, b) => Math.hypot(a.x - s.x, a.y - s.y) - Math.hypot(b.x - s.x, b.y - s.y))[0]

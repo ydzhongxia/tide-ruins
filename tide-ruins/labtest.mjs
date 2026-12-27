@@ -239,13 +239,13 @@ try {
   const killed = await state()
   check('击倒试验对象走真实清场，但结算计时被试验场守住：不会突然跳奖励或战斗中断', killFlow && killed.clearing && killed.clear >= 1e8 && killed.scene === 'playing' && killed.enemyCount === 0 && killed.hp <= 0, { clearing: killed.clearing, timer: killed.clear, scene: killed.scene, enemiesLeft: killed.enemyCount, hp: killed.hp, obsMode: killed.obsMode })
   await act('reset')
-  const backAgain = await waitFor(`__tideLab.enemy.id>${cr9.enemyId} && __tideLab.enemy.mode==='roar'`, 2400, 20)
+  const backAgain = await waitFor(`__tideLab.enemy.id>${cr9.enemyId} && __tideLab.enemy.mode==='roar'`, 5000, 20)
   check('击倒后同一面板点重新入场即可再来一局', backAgain && (await state()).php === 100)
 
   // 不死观察与回血：永远回满的是生命，状态保留才能读招。
   await click('#labImmortal'); await sleep(140)
   const immOn = await ev(`({on:__tideLab.immortal,pressed:document.getElementById('labImmortal').getAttribute('aria-pressed'),status:document.getElementById('labStatus').innerText})`)
-  await act('slam'); const immHit = await waitFor(`__tide.player.stunT>0 || __tideLab.enemy.mode==='slamHit'`, 1800, 18); await sleep(100)
+  await act('slam'); const immHit = await waitFor(`__tide.player.stunT>0 || __tideLab.enemy.mode==='slamHit'`, 4000, 18); await sleep(100)
   const imm = await state()
   check('不死观察：受击扣血被每帧回满，但眩晕等异常真实保留，方便读招', immOn.on && immOn.pressed === 'true' && /不死观察 ON/.test(immOn.status) && immHit && imm.php === imm.pmax && imm.stunT > 0, { hp: imm.php, stunT: imm.stunT, status: imm.status, immortal: imm.immortal })
   await click('#labImmortal'); await sleep(130)

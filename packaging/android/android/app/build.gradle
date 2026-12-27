@@ -19,8 +19,8 @@ android {
     defaultConfig {
         applicationId "com.jingjing.tideruins"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 46
-        versionName "4.6.0"
+        versionCode 60
+        versionName "6.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
