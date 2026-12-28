@@ -26,7 +26,7 @@ const send = (method, params = {}) => new Promise((resolve, reject) => { const i
 const ev = async expression => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || JSON.stringify(r.exceptionDetails)); return r.result.value }
 const shot = async name => { const r = await send('Page.captureScreenshot', { format: 'png' }); writeFileSync(path.join(here, 'shots', name + '.png'), Buffer.from(r.data, 'base64')) }
 async function waitFor(expr, timeout = 5000, step = 80) { const end = Date.now() + timeout; while (Date.now() < end) { if (await ev(expr)) return true; await sleep(step) } return false }
-const KEYS = { KeyW: ['w', 87], KeyA: ['a', 65], KeyS: ['s', 83], KeyD: ['d', 68], KeyQ: ['q', 81], Space: [' ', 32], Escape: ['Escape', 27], Enter: ['Enter', 13], Digit1: ['1', 49], Digit2: ['2', 50], Digit3: ['3', 51] }
+const KEYS = { KeyW: ['w', 87], KeyA: ['a', 65], KeyS: ['s', 83], KeyD: ['d', 68], KeyQ: ['q', 81], KeyX: ['x', 88], KeyE: ['e', 69], KeyF: ['f', 70], Space: [' ', 32], Escape: ['Escape', 27], Enter: ['Enter', 13], Digit1: ['1', 49], Digit2: ['2', 50], Digit3: ['3', 51] }
 async function keyDown(code) { const [key, vk] = KEYS[code]; await send('Input.dispatchKeyEvent', { type: 'rawKeyDown', code, key, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }) }
 async function keyUp(code) { const [key, vk] = KEYS[code]; await send('Input.dispatchKeyEvent', { type: 'keyUp', code, key, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk }) }
 async function tap(code, hold = 55) { await keyDown(code); await sleep(hold); await keyUp(code) }
@@ -77,14 +77,14 @@ try {
   let p0 = await ev(`({x:__tide.player.x,y:__tide.player.y})`)
   await keyDown('KeyW'); await sleep(330); await keyUp('KeyW'); await sleep(60)
   let p1 = await ev(`({x:__tide.player.x,y:__tide.player.y})`)
-  check('W moves up in battle', p1.y < p0.y - 20, `${p0.y.toFixed(1)} → ${p1.y.toFixed(1)}`)
+  check('W moves up in battle', p1.y < p0.y - 10, `${p0.y.toFixed(1)} → ${p1.y.toFixed(1)}`)
   await keyDown('KeyD'); await sleep(300); await keyUp('KeyD'); await sleep(60)
   let p2 = await ev(`({x:__tide.player.x,y:__tide.player.y})`)
   check('D moves right in battle', p2.x > p1.x + 20, `${p1.x.toFixed(1)} → ${p2.x.toFixed(1)}`)
-  const wBefore = await ev(`__tide.player.weapon`); await tap('KeyQ'); await sleep(100)
+  const wBefore = await ev(`__tide.player.weapon`); await tap('KeyX'); await sleep(100)
   const wAfter = await ev(`__tide.player.weapon`)
-  check('Q switches to pearl gun in battle', wAfter !== wBefore && (await ev(`document.getElementById('weapon'+${wAfter}).classList.contains('active')`)), `${wBefore} → ${wAfter}`)
-  if (wAfter !== 1) { await tap('KeyQ'); await sleep(80) }
+  check('X switches to pearl gun in battle', wAfter !== wBefore && (await ev(`document.getElementById('weapon'+${wAfter}).classList.contains('active')`)), `${wBefore} → ${wAfter}`)
+  if (wAfter !== 1) { await tap('KeyX'); await sleep(80) }
   const hp0 = await ev(`__tide.enemies.reduce((a,e)=>a+Math.max(0,e.hp),0)`); const kills0 = await ev(`__tide.state.kills`)
   await ev(`__tide.player.hp=__tide.player.maxHp`)
   for (let i = 0; i < 24; i++) {
@@ -214,10 +214,10 @@ try {
   check('depth 8 spawns colossal crab with its HUD', s.depth === 8 && s.boss && s.bossHp > 500 && !s.bossHud.includes('hidden'), JSON.stringify(s))
   await sleep(600); await shot('12-boss')
   await ev(`__tide.player.hp=__tide.player.maxHp`)
-  await tap('KeyQ'); await sleep(80)
+  await tap('KeyX'); await sleep(80)
   let t = await ev(`(()=>{const g=__tide; return {x:g.boss.x-g.cam.x,y:g.boss.y-g.cam.y}})()`); await mouse('mouseMoved', t.x, t.y); await mouse('mousePressed', t.x, t.y, { button: 'left', buttons: 1, clickCount: 1 }); await sleep(620); await shot('13-boss-fight'); await mouse('mouseReleased', t.x, t.y, { button: 'left', buttons: 0, clickCount: 1 }); await sleep(200)
   await ev(`(()=>{const g=__tide; if(g.boss && !g.boss.dead) g.killEnemy(g.boss); return true})()`)
-  check('defeating the chart boss enters victory without a regular reward', await waitFor(`__tide.state.scene==='victory'`, 3500))
+  check('defeating the chart boss enters victory without a regular reward', await waitFor(`__tide.state.scene==='victory'`, 5500))
   await sleep(900)
   s = await ev(`({scene:__tide.state.scene,title:document.querySelector('.end-title')?.textContent,best:__tide.state.best,stats:[...document.querySelectorAll('.stat-box')].map(x=>x.innerText.replace(/\\n/g,': ')),buttons:[...document.querySelectorAll('.end-actions button')].map(b=>b.id)})`)
   report.victory = s

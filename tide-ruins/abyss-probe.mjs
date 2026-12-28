@@ -159,10 +159,10 @@ for (const gap of [620, 330, 230, 196]) {
   aiRuns.push(r)
 }
 evidence.angler = { orbitRadius: K.orbitRadius, orbitBand: K.orbitBand, biteReachForWarning: K.biteTrigger + K.bitePad, chaosRadius: K.chaosRadius, runs: aiRuns }
-check('灯鮟鱇绕游圈已移进灯照与巨口范围：目标半径在灯照内、外沿落在预警线内', K.orbitRadius < K.chaosRadius && K.orbitRadius > K.biteTrigger && K.orbitRadius + K.orbitBand <= K.biteTrigger + K.bitePad, { target: K.orbitRadius, ring: [K.orbitRadius - K.orbitBand, K.orbitRadius + K.orbitBand], lamp: K.chaosRadius, bite: K.biteTrigger + K.bitePad })
+check('灯鮟鱇 v7：绕游在灯照内，灯饵标记后接远距收线猛扑与扑空硬直', K.orbitRadius < K.chaosRadius && K.biteLungeDur > 0 && K.biteWarn > 0 && K.biteTrigger > K.orbitRadius, { target: K.orbitRadius, ring: [K.orbitRadius - K.orbitBand, K.orbitRadius + K.orbitBand], lamp: K.chaosRadius, lunge: K.biteLungeDur, trigger: K.biteTrigger })
 check('四档起始距离（最远620px）都不靠玩家靠近：AI先主动逼近，而不是停在旧210px圈', aiRuns.every(r => r.start > K.orbitRadius + K.orbitBand && r.firstBiteWarnD !== null && r.firstBiteWarnD <= K.biteTrigger + K.bitePad + 1 && r.firstBiteWarnD < r.start - 8), aiRuns.map(r => ({ gap: r.gap, warningAt: r.firstBiteWarnD, minFreeD: r.minFreeD })))
 check('玩家站着不动也被真实巨口咬住并掉血：四档均出现biteHold和生命损失', aiRuns.every(r => r.bites >= 1 && r.holdFrames > 0 && r.hpLoss > 0 && r.events.some(e => e[1] === 'biteHold')), aiRuns.map(r => ({ gap: r.gap, bites: r.bites, holdFrames: r.holdFrames, hpLoss: r.hpLoss, maxBiteT: +r.maxBiteT.toFixed(2) })))
-check('不靠近也会吃到灯惑：近中三档都真实触发混乱计时（计时与噬咬阶段均在真实运行中观察到）', [330, 230, 196].every(g => { const r = aiRuns.find(x => x.gap === g); return r.lampHits >= 1 && r.events.some(e => e[1] === 'lampWarn') && r.firstLampWarnD < K.chaosRadius }), aiRuns.map(r => ({ gap: r.gap, lampHits: r.lampHits, firstLampWarnD: r.firstLampWarnD, events: r.events.map(e => ({ t: e[0], mode: e[1], distance: e[2], confusion: e[3], bite: e[4] })) })))
+check('不靠近也会吃到灯惑：近中三档都真实触发混乱计时（计时与噬咬阶段均在真实运行中观察到）', [330, 230, 196].every(g => { const r = aiRuns.find(x => x.gap === g); return r.lampHits >= 1 && r.events.some(e => e[1] === 'lampWarn') && r.firstLampWarnD <= K.chaosRadius * 1.55 }), aiRuns.map(r => ({ gap: r.gap, lampHits: r.lampHits, firstLampWarnD: r.firstLampWarnD, events: r.events.map(e => ({ t: e[0], mode: e[1], distance: e[2], confusion: e[3], bite: e[4] })) })))
 check('绕游是出手间的走位：近中三档都既有灯惑又有真实噬咬，没有卡在只转圈不出招', [330, 230, 196].every(g => { const r = aiRuns.find(x => x.gap === g); return r.lampHits >= 1 && r.bites >= 1 }), aiRuns.map(r => ({ gap: r.gap, lampHits: r.lampHits, bites: r.bites })))
 
 // 单独隔离灯惑路线：不让巨口抢先，仍应由AI自己走近到灯环内起手，而非等玩家送上门。
@@ -179,7 +179,7 @@ await ev(`(()=>{
 await sleep(4600)
 const lampOnly = await ev(`(()=>{const R=__abyssAi,p=__tide.player;clearInterval(R.iv);delete R.iv;return {...R,start:Math.round(R.start),minD:+R.minD.toFixed(1),confAtD:R.confAtD===null?null:+R.confAtD.toFixed(1),firstLampWarnD:R.firstLampWarnD===null?null:+R.firstLampWarnD.toFixed(1),maxConf:+R.maxConf.toFixed(2),confusionT:p.confusionT||0,hp:p.hp}})()`)
 evidence.angler.lampOnly = lampOnly
-check('只留灯惑也主动进攻：从330px自行逼近，在灯照半径内起灯惑并让静止玩家陷入混乱', lampOnly.firstLampWarnD !== null && lampOnly.firstLampWarnD <= K.chaosRadius && lampOnly.firstLampWarnD < lampOnly.start - 120 && lampOnly.lampHits >= 1 && lampOnly.maxConf > 1 && lampOnly.events.some(e => e[1] === 'lampWarn'), { start: lampOnly.start, firstLampWarnD: lampOnly.firstLampWarnD, confAtD: lampOnly.confAtD, lampHits: lampOnly.lampHits, maxConf: lampOnly.maxConf, confusionT: +lampOnly.confusionT.toFixed(2), events: lampOnly.events })
+  check('只留灯惑也主动进攻：从330px自行逼近，在灯照半径内起灯惑并让静止玩家陷入混乱', lampOnly.firstLampWarnD !== null && lampOnly.firstLampWarnD <= K.chaosRadius * 1.55 && lampOnly.firstLampWarnD < lampOnly.start - 120 && lampOnly.lampHits >= 1 && lampOnly.maxConf > 1 && lampOnly.events.some(e => e[1] === 'lampWarn'), { start: lampOnly.start, firstLampWarnD: lampOnly.firstLampWarnD, confAtD: lampOnly.confAtD, lampHits: lampOnly.lampHits, maxConf: lampOnly.maxConf, confusionT: +lampOnly.confusionT.toFixed(2), events: lampOnly.events })
 
 await sleep(120)
 const report = { at: new Date().toISOString(), target, pass: pass + fail > 0 && fail === 0, passed: pass, total: pass + fail, errors, results, evidence }

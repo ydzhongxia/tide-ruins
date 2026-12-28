@@ -25,10 +25,11 @@ const TIDE_META_KEY = 'tideRuins.gunner.v1';
 
 const V6_HISTORY_KEY = 'tideRuins.history.v1';
 const V6_CHAPTERS = [
-  {n:1,name:'微光浅海',from:1,to:3,color:'#8cecff',theme:'潮印初鸣，气泡珊瑚与轻暗流；熟悉潮号手与潮穴。'},
-  {n:2,name:'沉船暗流',from:4,to:6,color:'#7fb4ff',theme:'沉船与黑市潜伏在暗流中，水母群与甲壳精锐守着旧日财宝。'},
-  {n:3,name:'热泉裂谷',from:7,to:9,color:'#ffb27e',theme:'热泉喷口与灼烧裂地遍布，敌群更密，走位压力陡增。'},
-  {n:4,name:'潮心王座',from:10,to:12,color:'#d8b5ff',theme:'无光深海、复合词缀精锐与号手大军，终局巨螯盘踞王座。'},
+  {n:1,name:'微光浅海',from:1,to:4,color:'#8cecff',theme:'潮印初鸣，气泡珊瑚与轻暗流；熟悉号手与旗手的伴游增益。'},
+  {n:2,name:'沉船暗流',from:5,to:8,color:'#7fb4ff',theme:'沉船与黑市潜伏在暗流中；礁甲龟、墨囊乌贼与早期电鳗登上海床。'},
+  {n:3,name:'热泉裂谷',from:9,to:12,color:'#ffb27e',theme:'热泉喷口与灼烧裂地遍布；噬星海星与雷纹电鳗成群出没。'},
+  {n:4,name:'无光回廊',from:13,to:16,color:'#c9a8ff',theme:'无光海沟里，刺尾鳐伏沙、潮岩藤壶架炮，藤壶卵与雷线封锁走位。'},
+  {n:5,name:'潮心王座',from:17,to:20,color:'#ffd18a',theme:'所有深海机制汇流于终章；每四层固定一位首领，第二十层决战潮心。'},
 ];
 const V6_AFFIX_DEFS = {
   '厚甲':{glyph:'甲',color:'#c7b9a0',kind:'通用',desc:'最大生命 +25%，体型略微增大。',counter:'用失衡、破绽与持续输出慢慢压。'},
@@ -73,26 +74,93 @@ const V6_TREE = {
     {id:'t_free',name:'老主顾',max:1,cost:38,desc:'核心：每层商船的第一次刷新免费。'}]},
 };
 const V6_ENEMY_CODEX = [
+  {id:'reefturtle',name:'礁甲龟',role:'重甲爬行',desc:'慢速逼近的礁壳海龟：会缩进壳里减伤，继续移动缓慢；架势打空会震碎礁壳，令它长时间露出软躯。',counter:'用近战重击或失衡牌先破壳，壳碎后的破绽期再灌伤害。'},
+  {id:'barnacle',name:'潮岩藤壶',role:'固定炮台',desc:'扎根在海床上的甲壳炮台，不移动；蓄力后朝玩家预判位置抛出延迟爆开的藤壶孢弹，地面有红色落点圈。',counter:'优先拆炮；看到落点圈立刻离开，不要贪刀。'},
+  {id:'thunderloach',name:'雷纹电鳗',role:'远程电击',desc:'蛇形游走的电鳗会停下游出直线雷纹，短暂预警后沿整条雷线释放电击；命中会让玩家短暂麻痹、移速下降。',counter:'看到雷纹就横向离开直线，不要沿雷线前后翻滚；靠近时它会后撤。'},
+  {id:'crownstar',name:'噬星海星',role:'再生棘刺',desc:'五腕海星动作迟缓，脱离受击三秒后会缓慢再生；受击或蓄力结束会朝四面迸射棘刺。',counter:'持续压制别让它回血，棘刺射完的硬直窗口再集火。'},
+  {id:'spinedray',name:'刺尾鳐',role:'伏沙刺客',desc:'鳐鱼会潜入沙下，让一圈暗影追踪玩家，随后从影中破沙而出造成范围伤害并甩出尾刺。',counter:'暗影圈缩紧时离开圈子；它破沙后的张口期防御较低。'},
+  {id:'inksquid',name:'墨囊乌贼',role:'致盲控制',desc:'乌贼保持中距离游走，喷出墨团后留下墨雾；墨雾中的玩家视野被遮挡并持续减速，墨弹命中也会致盲。',counter:'离开墨雾再对射，用喷潮清掉墨弹，贴近时它会喷墨后撤。'},
   {id:'oyster',name:'牡蛎卫兵',role:'重甲前卫',desc:'缓慢逼近，用长臂白鞭横扫前方走廊；甩鞭前有粉白警示。',counter:'向侧方闪避绕出鞭廊，保持距离或用近潮/弹丸压制。'},
   {id:'shrimp',name:'棘尾虾',role:'疾掠游击',desc:'冲去约 270px 再折返，两段斩击各有一次命中；起手竖戟预警。',counter:'斜向或反向闪开折返线，别沿直线后退。'},
-  {id:'jelly',name:'潮盈水母',role:'控制施法',desc:'漂浮吐泡，普通个体发一枚大泡，精锐扇射三连潮泡。',counter:'用喷潮清弹或侧移穿过泡隙，优先点杀精锐。'},
-  {id:'angler',name:'灯鮟鱇',role:'猎手精锐',desc:'灯饵致盲使弹丸偏转，近身钳咬需连点挣脱，否则流血。',counter:'灯亮时收火拉开，挣脱后迅速脱离咬合。'},
-  {id:'horner',name:'潮号手',role:'潮群核心',desc:'号手不只是标记：金色号螺会射出成排潮音弹；只要号手还在，清完一波普通潮群后就会吹号唤来下一波。失衡或眩晕会打断吹号。',counter:'先站稳躲开号螺扇射，再用失衡打断吹号，最后决定是留它唤出全额击杀还是斩首全额化解。'},
-  {id:'vice',name:'暗潮旗手',role:'精锐副手',desc:'披着暗蓝旗幡的近卫旗手，会用旗杆扇射潮弹并贴身护卫。主号手倒下后，旗手会接过号角补位成为新的潮号手。',counter:'精锐营地先处理旗手可防止补位；但它同样会在号手死后成为唤潮核心，优先控制再集火。'},
+  {id:'jelly',name:'潮盈水母',role:'控制施法',desc:'漂浮蓄力后放射一圈潮泡，并在脚下留下持续数秒的电场；蓄力时核心暴露，破防会打断电场。',counter:'看到放射环就绕外圈，别踩在青色电场里；优先点杀或失衡打断。'},
+  {id:'angler',name:'灯鮟鱇',role:'猎手精锐',desc:'灯饵标记使弹丸偏转，随后收线猛扑；扑空会硬直露出破绽，近身钳咬需连点挣脱。',counter:'看到金色预警线就侧移，让它扑空，再趁硬直集火。'},
+  {id:'horner',name:'潮号手',role:'攻击号令',desc:'金色号螺扇射潮音弹；只要号手未倒且未破防，周围 250 范围内的敌人攻击力提高 20%。破防或死亡会让攻击号令立即失效。',counter:'优先用失衡打断号手或先击杀号手，全队攻击加成会一起消失。'},
+  {id:'vice',name:'暗潮旗手',role:'疾行号令',desc:'旗杆扇射潮弹并贴身护卫；只要旗手未倒且未破防，周围 250 范围内的敌人移动速度提高 20%。主号手倒下后，旗手会接过号角补位。',counter:'先控制或击杀旗手解除速度光环，再处理号手与其余护卫。'},
   {id:'crab',name:'渊底巨螯',role:'关底首领',desc:'岩甲巨螯会怒吼、古纹反震、巨钳砸地、擒拿重摔，并以护盾和重力场压场。',counter:'护盾期避重力与偏弹，卸盾再输出；砸地走出红区，被夹时连点挣脱。'},
+  {id:'v7shark',name:'刃鲨',role:'溟刃首领',desc:'三段刃鳍的深海猎手：尾扇放射刃片、蓄力连续追踪冲刺、溟流漩涡拖拽绞杀，半血后红纹狂暴。',counter:'冲冲刺时横向闪开，等它停稳硬直再输出；被卷进漩涡时立刻朝外圈闪避。'},
+  {id:'reefturtle',name:'礁甲龟',role:'缩壳重甲',desc:'慢速逼近的礁甲龟会缩进硬壳，缩壳期间所受伤害仅 ×0.28；架势被打破会震碎硬壳，露出短暂破绽。',counter:'缩壳时别硬灌伤害，先用重击或高失衡攻击打破架势，再在露头破绽期集火。'},
+  {id:'barnacle',name:'潮岩藤壶',role:'固定炮台',desc:'生根在岩面上的藤壶不会移动，蓄力后朝玩家与两侧投下延迟爆裂的落壳，预警圈留在地面。',counter:'看到落壳圈就走出红区；藤壶本体笨重，绕侧贴近后集中打空架势可让它哑火。'},
+  {id:'thunderloach',name:'雷纹电鳗',role:'直线雷击',desc:'雷纹电鳗保持距离游弋，锁定后沿直线放出雷弧，短暂预警后贯穿整条路径并麻痹目标。',counter:'看到金色直线预警立刻横向位移，不要沿着线后退；直线打完再回头输出。'},
+  {id:'crownstar',name:'噬星海星',role:'再生棘刺',desc:'噬星海星受伤后若长时间不再被命中，会缓慢自愈；蓄力时向四周放射一圈棘刺，核心暴露时较易击破。',counter:'保持持续压制别让它脱战回血，并绕开棘刺环；蓄力核心亮起时用爆发窗口打断。'},
+  {id:'spinedray',name:'伏沙刺鳐',role:'伏沙伏击',desc:'刺鳐潜入沙下跟踪玩家，在脚下留下短暂追踪的伏沙预警圈，随后破沙而出造成范围伤害并进入破绽。',counter:'先在追踪前段拉开，落点锁死后继续走出圈；破沙落空时它会露出较长破绽。'},
+  {id:'inksquid',name:'墨囊乌贼',role:'墨雾遮目',desc:'墨囊乌贼保持距离喷出墨弹与延迟墨雾，墨雾落地会遮住玩家视野并在海床上残留持续墨池。',counter:'别站在墨雾预警圈里，优先用远程或闪避穿过墨池近身，打断它的蓄力喷墨。'},
 ];
 const V6_WEAPON_CODEX = [
-  {id:'pearlgun',name:'珠光铳',type:'远程 · 弹丸',desc:'逐潮铳士的基础武器：按住朝鼠标/触控方向连射珠贝光弹。',stats:'基础伤害 18 · 攻击间隔 0.19 秒 · 弹速 890 · 射程 0.95 秒',forms:['弹丸'],note:'吃武器伤害、弹丸形态与暴击/命中类卡牌；以后的新武器将按自身形态进入对应选牌池。'},
-  {id:'future_melee',name:'待造 · 潮刃（规划）',type:'近战 · 武器',desc:'未来武器示意：挥砍/重击形态，接入统一武器伤害口径与自定义动作表。',stats:'尚未实装',forms:['近战','重击'],note:'用于说明图鉴的扩展位；图鉴只展示已实装武器时可忽略此规划条目。'},
+  {id:'pearlgun',name:'珠光铳',type:'远程 · 弹丸',desc:'逐潮铳士的远程初始武器：按住朝鼠标/触控方向连射珠贝光弹。开局与珊瑚刃二选一，一局只带一把。',stats:'基础伤害 18 · 攻击间隔 0.19 秒 · 弹速 890 · 射程 0.95 秒',forms:['弹丸'],note:'可用潮印：63 张通用 + 32 张珠光铳专属；每张潮印一局只拿一次，层数由独立淬炼节点提升。'},
+  {id:'coralblade',name:'珊瑚刃',type:'近战 · 重击',desc:'以贝壳为护手、珊瑚为刃身的近战初始武器：挥砍前方扇形，每第 3 刀或闪身重斩后挥出更广的重击。',stats:'轻击伤害 46 · 重击伤害 ×1.85 · 轻击范围 132 · 重击扇形更宽 · 基础间隔 0.38 秒',forms:['近战','重击'],note:'可用潮印：63 张通用 + 32 张珊瑚刃专属；重击自带削架势，命中失衡/破绽敌人触发专属联动。每局仅一次获取，独立淬炼无限层。'},
 ];
 const V6_RACE = {name:'白鲸',role:'逐潮铳士',passive:'回声定位',passiveDesc:'潮汐声呐备弹与上限各 +1；被声呐照到的敌人留下 8 秒声纹，武器命中时额外积累 15% 失衡。',skills:[
-  {id:'song',name:'白鲸之歌',glyph:'歌',key:'KeyE',defaultKey:'E',cd:12,desc:'发出扩散潮歌：已惊醒的敌人减速 25% 持续 3 秒并积累 20% 失衡；精英与首领效果减半。不直伤、不惊醒沉睡者。'},
+  {id:'song',name:'白鲸之歌',glyph:'歌',key:'KeyQ',defaultKey:'Q',cd:12,desc:'发出扩散潮歌：已惊醒的敌人减速 25% 持续 3 秒并积累 20% 失衡；精英与首领效果减半。不直伤、不惊醒沉睡者。'},
   {id:'spout',name:'喷潮',glyph:'潮',key:'KeyR',defaultKey:'R',cd:16,desc:'向外喷出水环：清除 180 范围内敌弹，击退并积累 15% 失衡；首领不吃击退，精英效果减半。'},
 ]};
 const SAVE_VERSION = 1;
 const SAVE_SOUND_KEY = 'tideRuins.muted.v1';
 /* 背景音乐：assets/abyss-bgm-art.js 由 tools/make_abyss_audio.py 生成，独立于实时合成的音效。 */
 const ABYSS_BGM_ART = window.TIDE_ART_ABYSS_BGM || null;
+/* 进店配乐与章鱼掌柜立绘：分别由 tools/make_shop_audio.py / tools/make_merchant_art.py 生成。 */
+const SHOP_BGM_ART = window.TIDE_ART_SHOP_BGM || null;
+const MERCHANT_ART = window.TIDE_ART_MERCHANT || null;
+const merchantState = { img: null, ready: false, error: null };
+if (MERCHANT_ART && MERCHANT_ART.uri && typeof Image !== 'undefined') {
+  const img = new Image();
+  merchantState.img = img;
+  img.onload = () => { merchantState.ready = true; };
+  img.onerror = () => { merchantState.error = 'image load failed'; };
+  img.src = MERCHANT_ART.uri;
+}
+function merchantReady() { return !!(merchantState.img && merchantState.img.naturalWidth > 0); }
+/* v7 立绘与武器：主人给的珠光铳、珊瑚刃、月牙斩击与刃鲨三片拆分图（tools/make_v7_art.py 抠透明）。 */
+const V7_ART = window.TIDE_ART_V7 || null;
+const v7Art = { pearlgun: null, coralblade: null, slash: null, sharkHead: null, sharkChest: null, sharkTail: null };
+if (V7_ART && V7_ART.assets) {
+  for (const [key, field] of [['pearlgun','pearlgun'],['coralblade','coralblade'],['slash','slash'],['shark.head','sharkHead'],['shark.chest','sharkChest'],['shark.tail','sharkTail']]) {
+    // 清单里武器/斩击在顶层，刃鲨的三段拼件在 assets.shark 下；两种结构都接。
+    const a = key.startsWith('shark.') ? (V7_ART.assets.shark && V7_ART.assets.shark[key.slice(6)]) : V7_ART.assets[key];
+    if (!a || !a.uri) continue;
+    const im = new Image();
+    im.onload = () => { v7Art[field] = im; };
+    im.src = a.uri;
+  }
+}
+/* v8 美术：低像素商人、潮穴/号手/旗手状态帧，以及六种新敌的像素立绘。 */
+const V8_ART = window.TIDE_ART_V8 || null;
+const v8Art = { merchant: null, collector: null, blackmarket: null, den: null, pearlgun: null, coralblade: null, horner: [null, null, null, null], vice: [null, null, null, null], shark: [], enemies: {}, total: 0, loaded: 0 };
+if (V8_ART && V8_ART.assets) {
+  const put = (img, field) => {
+    v8Art.total++;
+    img.onload = () => { for (const f of [].concat(field)) f(img); v8Art.loaded++; };
+    img.onerror = () => { v8Art.loaded++; };
+  };
+  for (const key of ['merchant', 'collector', 'blackmarket', 'den', 'pearlgun', 'coralblade']) {
+    const a = V8_ART.assets[key]; if (!a || !a.uri) continue;
+    const im = new Image(); put(im, img => { v8Art[key] = img; }); im.src = a.uri;
+  }
+  for (let i = 0; i < 4; i++) {
+    for (const who of ['horner', 'vice']) {
+      const a = V8_ART.assets[`v8${who}_${i}`]; if (!a || !a.uri) continue;
+      const im = new Image(); put(im, img => { v8Art[who][i] = img; }); im.src = a.uri;
+    }
+  }
+  const sharkFrames = (V8_ART.shark && V8_ART.shark.frames) || 12;
+  for (let i = 0; i < sharkFrames; i++) {
+    const a = V8_ART.assets[`v8shark_${i}`]; if (!a || !a.uri) continue;
+    const im = new Image(); put(im, img => { v8Art.shark[i] = img; }); im.src = a.uri;
+  }
+  for (const key of ['reefturtle', 'barnacle', 'thunderloach', 'crownstar', 'spinedray', 'inksquid']) {
+    const a = V8_ART.assets[key]; if (!a || !a.uri) continue;
+    const im = new Image(); put(im, img => { v8Art.enemies[key] = img; }); im.src = a.uri;
+  }
+}
 /* 角色美术来自主人提供的两张设定图；assets/character-art.js 由 tools/make_character_art.py 生成。 */
 const ART = window.TIDE_ART || null;
 const ART_FRAME = (ART && ART.frame) || { w: 68, h: 46, count: 8 };
@@ -258,7 +326,7 @@ const CRAB_KIT = {
 const ANGLER_KIT = {
   chaosRadius: 178, lampWarn: 0.95, lampFlash: 0.42, lampFirstMin: 1.25, lampFirstMax: 1.9,
   lampCdMin: 4.1, lampCdMax: 4.9, confusionTime: 3.4,
-  biteTrigger: 152, bitePad: 30, biteWarn: 0.58, biteRest: 0.82, biteHold: 5,
+  biteTrigger: 230, bitePad: 36, biteWarn: 0.76, biteRest: 1.45, biteHold: 5, biteLunge: 190, biteLungeDur: 0.24,
   // 灯饵罩得住的巡游半径。旧值把绕游圈留在灯照半径之外，玩家不来贴近就永远出不了手。
   orbitRadius: 160, orbitBand: 20,
   biteTick: 0.72, biteTickRatio: 0.25, strugglePresses: 10,
@@ -371,7 +439,7 @@ resize();
 
 /* ───────────────────────────── 音效（WebAudio 实时合成）与低音量背景乐 ───────────────────────────── */
 const Sound = {
-  ac: null, master: null, music: null, muted: readJSON(SAVE_SOUND_KEY, false), last: {},
+  ac: null, master: null, music: null, shopMusic: null, mode: 'abyss', muted: readJSON(SAVE_SOUND_KEY, false), last: {},
   init() {
     if (this.ac) {
       if (this.ac.state === 'suspended') this.ac.resume().catch(() => {});
@@ -392,38 +460,61 @@ const Sound = {
       const ch = this.noiseBuf.getChannelData(0);
       for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
       this.initMusic();
+      this.initShopMusic();
     } catch (_) { this.ac = null; }
   },
-  /* 配乐只在第一次真实手势之后创建；先解码到内存，循环时不重复解码，也不发起网络请求。 */
-  initMusic() {
-    if (this.music || !this.ac || !ABYSS_BGM_ART || !ABYSS_BGM_ART.uri) return;
-    const m = { buffer: null, src: null, gain: null, startedAt: 0, startCount: 0, duration: 0, error: null };
-    this.music = m;
+  /* 配乐只在第一次真实手势之后创建；先解码到内存，循环时不重复解码，也不发起网络请求。
+     深海战歌与进店配乐各是一只独立音轨；mode 决定哪只在播，任何时刻最多只有一只 source。 */
+  createTrack(art, fadeIn) {
+    if (!this.ac || !art || !art.uri) return null;
+    const m = { buffer: null, src: null, gain: null, startedAt: 0, startCount: 0, duration: 0, error: null, fadeIn: fadeIn || .4 };
     try {
       m.gain = this.ac.createGain();
       m.gain.gain.value = 0;
       m.gain.connect(this.master);
-      const encoded = ABYSS_BGM_ART.uri.slice(ABYSS_BGM_ART.uri.indexOf(',') + 1);
+      const encoded = art.uri.slice(art.uri.indexOf(',') + 1);
       const binary = atob(encoded);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
       const decoded = this.ac.decodeAudioData(bytes.buffer);
-      if (!decoded || !decoded.then) return;
+      if (!decoded || !decoded.then) return m;
       decoded.then(buffer => {
-        if (this.music !== m) return;
         m.buffer = buffer;
         m.duration = buffer.duration;
-        this.startMusic();
+        if (this.music === m) this.startMusic();
+        else if (this.shopMusic === m) this.startShopMusic();
       }).catch(error => { m.error = String(error && error.message || error); });
     } catch (error) { m.error = String(error && error.message || error); }
+    return m;
   },
-  musicTarget() {
-    if (!this.music || this.muted || document.hidden) return 0;
-    return Math.max(0, Number(ABYSS_BGM_ART && ABYSS_BGM_ART.outputGain) || 0.38);
+  initMusic() {
+    if (this.music || !this.ac || !ABYSS_BGM_ART || !ABYSS_BGM_ART.uri) return;
+    this.music = this.createTrack(ABYSS_BGM_ART, 2.4);
   },
-  startMusic() {
-    const m = this.music;
-    if (!m || !m.buffer || m.src || !this.ac || !m.gain) return;
+  initShopMusic() {
+    if (this.shopMusic || !this.ac || !SHOP_BGM_ART || !SHOP_BGM_ART.uri) return;
+    this.shopMusic = this.createTrack(SHOP_BGM_ART, .55);
+  },
+  ensureTrackOutput(m) {
+    if (!m || !this.ac || !this.master) return;
+    if (m.gain) return;
+    try {
+      m.gain = this.ac.createGain();
+      m.gain.gain.value = 0;
+      m.gain.connect(this.master);
+    } catch (_) { m.gain = null; }
+  },
+  musicTarget(mode = this.mode) {
+    const m = mode === 'shop' ? this.shopMusic : this.music;
+    const art = mode === 'shop' ? SHOP_BGM_ART : ABYSS_BGM_ART;
+    if (!m || this.muted || document.hidden) return 0;
+    // v8：商船曲原始响度比战斗曲高约 6.5 LUFS，压到与深海战歌相同的有效响度（约 -34.5 LUFS），不再比战斗 BGM 响。
+    return Math.max(0, mode === 'shop' ? .142 : (Number(art && art.outputGain) || .38));
+  },
+  startTrack(m, mode, fadeIn) {
+    if (!m || !m.buffer || m.src || !this.ac || this.mode !== mode) return;
+    this.ensureTrackOutput(m);
+    if (!m.gain) return;
     try {
       const src = this.ac.createBufferSource();
       src.buffer = m.buffer;
@@ -432,8 +523,9 @@ const Sound = {
       const now = this.ac.currentTime;
       m.gain.gain.cancelScheduledValues(now);
       m.gain.gain.setValueAtTime(0, now);
-      const target = this.musicTarget();
-      if (target > 0) m.gain.gain.linearRampToValueAtTime(target, now + 2.4);
+      const target = this.musicTarget(mode);
+      const fade = Math.max(.01, Number(fadeIn) || m.fadeIn || .4);
+      if (target > 0) m.gain.gain.linearRampToValueAtTime(target, now + fade);
       src.onended = () => { if (m.src === src) m.src = null; };
       m.src = src;
       m.startedAt = now;
@@ -441,9 +533,40 @@ const Sound = {
       src.start(now);
     } catch (error) { m.error = String(error && error.message || error); }
   },
+  startMusic(fadeIn) { this.startTrack(this.music, 'abyss', fadeIn || 2.4); },
+  startShopMusic(fadeIn) { this.startTrack(this.shopMusic, 'shop', fadeIn || .55); },
+  stopTrack(m) {
+    if (!m) return;
+    if (m.src) {
+      const src = m.src; m.src = null; src.onended = null;
+      try { src.stop(); } catch (_) {}
+      try { src.disconnect(); } catch (_) {}
+    }
+    if (m.gain) {
+      const gain = m.gain; m.gain = null;
+      try { gain.disconnect(); } catch (_) {}
+    }
+  },
+  /* 进店时停掉深海战歌并断开它的增益，离开商店时反过来停掉商船配乐。 */
+  setMusicMode(mode) {
+    const next = mode === 'shop' ? 'shop' : 'abyss';
+    if (next !== this.mode) {
+      const old = this.mode === 'shop' ? this.shopMusic : this.music;
+      this.mode = next;
+      this.stopTrack(old);
+    }
+    if (!this.ac) { this.init(); return; }
+    if (next === 'shop') {
+      this.initShopMusic();
+      this.startShopMusic();
+    } else {
+      this.initMusic();
+      this.startMusic(2.4);
+    }
+  },
   /* 开关音效时也把已经在播的配乐收声/淡回来；切到后台则静音但不丢播放位置。 */
   syncMusic(fade = 0.18) {
-    const m = this.music;
+    const m = this.mode === 'shop' ? this.shopMusic : this.music;
     if (!m || !m.gain || !this.ac) return;
     const now = this.ac.currentTime;
     const target = this.musicTarget();
@@ -521,6 +644,7 @@ const state = {
   mode: 'chart', dive: null, divePaused: false, confirmDive: false,
   tideDifficulty: 1, menuDifficulty: 1, tideRoute: 'calm', tideRecords: {},
   metaGlow: 0, metaTree: {}, settledRuns: [], history: [], codexSeen: {}, runBeans: 0, scoreItems: 0, scoreEnemies: 0, scoreResolved: 0, runStats: {}, settled: false, activeRunId: '', shop: null, shopSiteId: null, historyView: null, historyDetail: null, codexPage: null, metaUI: false, rebindAction: null, layoutEdit: false,
+  runWeapon: 'gun', collectibles: [], nextNodeType: 'battle', lastNodeChoices: [], nodeHistory: [], v7NodeUsed: {},
 };
 try {
   const tm = readJSON(TIDE_META_KEY, null);
@@ -534,7 +658,7 @@ try {
     if (tm.records && typeof tm.records === 'object') {
       for (const [k, v] of Object.entries(tm.records)) {
         const d = Number(k);
-        if (d >= 1 && d <= 10 && v && Number.isFinite(v.depth)) state.tideRecords[d] = { depth: clamp(Math.round(v.depth), 1, 12), kills: Math.max(0, Math.round(v.kills || 0)), time: Math.max(0, Math.round(v.time || 0)), victory: !!v.victory };
+    if (d >= 1 && d <= 10 && v && Number.isFinite(v.depth)) state.tideRecords[d] = { depth: clamp(Math.round(v.depth), 1, 20), kills: Math.max(0, Math.round(v.kills || 0)), time: Math.max(0, Math.round(v.time || 0)), victory: !!v.victory };
       }
     }
   }
@@ -543,7 +667,7 @@ function saveTideMeta() {
   const records = {};
   for (const [k, v] of Object.entries(state.tideRecords || {})) {
     const d = Number(k);
-    if (d >= 1 && d <= 10 && v && Number.isFinite(v.depth)) records[d] = { depth: clamp(Math.round(v.depth), 1, 12), kills: Math.max(0, Math.round(v.kills || 0)), time: Math.max(0, Math.round(v.time || 0)), victory: !!v.victory };
+    if (d >= 1 && d <= 10 && v && Number.isFinite(v.depth)) records[d] = { depth: clamp(Math.round(v.depth), 1, 20), kills: Math.max(0, Math.round(v.kills || 0)), time: Math.max(0, Math.round(v.time || 0)), victory: !!v.victory };
   }
   writeJSON(TIDE_META_KEY, { difficulty: state.menuDifficulty || 1, route: state.tideRoute || 'calm', records, glow: ceilCurrency(state.metaGlow), tree: state.metaTree || {}, seen: state.codexSeen || {}, settledRuns: (state.settledRuns || []).slice(-120) });
 }
@@ -685,33 +809,93 @@ const GUNNER_CARDS = [
   {id:'returnshot',name:'回马潮',glyph:'马',tier:1,max:2,desc:'闪避结束后0.8秒内，下一枚命中的武器弹丸追发1枚25%×层伤害的回马珠，优先打附近另一名敌人；不暴击、不触发命中类效果。'},
   {id:'heavybreak',name:'重击失衡',glyph:'重',tier:1,max:3,desc:'命中失衡敌人额外造成8%×层武器伤害，并延长失衡0.08×层秒；每目标0.8秒至多一次。'},
   {id:'caravan',name:'商旅',glyph:'旅',tier:1,max:2,desc:'商船售价和刷新费用-10%；每层第一艘商船额外多陈列1×层潮印。'},
-  {id:'burnheart',name:'焚潮之心',glyph:'焚',tier:2,max:3,desc:'武器弹丸命中直接点燃目标，灼烧3秒，每秒造成12%×层本次武器伤害；重复命中刷新时间，灼烧目标失衡积累+15%。'},
+  {id:'burnheart',name:'焚潮之心',glyph:'焚',tier:2,max:3,desc:'武器命中直接点燃目标，灼烧3秒，每秒造成12%×层本次武器伤害；重复命中刷新时间，灼烧目标失衡积累+15%。'},
   {id:'cocoon',name:'潮生之茧',glyph:'茧',tier:2,max:2,desc:'每6秒凝一层吸收12%×层最大生命的潮茧，持续5秒；潮茧被击破时对140内敌人造成30%×层武器伤害并积累失衡。'},
   {id:'warbanner',name:'破阵号角',glyph:'阵',tier:2,max:2,desc:'对潮号手、潮穴和首领伤害+20%×层；击杀号手、击破潮穴或击破巨螯护盾时释放潮爆，对250内敌人造成60%×层武器伤害并积累35×层失衡。'},
   {id:'farsea',name:'远海遗星',glyph:'星',tier:2,max:2,desc:'武器弹丸每飞行0.15秒伤害+6%×层，最多8次；命中320距离外敌人时额外+1贯穿。'},
   {id:'tidering',name:'潮环轮转',glyph:'环',tier:2,max:2,desc:'每累计闪避2次，下一次主动攻击同时放出潮环，对220内敌人造成35%×层武器伤害并积累失衡；不暴击，触发后重新计数。'},
   {id:'shellsong',name:'潮贝共鸣',glyph:'贝',tier:2,max:2,desc:'每持有100潮贝，武器伤害+4%×层（不设层数或800潮贝上限）；商船购买后返还该次花费的8%×层潮贝。'},
-].map(c => ({...c, rarity:c.tier===2?3:c.tier, dir:GUNNER_DIR[c.id]||'通用', forms:['弹丸']}));
+  /* ── v7 珠光铳补充潮印：全部为珠光铳专属（弹丸），10 张 ── */
+  {id:'g_caliber',name:'厚膛',glyph:'膛',tier:0,max:3,weapon:'gun',dir:'弹丸',forms:['弹丸'],desc:'珠光铳伤害+7%×层；对260范围内敌人额外+5%×层。'},
+  {id:'g_rapid',name:'连星',glyph:'连',tier:0,max:3,weapon:'gun',dir:'连射',forms:['弹丸'],desc:'主动攻击间隔-5%×层；每第5次主动攻击额外追发等于层数的星弹，每枚造成55%伤害。'},
+  {id:'g_gear',name:'潮汐齿轮',glyph:'齿',tier:0,max:3,weapon:'gun',dir:'弹丸',forms:['弹丸'],desc:'每第6次主动攻击额外+2枚弹丸；对260范围内敌人伤害+6%×层。'},
+  {id:'g_spark',name:'星屑',glyph:'屑',tier:1,max:2,weapon:'gun',dir:'会心',forms:['弹丸','派生'],desc:'暴击时向附近敌人迸出3枚星屑，每枚造成25%×层武器伤害；0.6秒至多触发一次。'},
+  {id:'g_frost',name:'寒珠',glyph:'寒',tier:1,max:2,weapon:'gun',dir:'控制',forms:['弹丸'],desc:'命中使敌人减速16%×层持续1.2秒（首领减半）；对减速敌人武器伤害+8%×层。'},
+  {id:'g_salvo',name:'齐射',glyph:'齐',tier:1,max:2,weapon:'gun',dir:'弹丸',forms:['弹丸'],desc:'每次主动攻击额外+1枚弹丸，散射-8%×层。'},
+  {id:'g_pierce',name:'鲸须',glyph:'须',tier:1,max:2,weapon:'gun',dir:'弹丸',forms:['弹丸'],desc:'弹丸额外贯穿1×层；对380距离外敌人伤害+10%×层。'},
+  {id:'g_emberrain',name:'烬雨',glyph:'雨',tier:2,max:2,weapon:'gun',dir:'持续',forms:['弹丸'],desc:'每第5次主动攻击额外向四周迸射6枚烬雨珠，每枚造成35%×层伤害并点燃。'},
+  {id:'g_overload',name:'过载核心',glyph:'核',tier:2,max:2,weapon:'gun',dir:'群攻',forms:['弹丸','派生'],desc:'击杀敌人时对其130范围内其他敌人造成40%×层武器伤害；每0.4秒至多一次。'},
+  {id:'g_rend',name:'破晓',glyph:'晓',tier:2,max:2,weapon:'gun',dir:'会心',forms:['弹丸'],desc:'对满血敌人的第一击必定暴击且伤害+25%×层；暴击倍率+0.10×层。'},
+  /* ── v7 珊瑚刃专属潮印：白10 / 蓝11 / 金11，共 32 张 ── */
+  {id:'b_sharpen',name:'磨刃',glyph:'磨',tier:0,max:3,weapon:'blade',dir:'近战',forms:['近战'],desc:'近战伤害+12%×层。'},
+  {id:'b_swift',name:'连浪',glyph:'浪',tier:0,max:3,weapon:'blade',dir:'连斩',forms:['近战'],desc:'近战攻击间隔-8%×层。'},
+  {id:'b_long',name:'长锋',glyph:'锋',tier:0,max:3,weapon:'blade',dir:'近战',forms:['近战'],desc:'近战范围+8%×层，挥砍弧度略增。'},
+  {id:'b_heavy',name:'重锋',glyph:'重',tier:0,max:3,weapon:'blade',dir:'重击',forms:['近战','重击'],desc:'重击伤害+20%×层，重击额外积累10%×层失衡。'},
+  {id:'b_crit',name:'锐鳍',glyph:'鳍',tier:0,max:3,weapon:'blade',dir:'会心',forms:['近战'],desc:'近战暴击率+6%×层。'},
+  {id:'b_leech',name:'饮潮',glyph:'饮',tier:0,max:3,weapon:'blade',dir:'生存',forms:['近战'],desc:'近战命中回复1×层生命，每0.5秒至多一次。'},
+  {id:'b_tread',name:'踏浪',glyph:'踏',tier:0,max:3,weapon:'blade',dir:'身法',forms:['近战'],desc:'近战命中后0.8秒内移速+6%×层。'},
+  {id:'b_armorbreak',name:'破甲',glyph:'破',tier:0,max:3,weapon:'blade',dir:'破防',forms:['近战'],desc:'近战命中额外积累15%×层失衡。'},
+  {id:'b_return',name:'回步',glyph:'回',tier:0,max:3,weapon:'blade',dir:'身法',forms:['近战'],desc:'近战命中使闪避冷却缩短0.04×层秒；击杀时缩短0.12×层秒。'},
+  {id:'b_edge',name:'淬锋',glyph:'淬',tier:0,max:3,weapon:'blade',dir:'会心',forms:['近战'],desc:'近战暴击倍率+0.10×层。'},
+  {id:'b_moon',name:'潮月刃',glyph:'月',tier:1,max:3,weapon:'blade',dir:'近战',forms:['近战','派生'],desc:'挥砍向前放出一道月牙潮刃，贯穿；造成25%×层近战伤害，可触发近战命中效果。'},
+  {id:'b_spin',name:'回旋斩',glyph:'旋',tier:1,max:2,weapon:'blade',dir:'重击',forms:['近战','重击'],desc:'重击变为360°回旋斩，斩击周围整圈敌人。'},
+  {id:'b_parry',name:'弹刃',glyph:'弹',tier:1,max:3,weapon:'blade',dir:'反击',forms:['近战'],desc:'挥砍弧线内的敌弹被斩碎，并对附近敌人积累12×层失衡。'},
+  {id:'b_flow',name:'潮势连斩',glyph:'势',tier:1,max:3,weapon:'blade',dir:'连斩',forms:['近战'],desc:'近战连续命中叠加潮势，最多4×层；每层让近战攻击间隔-2%，2秒未命中清空。'},
+  {id:'b_dashheavy',name:'闪身重斩',glyph:'闪',tier:1,max:3,weapon:'blade',dir:'身法',forms:['近战','重击'],desc:'闪避后0.8秒内下一次近战视为重击且伤害+10%×层。'},
+  {id:'b_falltide',name:'落潮',glyph:'落',tier:1,max:3,weapon:'blade',dir:'破防',forms:['近战','派生'],desc:'近战命中失衡、减速或灼烧的敌人时触发小潮爆，造成20%×层伤害；每目标0.8秒一次。'},
+  {id:'b_fire',name:'燃刃',glyph:'燃',tier:1,max:3,weapon:'blade',dir:'持续',forms:['近战'],desc:'近战命中附加灼烧3秒，每秒造成8%×层近战伤害。'},
+  {id:'b_afterdash',name:'斩后回步',glyph:'斩',tier:1,max:2,weapon:'blade',dir:'身法',forms:['近战'],desc:'近战击杀使闪避冷却缩短0.12×层秒。'},
+  {id:'b_thin',name:'削浪',glyph:'削',tier:1,max:2,weapon:'blade',dir:'破防',forms:['近战','重击'],desc:'重击使目标已失衡/踉跄时间延长0.2×层秒；重击额外积累8%×层失衡。'},
+  {id:'b_mirror',name:'映刃',glyph:'映',tier:1,max:3,weapon:'blade',dir:'会心',forms:['近战','派生'],desc:'近战暴击额外射出一道月牙刃光，造成40%×层近战伤害，不触发命中效果。'},
+  {id:'b_execute',name:'断鳍',glyph:'鳍',tier:1,max:3,weapon:'blade',dir:'收割',forms:['近战'],desc:'对生命低于30%的敌人近战伤害+25%×层。'},
+  {id:'b_moonwheel',name:'潮月轮转',glyph:'轮',tier:2,max:2,weapon:'blade',dir:'近战',forms:['近战','派生'],desc:'月牙潮刃命中后分裂出2道小月牙，各造成30%×层近战伤害。'},
+  {id:'b_mirage',name:'镜花水月',glyph:'镜',tier:2,max:2,weapon:'blade',dir:'身法',forms:['近战','派生'],desc:'闪避后的下一次近战留下水影，0.25秒后模仿一次挥砍，造成50%×层近战伤害。'},
+  {id:'b_sunder',name:'断浪',glyph:'断',tier:2,max:2,weapon:'blade',dir:'反击',forms:['近战','派生'],desc:'挥砍可斩碎弧线内敌弹；每枚碎弹化作水刃射向最近敌人，造成40%×层伤害。斩碎敌弹后每2.5秒至多一次刷新闪避。'},
+  {id:'b_tideburst',name:'潮尽爆',glyph:'爆',tier:2,max:2,weapon:'blade',dir:'破防',forms:['近战','派生'],desc:'近战命中失衡、减速或灼烧的敌人时引发潮爆，对150内敌人造成50%×层伤害并延长踉跄0.5秒；每目标1.2秒一次。'},
+  {id:'b_bladeintent',name:'千刃归一',glyph:'意',tier:2,max:2,weapon:'blade',dir:'连斩',forms:['近战'],desc:'近战命中叠加刃意，最多6×层；每层近战伤害+2%×层，3秒不攻击逐层缓降。'},
+  {id:'b_molten',name:'熔潮',glyph:'熔',tier:2,max:2,weapon:'blade',dir:'持续',forms:['近战','派生'],desc:'被灼烧的敌人死于近战，会留下2秒火焰潮池，持续灼烧其中的敌人。'},
+  {id:'b_laststand',name:'绝境回旋',glyph:'绝',tier:2,max:2,weapon:'blade',dir:'重击',forms:['近战','重击'],desc:'生命低于40%时近战伤害+10%×层，且每3秒自动释放一次360°潮环斩。'},
+  {id:'b_resonance',name:'潮汐共鸣',glyph:'共',tier:2,max:2,weapon:'blade',dir:'通用',forms:['近战'],desc:'每持有一种不同方向的潮印，近战伤害+3%×层。'},
+  {id:'b_wave',name:'潮涌斩',glyph:'涌',tier:2,max:2,weapon:'blade',dir:'重击',forms:['近战','重击','派生'],desc:'重击向前斩出一段潮涌浪墙，贯穿并造成60%×层近战伤害。'},
+  {id:'b_blood',name:'血浪',glyph:'血',tier:2,max:2,weapon:'blade',dir:'生存',forms:['近战'],desc:'近战暴击回复2%×层最大生命，每1秒至多一次。'},
+  {id:'b_twin',name:'双生潮',glyph:'双',tier:2,max:2,weapon:'blade',dir:'连斩',forms:['近战','派生'],desc:'每第2次近战追加一次反向小挥砍，造成45%×层伤害，不触发命中效果。'},
+].map(c => ({...c, rarity:c.tier===2?3:c.tier, dir:c.dir || GUNNER_DIR[c.id] || '通用', forms:c.forms || ['弹丸'],
+  weapon:c.weapon || (['swift','focus','rapid','string','echo8','split','pierce','zhemirror','jade','back','chain','whale','mirror','thunder','starfire','sentinel','rewind','kaleido','thousandlights','farsea','returnshot','tidering'].includes(c.id) ? 'gun' : 'both')}));
 const GUNNER_BY_ID = Object.fromEntries(GUNNER_CARDS.map(c => [c.id,c]));
 /* 逐潮铳士 v5：敌人新基准与十档「难度」。难度只放大敌怪，不放大玩家，也不改变领牌次数。 */
 const V5_DIFFICULTY = [
   null,
   {name:'潮平', hp:1.00, dmg:1.00, speed:1},
-  {name:'细浪', hp:1.48, dmg:1.32, speed:1},
-  {name:'涌流', hp:2.19, dmg:1.74, speed:1},
-  {name:'暗潮', hp:3.24, dmg:2.30, speed:1},
-  {name:'逆潮', hp:4.80, dmg:3.04, speed:1},
-  {name:'狂澜', hp:7.10, dmg:4.01, speed:1},
-  {name:'渊啸', hp:10.51, dmg:5.29, speed:1},
-  {name:'天倾', hp:15.55, dmg:6.98, speed:1},
-  {name:'归墟', hp:23.02, dmg:9.22, speed:1},
-  {name:'寂渊', hp:34.07, dmg:12.17, speed:1},
+  {name:'细浪', hp:1.06, dmg:1.04, speed:1},
+  {name:'涌流', hp:1.12, dmg:1.08, speed:1},
+  {name:'暗潮', hp:1.17, dmg:1.12, speed:1},
+  {name:'逆潮', hp:1.22, dmg:1.16, speed:1},
+  {name:'狂澜', hp:1.27, dmg:1.20, speed:1},
+  {name:'渊啸', hp:1.32, dmg:1.24, speed:1},
+  {name:'天倾', hp:1.36, dmg:1.28, speed:1},
+  {name:'归墟', hp:1.40, dmg:1.32, speed:1},
+  {name:'寂渊', hp:1.45, dmg:1.36, speed:1},
 ];
+/* v8 高难度负 buff：从第6档起按档位固定挂载，不随机、不随层数再叠；每档可预期、可提前针对。 */
+const V8_DIFF_DEBUFFS = [
+  null, null, null, null, null, null,
+  { id:'heal', name:'潮蚀·缓息', short:'受疗 -15%', desc:'受到的治疗效果降低 15%。' },
+  { id:'dash', name:'潮蚀·滞鳍', short:'闪避冷却 +18%', desc:'闪避冷却时间延长 18%。' },
+  { id:'maxhp', name:'潮蚀·薄壳', short:'最大生命 -12%', desc:'最大生命值降低 12%。' },
+  { id:'skill', name:'潮蚀·哑歌', short:'潮歌/喷潮冷却 +20%', desc:'白鲸之歌与喷潮的冷却时间延长 20%。' },
+  { id:'sonar', name:'潮蚀·盲海', short:'声呐上限 -1', desc:'潮汐声呐的初始与上限各减少 1 枚。' },
+];
+function v8DiffDebuffs(diff = state.tideDifficulty || 1) { return V8_DIFF_DEBUFFS.slice(1, Math.max(1, Math.min(10, diff | 0)) + 1).filter(Boolean); }
+function v8HasDiffDebuff(id) { return gunnerMode && (state.tideDifficulty || 1) >= 1 && v8DiffDebuffs().some(d => d.id === id); }
 const V5_ENEMY_BASE = {
+  reefturtle:{hp:270,dmg:22,speed:56,r:34}, barnacle:{hp:215,dmg:16,speed:0,r:30},
+  thunderloach:{hp:178,dmg:17,speed:142,r:24}, crownstar:{hp:250,dmg:16,speed:46,r:30},
+  spinedray:{hp:232,dmg:20,speed:112,r:34}, inksquid:{hp:188,dmg:16,speed:96,r:30},
   oyster:{hp:132,dmg:15,speed:74,r:32}, shrimp:{hp:72,dmg:11,speed:184,r:20},
   jelly:{hp:92,dmg:12,speed:82,r:20}, angler:{hp:225,dmg:20,speed:108,r:27},
   crab:{hp:1350,dmg:28,speed:76,r:68},
   horner:{hp:178,dmg:13,speed:96,r:27}, vice:{hp:215,dmg:15,speed:102,r:30},
+  v7shark:{hp:1320,dmg:30,speed:120,r:60},
 };
 const V5_AFFIX_NAMES = ['厚甲','铁甲','迅潮','凶潮','疾袭','再生','潮盾','噬潮','缚潮','棘囊','潮蚀','怒潮','护法'];
 const V6_CROWN_AFFIX_NAMES = ['王冠·深壳','王冠·回潮','王冠·唤潮','王冠·狂涛','王冠·裂地'];
@@ -765,17 +949,152 @@ function rollV5Affixes(e, diff) {
   }
   return picked;
 }
-const V5_ROLE_NAMES = {oyster:'重甲前卫',shrimp:'疾掠游击',jelly:'控制施法',angler:'猎手精锐',crab:'渊底巨螯',horner:'潮号手',vice:'暗潮旗手'};
+const V5_ROLE_NAMES = {oyster:'重甲前卫',shrimp:'疾掠游击',jelly:'控制施法',angler:'猎手精锐',crab:'渊底巨螯',horner:'潮号手',vice:'暗潮旗手',v7shark:'刃鲨',reefturtle:'重甲爬行',barnacle:'固定炮台',thunderloach:'远程电击',crownstar:'再生棘刺',spinedray:'伏沙刺客',inksquid:'致盲控制'};
 function v5Difficulty(){ return V5_DIFFICULTY[clamp(Math.round(state.tideDifficulty||1),1,10)]; }
 const V5_ROUTES = {
   calm:   {name:'静潮支路', glyph:'静', color:'#8de8e2', desc:'珊瑚泉更多，沉船秘藏较少——稳稳补足状态再前进。'},
   wreck:  {name:'沉船支路', glyph:'舟', color:'#ffd88f', desc:'多一处悬赏精锐与沉船秘藏，风险更高，金印机会更多。'},
   surge:  {name:'逆潮支路', glyph:'逆', color:'#ffad91', desc:'守卫与观潮碑更多；敌群更密，但能更快看清整片潮路。'},
 };
+/* ── v7 局内藏品：只在本次潜游生效，带不出局；图鉴只记录见过。 ── */
+const V7_COLLECTIBLES = [
+  {id:'compass',name:'潮汐罗盘',glyph:'罗',color:'#8de8ff',desc:'潮汐声呐的范围扩大 25%。'},
+  {id:'revscale',name:'逆流鳞',glyph:'鳞',color:'#9ff2c8',desc:'游速 +8%。'},
+  {id:'pipe',name:'老船长烟斗',glyph:'斗',color:'#ffcf8a',desc:'商船售价与刷新费用再降 15%。'},
+  {id:'conch',name:'螺号残片',glyph:'号',color:'#b8f0ff',desc:'白鲸之歌的冷却缩短 20%。'},
+  {id:'bottle',name:'热泉瓶',glyph:'瓶',color:'#ffb58d',desc:'每次进入新一层回复 15% 最大生命。'},
+  {id:'whalebone',name:'鲸骨哨',glyph:'哨',color:'#d7fbff',desc:'喷潮的冷却缩短 20%。'},
+  {id:'denheart',name:'潮穴之心',glyph:'穴',color:'#ffb9d8',desc:'对潮穴、潮号手与暗潮旗手的伤害 +25%。'},
+  {id:'twinbell',name:'双生贝',glyph:'贝',color:'#ffe1a0',desc:'每获得一枚新潮印，额外获得 20 潮贝。'},
+  {id:'shipmap',name:'沉船海图',glyph:'图',color:'#c8bbff',desc:'进入每一层时自动揭示所有据点与事件。'},
+  {id:'abyssbrand',name:'古神徽',glyph:'徽',color:'#ff9d9d',desc:'对首领伤害 +15%，但受到的伤害也 +15%。'},
+  {id:'moonpearl',name:'满月珠',glyph:'珠',color:'#fff2bd',desc:'暴击率 +6%，暴击倍率 +0.15。'},
+  {id:'coralcomb',name:'珊瑚梳',glyph:'梳',color:'#ffb8c8',desc:'闪避冷却缩短 10%。'},
+  {id:'vigil',name:'守夜灯',glyph:'灯',color:'#ffe2a0',desc:'最大生命上限 +18。'},
+  {id:'redpearl',name:'赤潮珠',glyph:'赤',color:'#ff9b8a',desc:'武器伤害 +8%。'},
+  {id:'ironkelp',name:'铁藻结',glyph:'铁',color:'#9fcfc2',desc:'受到的伤害 -8%。'},
+  {id:'healingcoral',name:'暖泉珊瑚',glyph:'暖',color:'#ffc3a6',desc:'受到的治疗效果 +20%。'},
+];
+/* v8：4 件新藏品由商店的藏品商人/事件获得；潮币盲盒与黑市另成体系。 */
+const V8_POST_DIFF = [
+  { key:'heal', label:'受疗', mult:.85 }, { key:'dash', label:'闪避冷却', mult:1.18 },
+  { key:'maxhp', label:'最大生命', mult:.88 }, { key:'skills', label:'潮歌/喷潮冷却', mult:1.20 },
+  { key:'sonar', label:'声呐上限', delta:-1 },
+];
+const V8_CURSES = [
+  {id:'fragile',name:'碎壳诅咒',glyph:'碎',color:'#ff8d9c',desc:'受到的伤害 +12%。',price:18},
+  {id:'fog',name:'浓墨诅咒',glyph:'墨',color:'#b99bff',desc:'视野持续被薄墨笼罩：屏幕四周更暗，受伤后短暂加重。',price:16},
+  {id:'fee',name:'贪贝诅咒',glyph:'贪',color:'#ffd27d',desc:'此后商船售价与刷新费用 +15%。',price:15},
+  {id:'weak',name:'钝鳍诅咒',glyph:'钝',color:'#a9c4d6',desc:'武器伤害 -7%。',price:16},
+];
+const V8_CURSE_BY_ID = Object.fromEntries(V8_CURSES.map(c=>[c.id,c]));
+function v8HasCurse(id) { return Array.isArray(state.v8Curses) && state.v8Curses.includes(id); }
+function v8CurseCount() { return Array.isArray(state.v8Curses) ? state.v8Curses.length : 0; }
+function v8GoldMul() { return Math.min(3.5, 1 + .15 * v8CurseCount()); }
+/* 黑市随机货架：一次性服务与带代价的诅咒；用潮贝结算。 */
+const V8_BLACK_GOODS = [
+  {id:'tonic',kind:'tonic',name:'暖泉散',glyph:'暖',color:'#8ef0ba',desc:'立刻回复 30% 最大生命。',price:40},
+  {id:'reroll',kind:'reroll',name:'改潮签',glyph:'签',color:'#9fefff',desc:'把本次潜游中一张已持有的潮印随机换成同品质的另一张未持有潮印（同武器池）。',price:45},
+  {id:'bless',kind:'bless',name:'无瑕祝福',glyph:'福',color:'#ffe1a0',desc:'从三张未持有的当前武器金印中择一获取。',price:78},
+  {id:'curse',kind:'curse',name:'黑潮契',glyph:'契',color:'#ff9b9b',desc:'以一条随机诅咒为代价，换取 32 潮贝与下一层的幸运。',price:0},
+];
+const V7_COL_BY_ID = Object.fromEntries(V7_COLLECTIBLES.map(c => [c.id, c]));
+function v7HasCol(id) { return Array.isArray(state.collectibles) && state.collectibles.includes(id); }
+function v7ColBonus(id) { return v7HasCol(id) ? 1 : 0; }
+function grantCollectible(id) {
+  if (!gunnerMode) return null;
+  if (!Array.isArray(state.collectibles)) state.collectibles = [];
+  if (!id) {
+    const pool = V7_COLLECTIBLES.filter(c => !state.collectibles.includes(c.id));
+    if (!pool.length) return null;
+    id = pool[Math.floor(Math.random() * pool.length)].id;
+  }
+  const c = V7_COL_BY_ID[id]; if (!c) return null;
+  if (!state.collectibles.includes(id)) state.collectibles.push(id);
+  state.codexSeen = state.codexSeen || {}; state.codexSeen['col_' + id] = true; saveTideMeta();
+  recomputeGunner();
+  addText(player.x, player.y - 54, `藏品 · ${c.name}`, c.color, 16);
+  ripple(player.x, player.y, c.color, 16, 180, .55, 2.2);
+  showToast(`获得局内藏品「${c.name}」 · ${c.desc}`);
+  return c;
+}
+function v7WeaponName() { return state.runWeapon === 'blade' ? '珊瑚刃' : '珠光铳'; }
+function v7WeaponLabel(id) { return id === 'blade' ? '珊瑚刃' : '珠光铳'; }
+function v7CardAllowed(c, includeBoth = true) {
+  if (!c) return false;
+  if (c.weapon === 'both') return includeBoth;
+  return c.weapon === (state.runWeapon === 'blade' ? 'blade' : 'gun');
+}
 const GUNNER_SUIT_LABEL = ['白印 · 基础','蓝印 · 进阶','金印 · 大潮'];
 let gunnerMode = false;
 let rewardContext = null;
 let v6Hazards = [];
+/** v7 电浆潮场 / 熔潮火池：敌我区域共用一张画布，靠 hostile 区分颜色。 */
+function drawV7Zones(t) {
+  if (!v7Zones.length) return;
+  ctx.save();
+  for (const z of v7Zones) {
+    const remain = Math.max(0, z.until - (state.runTime || 0));
+    const a = clamp(remain / .7, 0, 1), pulse = .5 + .5 * Math.sin(t * 7 + (z.x || 0) * .1);
+    if (z.ink) {
+      ctx.save();
+      const gr = ctx.createRadialGradient(z.x, z.y, z.radius * .12, z.x, z.y, z.radius * 1.05);
+      gr.addColorStop(0, `rgba(24,8,44,${.46 * a})`); gr.addColorStop(.6, `rgba(58,26,96,${(.32 + pulse * .06) * a})`); gr.addColorStop(.9, `rgba(111,69,167,${.22 * a})`); gr.addColorStop(1, 'rgba(20,8,36,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(z.x, z.y, z.radius * 1.05, 0, TAU); ctx.fill();
+      ctx.strokeStyle = `rgba(198,155,255,${(.45 + pulse * .22) * a})`; ctx.lineWidth = 2; ctx.setLineDash([7, 10]); ctx.lineDashOffset = t * 24;
+      ctx.beginPath(); ctx.arc(z.x, z.y, z.radius * (.92 + pulse * .04), 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      for (let i = 0; i < 5; i++) { const ang = t * .4 + i * 1.27; ctx.fillStyle = `rgba(178,128,236,${(.22 + .12 * Math.sin(t * 2 + i)) * a})`; ctx.beginPath(); ctx.arc(z.x + Math.cos(ang) * z.radius * (.2 + i * .13), z.y + Math.sin(ang * 1.3) * z.radius * .22, 8 + i * 2.5, 0, TAU); ctx.fill(); }
+      ctx.restore();
+      continue;
+    }
+    if (z.hostile) {
+      ctx.save();
+      const gr = ctx.createRadialGradient(z.x, z.y, z.radius * .12, z.x, z.y, z.radius * 1.08);
+      gr.addColorStop(0, 'rgba(128,232,255,.05)'); gr.addColorStop(.68, `rgba(93,197,255,${(.13 + pulse * .09) * a})`); gr.addColorStop(.92, `rgba(187,247,255,${.32 * a})`); gr.addColorStop(1, 'rgba(120,214,255,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(z.x, z.y, z.radius * 1.08, 0, TAU); ctx.fill();
+      ctx.strokeStyle = `rgba(174,243,255,${(.55 + pulse * .26) * a})`; ctx.lineWidth = 2.2; ctx.setLineDash([10, 9]); ctx.lineDashOffset = -t * 46;
+      ctx.beginPath(); ctx.arc(z.x, z.y, z.radius * (.93 + .04 * pulse), 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(122,220,255,${(.62 + pulse * .22) * a})`; ctx.lineWidth = 1.7;
+      for (let i = 0; i < 7; i++) { const ang = t * .7 + i * TAU / 7, r0 = z.radius * .2, r1 = z.radius * (.8 + .1 * Math.sin(t * 4 + i)); ctx.beginPath(); ctx.moveTo(z.x + Math.cos(ang) * r0, z.y + Math.sin(ang) * r0); ctx.lineTo(z.x + Math.cos(ang + .18 * Math.sin(t * 6 + i)) * r1, z.y + Math.sin(ang + .18 * Math.sin(t * 6 + i)) * r1); ctx.stroke(); }
+      ctx.restore();
+    } else {
+      const gr = ctx.createRadialGradient(z.x, z.y, z.radius * .1, z.x, z.y, z.radius);
+      gr.addColorStop(0, `rgba(255,179,104,${.15 * a})`); gr.addColorStop(.72, `rgba(255,113,76,${(.25 + .09 * pulse) * a})`); gr.addColorStop(1, 'rgba(255,88,60,0)');
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(z.x, z.y, z.radius, 0, TAU); ctx.fill();
+      ctx.strokeStyle = `rgba(255,196,126,${.55 * a})`; ctx.lineWidth = 1.8; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.arc(z.x, z.y, z.radius * .94, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  ctx.restore();
+}
+/** v8 墨盲：乌贼墨云糊住镜头四周，只留角色附近一小圈可读；由 v8InkT 控制淡出。 */
+function drawInkVeil(t) {
+  const k = Math.max(0, player.v8InkT || 0);
+  const fogOn = gunnerMode && v8HasCurse('fog');
+  if (k <= 0 && !fogOn) return;
+  ctx.save();
+  if (k > 0) {
+    const a = Math.min(1, k / .8) * .72, pulse = .5 + .5 * Math.sin(t * 2.4);
+    const g = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * .13, VW / 2, VH / 2, Math.max(VW, VH) * .62);
+    g.addColorStop(0, 'rgba(12,4,24,0)'); g.addColorStop(.42, `rgba(18,7,34,${a * .34})`); g.addColorStop(.78, `rgba(10,4,22,${a * .82})`); g.addColorStop(1, `rgba(4,1,10,${a})`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+    for (let i = 0; i < 8; i++) {
+      const ang = t * .16 + i * TAU / 8, rr = Math.min(VW, VH) * (.28 + .1 * Math.sin(t * .8 + i * 1.7));
+      const x = VW / 2 + Math.cos(ang) * rr * 1.3, y = VH / 2 + Math.sin(ang) * rr;
+      const bg = ctx.createRadialGradient(x, y, 2, x, y, 120 + i * 12);
+      bg.addColorStop(0, `rgba(37,14,62,${a * (.34 + pulse * .1)})`); bg.addColorStop(1, 'rgba(14,4,28,0)');
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(x, y, 120 + i * 12, 0, TAU); ctx.fill();
+    }
+  }
+  if (fogOn) {
+    // 浓墨诅咒：常驻薄墨压暗四周；受伤后 1.6 秒内短暂加重，提醒玩家正在带诅咒作战。
+    const pulse = Math.min(1, (player.v8FogPulseT || 0) / 1.6);
+    const a = .30 + .05 * Math.sin(t * 1.8) + .22 * pulse;
+    const g2 = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * .30, VW / 2, VH / 2, Math.max(VW, VH) * .64);
+    g2.addColorStop(0, 'rgba(10,4,24,0)'); g2.addColorStop(.58, `rgba(10,4,24,${a * .42})`); g2.addColorStop(.86, `rgba(5,2,14,${a * .9})`); g2.addColorStop(1, `rgba(2,1,8,${Math.min(.9, a * 1.18)})`);
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, VW, VH);
+  }
+  ctx.restore();
+}
 function updateV6Hazards(dt) {
   if (!gunnerMode) { if (v6Hazards.length) v6Hazards = []; return; }
   for (const h of v6Hazards) {
@@ -837,6 +1156,9 @@ function resetPlayer() {
   player.grabT = 0; player.grabMax = CRAB_KIT.grip.hold; player.grabMash = 0; player.grabNeed = CRAB_KIT.grip.mash;
   player.grabSourceId = null; player.grabElapsed = 0; player.grabRaw = 0; player.grabPath = null;
   player.stunT = 0; player.crabMarks = {};
+  player.v7 = { counter:0, swings:0, flowStacks:0, bladeStacks:0, lastHitT:-99, lastStandT:0, flowT:0, bladeT:0, miragePending:false, dashHeavyArmed:false };
+  v7Waves.length = 0; v7Zones.length = 0; v7Delayed.length = 0; v8Strikes.length = 0;
+  player.v8InkT = 0; player.v8ShockT = 0; player.v8FogPulseT = 0;
 }
 
 function gunN(id) { return player.upgrades[id] || 0; }
@@ -849,10 +1171,10 @@ const GUNNER_RANK_BASE = Object.freeze({ hp: 1, damage: 1, speed: 1, armor: 0 })
 function recomputeGunner() {
   const n = gunN, rb = GUNNER_RANK_BASE;
   const oldMax = player.maxHp || 0, oldHp = player.hp || 0;
-  player.maxHp = Math.round((100 + 20*n('heart') + 30*n('crown') + 4 * metaLevel('s_hp')) * rb.hp);
-  player.speed = 295 * rb.speed * (1 + .06*n('fin') + .12*n('whirl') + .015 * metaLevel('a_speed'));
-  const dashRecovery = 1 + .012 * metaLevel('a_dash') + (player.hp > 0 && player.hp / Math.max(1, player.maxHp) < .4 ? .20 * n('frenzy') : 0);
-  player.dashMax = 1.05 * Math.pow(.88, n('retide')) * Math.pow(.70, n('whirl')) / dashRecovery;
+  player.maxHp = Math.round((100 + 20*n('heart') + 30*n('crown') + 4 * metaLevel('s_hp')) * rb.hp * (1 + .18 * v7ColBonus('vigil')) * (v8HasDiffDebuff('maxhp') ? .88 : 1));
+  player.speed = 295 * rb.speed * (1 + .06*n('fin') + .12*n('whirl') + .015 * metaLevel('a_speed') + .08 * v7ColBonus('revscale')) * (v8HasDiffDebuff('slow') ? .88 : 1);
+  const dashRecovery = (1 + .012 * metaLevel('a_dash') + (player.hp > 0 && player.hp / Math.max(1, player.maxHp) < .4 ? .20 * n('frenzy') : 0)) * (1 + .10 * v7ColBonus('coralcomb'));
+  player.dashMax = 1.05 * Math.pow(.88, n('retide')) * Math.pow(.70, n('whirl')) / dashRecovery * (v8HasDiffDebuff('dash') ? 1.18 : 1);
   player.stats = {
     damage: rb.damage, fireRate: 1,
     armor: Math.min(.8, rb.armor + .08*n('pearl') + .08*n('crown') + .01 * metaLevel('s_armor')),
@@ -875,11 +1197,14 @@ function gunDamageMul() {
   if ((v.watchUntil || 0) > state.runTime) mul *= 1 + .06 * n('watchtide');
   const shells = Math.floor((state.runBeans || 0) / 100);
   if (n('shellsong') && shells > 0) mul *= 1 + .04 * n('shellsong') * shells;
+  mul *= (1 + .08 * v7ColBonus('redpearl')) * (v8HasCurse('weak') ? .93 : 1);
   return mul;
 }
 function gunCritChance(e, opts = {}) {
   const n = gunN, v = player.v5 || {}, low = player.hp / Math.max(1, player.maxHp) < .5;
   let c = .05 + .08*n('eye') + .15*n('lantern') + .006 * metaLevel('g_crit') + (low ? .12*n('risk') : 0);
+  c += .06 * v7ColBonus('moonpearl');
+  if (gunnerMode && player.weapon === 0) c += .06 * n('b_crit');
   if (gunIsLow()) c += .08 * n('frenzy');
   if (e && (e.elite || e.isBoss)) c += .08*n('hunt');
   const lost = 1 - player.hp / Math.max(1, player.maxHp);
@@ -888,11 +1213,16 @@ function gunCritChance(e, opts = {}) {
   if (opts.forcedCrit) c = 1;
   return Math.max(0, Math.min(1, c));
 }
-function gunCritMultiplier() { return 1.7 + .08*gunN('keen') + .20*gunN('lantern') + .20*gunN('abyss'); }
+function gunCritMultiplier() {
+  let m = 1.7 + .08*gunN('keen') + .20*gunN('lantern') + .20*gunN('abyss') + .15 * v7ColBonus('moonpearl') + .10 * gunN('g_rend');
+  if (gunnerMode && player.weapon === 0) m += .10 * gunN('b_edge');
+  return m;
+}
 function gunFireInterval() {
   const n = gunN, v = player.v5 || {};
   let t = .19;
   t *= Math.pow(.88, n('rapid'));
+  t *= Math.max(.35, 1 - .05 * n('g_rapid'));
   if (n('win') && (v.winUntil || 0) > state.runTime) t *= Math.max(.35, 1 - .08*n('win'));
   if (player.moving) t *= Math.max(.35, 1 - .05*n('runshot'));
   if (n('still') && !player.moving && (v.stillSince || 0) > 0 && state.runTime - v.stillSince >= .45) t *= Math.max(.5, 1 - .05*n('still'));
@@ -903,7 +1233,7 @@ function gunFireInterval() {
   return Math.max(.055, t);
 }
 function gunDashCooldownMax() {
-  const n = gunN; const recovery = 1 + .012 * metaLevel('a_dash') + (gunIsLow() ? .20 * n('frenzy') : 0);
+  const n = gunN; const recovery = (1 + .012 * metaLevel('a_dash') + (gunIsLow() ? .20 * n('frenzy') : 0)) * (1 + .10 * v7ColBonus('coralcomb'));
   return 1.05 * Math.pow(.88, n('retide')) * Math.pow(.70, n('whirl')) / recovery;
 }
 function clearPlayerDebuffs() {
@@ -1272,7 +1602,11 @@ function updatePlayerStatus(dt) {
   if ((!inDive && state.scene !== 'playing') || player.hp <= 0) return;
   const K = ANGLER_KIT;
   if (inDive) {
-    if (player.confusionT > 0) player.confusionT = Math.max(0, player.confusionT - dt);
+  if (player.confusionT > 0) player.confusionT = Math.max(0, player.confusionT - dt);
+  if (player.v7LureT > 0) player.v7LureT = Math.max(0, player.v7LureT - dt);
+  if (player.v8InkT > 0) player.v8InkT = Math.max(0, player.v8InkT - dt);
+  if (player.v8ShockT > 0) player.v8ShockT = Math.max(0, player.v8ShockT - dt);
+  if (player.v8FogPulseT > 0) player.v8FogPulseT = Math.max(0, player.v8FogPulseT - dt);
     if (player.biteT > 0) {
       player.biteT = Math.max(0, player.biteT - dt);
       player.biteTick -= dt;
@@ -1445,7 +1779,7 @@ function healPlayer(amount, quiet = false) {
     amount *= .70;
     if (!quiet) addText(player.x, player.y - 48, '潮蚀 · 治疗 -30%', '#c5a6ff', 13);
   }
-  if (gunnerMode) amount *= 1 + .03 * metaLevel('s_heal');
+  if (gunnerMode) amount *= (1 + .03 * metaLevel('s_heal') + .20 * v7ColBonus('healingcoral')) * (v8HasDiffDebuff('heal') ? .85 : 1);
   const before = player.hp;
   player.hp = Math.min(player.maxHp, player.hp + amount);
   if (gunnerMode && state.runStats) state.runStats.healed = (state.runStats.healed || 0) + Math.max(0, player.hp - before);
@@ -1462,32 +1796,50 @@ const ENEMY_SPECS = {
   den: { name: '潮穴', r: 28, hp: 220, speed: 0, damage: 0, color: '#ffb26b' },
   horner: { name: '潮号手', r: 27, hp: 178, speed: 96, damage: 13, color: '#ffd27e' },
   vice: { name: '暗潮旗手', r: 30, hp: 215, speed: 102, damage: 15, color: '#8bdcff' },
+  v7shark: { name: '刃鲨', r: 60, hp: 1320, speed: 120, damage: 30, color: '#6fdcff' },
+  reefturtle: { name: '礁甲龟', r: 34, hp: 270, speed: 56, damage: 22, color: '#7be0b9' },
+  barnacle: { name: '潮岩藤壶', r: 30, hp: 215, speed: 0, damage: 16, color: '#84f0cf' },
+  thunderloach: { name: '雷纹电鳗', r: 24, hp: 178, speed: 142, damage: 17, color: '#ffe26e' },
+  crownstar: { name: '噬星海星', r: 30, hp: 250, speed: 46, damage: 16, color: '#ffa7c7' },
+  spinedray: { name: '伏沙刺鳐', r: 34, hp: 232, speed: 112, damage: 20, color: '#9ed8ff' },
+  inksquid: { name: '墨囊乌贼', r: 30, hp: 188, speed: 96, damage: 16, color: '#b391ff' },
 };
 /* 活海床的敌怪成长。浅层也比旧曲线更结实、更疼；每下一层，生命按 22%、伤害按 15% 复利增长。
    经典潮图仍用原来的线性成长，这里的常数只给潜游的 makeEnemy 使用。 */
 const DIVE_COMBAT_TUNING = { hpBase: 1.10, hpGrowth: 1.22, dmgBase: 1.08, dmgGrowth: 1.15, eliteHp: 2.55, eliteDmg: 1.40 };
 function diveEnemyScales(depth) {
   const steps = Math.max(0, depth - 1);
+  // v7 早期坡度：一层只发挥约六成、二层八成、三层九成，四层起满额。
+  // 高难度（N8–N10）在前期不再直接叠到打不动的血量，真正压力留到中后层。
+  const early = depth <= 1 ? .62 : depth === 2 ? .80 : depth === 3 ? .92 : 1;
   return {
-    hp: DIVE_COMBAT_TUNING.hpBase * Math.pow(DIVE_COMBAT_TUNING.hpGrowth, steps),
-    dmg: DIVE_COMBAT_TUNING.dmgBase * Math.pow(DIVE_COMBAT_TUNING.dmgGrowth, steps),
+    hp: DIVE_COMBAT_TUNING.hpBase * Math.pow(DIVE_COMBAT_TUNING.hpGrowth, steps) * early,
+    dmg: DIVE_COMBAT_TUNING.dmgBase * Math.pow(DIVE_COMBAT_TUNING.dmgGrowth, steps) * (depth <= 1 ? .72 : depth === 2 ? .86 : depth === 3 ? .94 : 1),
   };
 }
 const DEPTH_META = [
   { name: '微光回廊', sub: '第一章 · 微光浅海 · 气泡珊瑚与轻暗流' },
   { name: '珊瑚井', sub: '第一章 · 微光浅海 · 潮声在井壁间回荡' },
-  { name: '潮声墓道', sub: '第一章章末 · 微光浅海 · 章末守卫' },
-  { name: '蓝洞沉阶', sub: '第二章 · 沉船暗流 · 水母与甲壳暗流' },
+  { name: '潮声墓道', sub: '第一章 · 微光浅海 · 号手与旗手随队巡游' },
+  { name: '浅滩祭台', sub: '第一章首领 · 微光浅海 · 渊底巨螯' },
+  { name: '蓝洞沉阶', sub: '第二章 · 沉船暗流 · 礁甲龟与墨囊乌贼' },
   { name: '遗失祭坛', sub: '第二章 · 沉船暗流 · 旧日的供奉者仍未安息' },
-  { name: '无光珊瑚林', sub: '第二章章末 · 沉船暗流 · 章末守卫' },
+  { name: '断桅沉街', sub: '第二章 · 沉船暗流 · 雷纹电鳗开始现身' },
+  { name: '暗流斗场', sub: '第二章首领 · 沉船暗流 · 溟刃·刃鲨' },
   { name: '沸潮裂口', sub: '第三章 · 热泉裂谷 · 热泉喷口与灼烧地面' },
-  { name: '无光热泉', sub: '第三章 · 热泉裂谷 · 只在生物光里辨路' },
-  { name: '失灯火泉', sub: '第三章章末 · 热泉裂谷 · 章末守卫' },
-  { name: '潮心长廊', sub: '第四章 · 潮心王座 · 复合词缀与潮群大军' },
-  { name: '无光潮眼', sub: '第四章 · 潮心王座 · 所有潮声汇聚于此' },
-  { name: '潮心王座', sub: '终章 · 潮心王座 · 渊底巨螯等候多时' },
+  { name: '无光热泉', sub: '第三章 · 热泉裂谷 · 噬星海星与电鳗' },
+  { name: '失灯火泉', sub: '第三章 · 热泉裂谷 · 只在生物光里辨路' },
+  { name: '热泉斗场', sub: '第三章首领 · 热泉裂谷 · 渊底巨螯' },
+  { name: '潮声长廊', sub: '第四章 · 无光回廊 · 刺尾鳐伏沙的深沟' },
+  { name: '无光潮眼', sub: '第四章 · 无光回廊 · 潮岩藤壶架起炮阵' },
+  { name: '古纹长阶', sub: '第四章 · 无光回廊 · 六种深海凶物混编' },
+  { name: '溟渊斗场', sub: '第四章首领 · 无光回廊 · 溟刃·刃鲨' },
+  { name: '无光海沟', sub: '第五章 · 潮心王座 · 所有深海机制汇流' },
+  { name: '王座前庭', sub: '第五章 · 潮心王座 · 潮群大军与复合词缀' },
+  { name: '潮心祭坛', sub: '第五章 · 潮心王座 · 最后一道潮压' },
+  { name: '潮心王座', sub: '终章 · 潮心王座 · 渊底巨螯守着最后的潮心' },
 ];
-// 经典潮图仍是原来的八层与旧层名；四章十二层的新名字只属于逐潮模式，不能串到经典航路里。
+// 经典潮图仍是原来的八层与旧层名；五章二十层的新名字只属于逐潮模式，不能串到经典航路里。
 const CLASSIC_DEPTH_META = DEPTH_META.slice(0, 6).map((m, i) => ({ name: m.name, sub: `第${i + 1}层 · 潮雾深处` })).concat([
   { name: '深渊潮眼', sub: '第七层 · 潮眼凝视' },
   { name: '渊底王座', sub: '第八层 · 巨螯盘踞' },
@@ -1497,7 +1849,7 @@ function depthMetaAt(depth) {
   return arr[Math.max(1, Math.min(arr.length, depth | 0)) - 1] || arr[0];
 }
 function isBossDepth(depth) {
-  return gunnerMode ? (depth | 0) % 3 === 0 : (depth | 0) === 8;
+  return gunnerMode ? (depth | 0) % 4 === 0 : (depth | 0) === 8;
 }
 
 /** 战潮：只按已经打赢的作战场次成长；每场敌人更硬、更疼，30 场封顶。 */
@@ -1536,7 +1888,7 @@ function makeEnemy(type, x, y, elite = false) {
   const hpScale = inDive ? diveHpScale : 1 + 0.155 * (depth - 1);
   const dmgScale = inDive ? diveDmgScale : 1 + 0.068 * (depth - 1);
   const heat = battleHeat(state.battles);
-  const isBoss = type === 'crab';
+  const isBoss = type === 'crab' || type === 'v7shark';
   let hp = (isBoss ? 880 : spec.hp * hpScale) * heat.hpScale;
   let dmg = (isBoss ? 20 : spec.damage) * dmgScale * heat.damageScale;
   let r = spec.r, speed = spec.speed;
@@ -1544,7 +1896,7 @@ function makeEnemy(type, x, y, elite = false) {
   const isElite = (elite || type === 'angler') && !isBoss;
   if (isElite) { const eliteHp = inDive ? DIVE_COMBAT_TUNING.eliteHp : 2.3, eliteDmg = inDive ? DIVE_COMBAT_TUNING.eliteDmg : 1.28; hp *= eliteHp; dmg *= eliteDmg; r *= 1.27; speed *= 0.92; }
   if (gunnerMode && inDive) {
-    const roles = { oyster:{hp:1.6,dmg:.95,spd:.88,r:1.08}, shrimp:{hp:.85,dmg:.85,spd:1.18,r:1}, jelly:{hp:1.05,dmg:1,spd:1,r:.95}, angler:{hp:1.06,dmg:1.05,spd:1.05,r:1}, crab:{hp:1.18,dmg:1.05,spd:1.03,r:1} }[type];
+    const roles = { oyster:{hp:1.6,dmg:.95,spd:.88,r:1.08}, shrimp:{hp:.85,dmg:.85,spd:1.18,r:1}, jelly:{hp:1.05,dmg:1,spd:1,r:.95}, angler:{hp:1.06,dmg:1.05,spd:1.05,r:1}, crab:{hp:1.18,dmg:1.05,spd:1.03,r:1}, v7shark:{hp:1.05,dmg:1.04,spd:1.04,r:1}, reefturtle:{hp:1.08,dmg:1,spd:.95,r:1}, barnacle:{hp:1,dmg:1,spd:1,r:1}, thunderloach:{hp:.95,dmg:1,spd:1.05,r:1}, crownstar:{hp:1.04,dmg:1,spd:.9,r:1}, spinedray:{hp:1,dmg:1,spd:1.06,r:1}, inksquid:{hp:.98,dmg:1,spd:1,r:1} }[type];
     if (roles) { hp *= roles.hp; dmg *= roles.dmg; speed *= roles.spd; r *= roles.r; }
   }
   const e = {
@@ -1595,6 +1947,17 @@ function makeEnemy(type, x, y, elite = false) {
     else if (type === 'vice') { e.v6Role = 'vice'; e.bannerCd = rand(1.3, 2.1); }
   }
   e.alertT = 0; e.diveWave = 0;
+  if (type === 'v7shark') {
+    e.isBoss = true; e.v7Shark = true; e.v7Enraged = false; e.v7EnrageAnim = 0;
+    e.v7Skill = null; e.v7SkillT = 0; e.v7Cd = 1.8; e.v7Next = 0; e.v7Aim = 0; e.v7DashLeft = 0;
+    e.v7Vortex = null; e.v7Spin = 0; e.v7HitCd = 0; e.v7Exposed = false; e.v7Submerged = 0;
+  }
+  // v8 新敌状态：全部按 0/基准初始化，旧存档与试验场也能安全读到。
+  e.v8Cd = type === 'reefturtle' ? rand(2.2, 3.2) : type === 'barnacle' ? rand(1.6, 2.4) : type === 'thunderloach' ? rand(1.8, 2.8) : type === 'crownstar' ? rand(.8, 1.4) : type === 'spinedray' ? rand(2.2, 3.2) : type === 'inksquid' ? rand(2.0, 3.0) : 1.4;
+  e.v8CastT = 0; e.v8Shell = 0; e.v8ExposedT = 0; e.v8RegenDelay = 0; e.v8RegenOn = false;
+  e.v8Line = null; e.v8ZapT = 0; e.v8Burrow = 0; e.v8SkillT = 0; e.v8MovePhase = rand(0, TAU);
+  e.v8AuraAtk = 1; e.v8AuraSpd = 1; e.v8AuraShowAtk = false; e.v8AuraShowSpd = false; e.v8BuffAtk = false; e.v8BuffSpd = false;
+  e.v8Wobble = rand(0, TAU);
   return e;
 }
 
@@ -1692,6 +2055,7 @@ function gunHitEnemy(e, baseDamage, kx = 0, ky = 0, opts = {}) {
   const fullEnemy = e.hp >= e.maxHp - 1e-6;
   let crit = !!opts.forcedCrit;
   if (!proc && opts.canCrit !== false && !crit) crit = Math.random() < gunCritChance(e);
+  if (!proc && !crit && opts.fromGun && n('g_rend') > 0 && fullEnemy) crit = true;
   const mulHit = crit ? gunCritMultiplier() : 1;
   let dmg = baseDamage * mulHit;
   if (!proc && !opts.fixed) {
@@ -1703,15 +2067,28 @@ function gunHitEnemy(e, baseDamage, kx = 0, ky = 0, opts = {}) {
     if (Math.hypot(e.x - player.x, e.y - player.y) <= 240) dmg *= 1 + .10 * n('near');
     if ((ev.bandUntil || 0) > state.runTime) dmg *= 1 + .06 * n('mark');
     if (opts.chainHits) dmg *= 1 + .12 * n('chain') * opts.chainHits;
-    if (ev.broken > 0) { dmg *= 1.12; dmg *= 1 + .08 * n('heavybreak'); }
+    if (ev.broken > 0) { dmg *= 1.35; dmg *= 1 + .08 * n('heavybreak'); }
     if (opts.hitWeak) { dmg *= 1.5; dmg *= 1 + .20 * n('hunterking'); }
     if (opts.extraDamage) dmg *= 1 + opts.extraDamage;
     if ((ev.burnUntil || 0) > state.runTime) dmg *= 1; // 灼烧只增幅失衡，不额外改变该次武器直伤
     const travelStacks = Math.min(8, Math.floor((opts.travelAge || 0) / .15));
     if (n('farsea') && travelStacks > 0) dmg *= 1 + .06 * n('farsea') * travelStacks;
+    if (opts.v7Blade && e.hp / Math.max(1, e.maxHp) < .30) dmg *= 1 + .25 * n('b_execute');
+    if (e.v7Exposed) dmg *= 1.35;
+    if (opts.fromGun) {
+      const edist = Math.hypot(e.x - player.x, e.y - player.y);
+      if (edist <= 260) dmg *= 1 + .05 * n('g_caliber');
+      if (edist <= 260) dmg *= 1 + .06 * n('g_gear');
+      if (edist >= 380) dmg *= 1 + .10 * n('g_pierce');
+      if ((ev.slowUntil || 0) > state.runTime) dmg *= 1 + .08 * n('g_frost');
+      if (fullEnemy) dmg *= 1 + .25 * n('g_rend');
+    }
   }
   if (hasAffix(e,'铁甲')) dmg *= .80;
+  if (e.type === 'reefturtle' && e.v8Shell > 0) dmg *= .28;
   if (hasAffix(e,'护法') && enemies.some(o => o.id !== e.id && !o.dead && hasAffix(o,'护法') && Math.hypot(o.x-e.x,o.y-e.y) <= 190)) dmg *= .82;
+  if (v7HasCol('denheart') && (e.v6Den || e.v6Role === 'horner' || e.v6Role === 'vice' || e.type === 'horner' || e.type === 'vice' || e.type === 'den')) dmg *= 1.25;
+  if (v7HasCol('abyssbrand') && e.isBoss) dmg *= 1.15;
   dmg = Math.max(1, Math.round(dmg));
   // 普通/精锐的「潮盾」：先吃潮盾再掉生命；完全吸收时只反馈护盾数值。
   if (ev.v6Shield > 0) {
@@ -1727,6 +2104,7 @@ function gunHitEnemy(e, baseDamage, kx = 0, ky = 0, opts = {}) {
     dmg = Math.max(1, Math.round(dmg - wardStore));
   }
   e.hp -= dmg; e.hitFlash = .12;
+  if (e.type === 'crownstar') e.v8RegenDelay = 0;
   if (state.runStats) { state.runStats.damageDealt = (state.runStats.damageDealt || 0) + dmg; if (crit) state.runStats.crits = (state.runStats.crits || 0) + 1; }
   if (!e.isBoss) { const resist = e.elite ? .48 : 1; const kb = opts.isDash ? 1 : 1 + .15 * n('string'); e.kx += kx * resist * kb; e.ky += ky * resist * kb; }
   addText(e.x + rand(-9,9), e.y - e.r - (e.isBoss ? 14 : 5), warded ? dmg + ' 减伤' : dmg, warded ? '#b9e9ff' : crit ? '#ffe393' : '#f3feff', crit ? 23 : 15.5);
@@ -1746,7 +2124,12 @@ function gunHitEnemy(e, baseDamage, kx = 0, ky = 0, opts = {}) {
     const burnDaze = burningTarget ? 1 + .15 * (n('burn') + n('burnheart')) : 1;
     const hunterDaze = opts.hitWeak ? 1 + .30 * n('hunterking') : 1;
     const echoDaze = (ev.sonarMarkUntil || 0) > state.runTime ? 1.15 : 1;
-    if (!opts.isDash) ev.daze += dmg * (crit ? .65 : .80) * (opts.hitWeak ? 1.25 : 1) * burnDaze * hunterDaze * echoDaze;
+    let postureMul = 1;
+    if (opts.v7Blade) {
+      postureMul = (opts.v7Heavy ? 1.65 : .85) + .15 * n('b_armorbreak');
+      if (opts.v7Heavy) postureMul += .10 * n('b_heavy') + .08 * n('b_thin');
+    }
+    if (!opts.isDash) ev.daze += dmg * (crit ? .65 : .80) * (opts.hitWeak ? 1.25 : 1) * burnDaze * hunterDaze * echoDaze * postureMul;
     else ev.daze += dmg * .60 * burnDaze * echoDaze;
   }
   if (ev.broken > 0) {
@@ -1761,6 +2144,8 @@ function gunHitEnemy(e, baseDamage, kx = 0, ky = 0, opts = {}) {
   }
   if (n('burn') > 0) { ev.burnHits = (ev.burnHits || 0) + 1; if (ev.burnHits >= 5) { ev.burnHits = 0; v6ApplyBurn(e, 3, gunBaseDamage() * .10 * n('burn')); addText(e.x, e.y-e.r-26, '燃珠', '#ffb469', 13); } }
   if (n('burnheart') > 0) v6ApplyBurn(e, 3, dmg * .12 * n('burnheart'));
+  if (n('g_frost') > 0) { ev.slowUntil = Math.max(ev.slowUntil || 0, state.runTime + 1.2); ev.slowPct = Math.max(ev.slowPct || 0, .16 * n('g_frost') * (e.isBoss ? .5 : 1)); }
+  if (opts.v7Ember && n('g_emberrain') > 0) v6ApplyBurn(e, 3, gunBaseDamage() * .20 * n('g_emberrain'));
   if (n('rhythm') > 0 && opts.kind === 'main' && !opts.isDash) {
     const vg = player.v5.gun;
     const maxBeats = 4 * n('rhythm');
@@ -1776,8 +2161,43 @@ function gunHitEnemy(e, baseDamage, kx = 0, ky = 0, opts = {}) {
     const ratio = n('starfire') >= 2 ? .40 : .25;
     for (const o of enemies.slice()) if (!o.dead && o.id !== e.id && Math.hypot(o.x-e.x,o.y-e.y) <= 150) gunHitEnemy(o, dmg * ratio, 0, 0, {proc:true, canCrit:false, noWard:true});
   }
+  if (crit && opts.fromGun && n('g_spark') > 0 && player.v7 && (state.runTime - (player.v7.sparkT || -99)) >= .6) {
+    player.v7.sparkT = state.runTime;
+    const cnt = Math.min(10, 3 + Math.max(0, n('g_spark') - 1));
+    for (let i = 0; i < cnt; i++) {
+      const a = (i / cnt) * TAU + rand(-.2, .2);
+      spawnGunnerProjectile(a, gunBaseDamage() * .25 * n('g_spark'), { kind:'echo', originX:e.x, originY:e.y, canCrit:false, lifeMul:.55 });
+    }
+    addText(e.x, e.y - e.r - 22, '星屑', '#ffe6a1', 12);
+  }
+  if (e.hp <= 0 && opts.fromGun && n('g_overload') > 0 && (state.runTime - ((player.v7 && player.v7.overloadT) || -99)) >= .4 && player.v7) {
+    player.v7.overloadT = state.runTime;
+    ripple(e.x, e.y, '#ffc37a', 16, 130, .45, 2.8); burst(e.x, e.y, '#ffe0ae', 15, 190, .45, 2.6, 'spark');
+    for (const o of enemies.slice()) if (!o.dead && o.id !== e.id && Math.hypot(o.x - e.x, o.y - e.y) <= 130) gunHitEnemy(o, gunBaseDamage() * .40 * n('g_overload'), 0, 0, {proc:true, canCrit:false, noWard:true});
+  }
   if (!e.dead && e.hp > 0 && ev.broken <= 0 && ev.daze >= ev.dazeMax) {
     ev.daze = 0; ev.broken = (e.isBoss ? 1.20 : 1.85) * (hasAffix(e,'王冠·狂涛') && e.hp / Math.max(1,e.maxHp) < .5 ? 1.30 : 1);
+    ev.v7BrokenAt = state.runTime;
+    // 架势击空＝真正断招：武器/号角/灯饵/水母脉冲/首领蓄力都会被这一下打断。
+    e.lampWarnT = 0; e.biteWarnT = 0; e.lampFlashT = 0; e.hornWindT = 0; e.bannerWindT = 0; e.jellyCastT = 0;
+    if (e.type === 'angler') { e.v7LungeT = 0; e.v7MissT = 0; e.biteCd = Math.max(e.biteCd || 0, 1.4); }
+    if (e.type === 'jelly') { e.v7JellyCharge = 0; e.v7Exposed = false; e.mode = 'idle'; e.shootCd = Math.max(e.shootCd || 0, 1.6); e.v7JellyStunned = 1.2; }
+    if (e.type === 'v7shark') {
+      e.v7Skill = 'recover'; e.v7SkillT = Math.max(e.v7SkillT || 0, e.isBoss ? 1.15 : 1.15); e.mode = 'recover'; e.v7Spin = 0; e.v7Vortex = null; e.v7Submerged = 0; e.v7Exposed = true; e.v7Cd = Math.max(e.v7Cd || 0, 1.2); e.contactCd = 999;
+    }
+    if (V8_NEW_TYPES.includes(e.type)) {
+      e.v8CastT = 0; e.shootCd = Math.max(e.shootCd || 0, 1.4);
+      if (e.type === 'reefturtle') { e.v8Shell = 0; e.v8Cd = Math.max(e.v8Cd || 0, 3.5); e.v8ExposedT = 1.8; e.v7Exposed = true; e.contactCd = Math.max(e.contactCd || 0, .2); addText(e.x, e.y - e.r - 42, '龟壳震裂 · 露出破绽', '#c8f8e6', 14); }
+      if (e.type === 'thunderloach') { e.v8Line = null; e.v8ZapT = 0; e.v8Cd = Math.max(e.v8Cd || 0, 1.8); }
+      if (e.type === 'barnacle') { e.v8Cd = 0; addText(e.x, e.y - e.r - 40, '藤壶炮哑火', '#bdf7e6', 13); }
+      if (e.type === 'crownstar') { e.v8ExposedT = 1.6; e.v7Exposed = true; }
+      if (e.type === 'spinedray') {
+        for (const s of v8Strikes) if (s.ownerId === e.id) s.cancel = true;
+        e.v8Burrow = 3; e.v8SkillT = .75; e.v7Exposed = true; e.contactCd = 999; e.mode = 'recover';
+        addText(e.x, e.y - e.r - 40, '伏沙被打断', '#c8f1ff', 13);
+      }
+      if (e.type === 'inksquid') { e.v8Cd = Math.max(e.v8Cd || 0, 1.6); }
+    }
     ev.slowUntil = Math.max(ev.slowUntil || 0, state.runTime + ev.broken);
     // 潮盾被失衡震破，自身踉跄：延緩动作并多停顿一下。
     if (hasAffix(e,'潮盾') && ev.v6Shield > 0) {
@@ -1798,6 +2218,7 @@ function gunHitEnemy(e, baseDamage, kx = 0, ky = 0, opts = {}) {
     }
   }
   if (e.type === 'crab' && e.hp > 0) crabWard(e, wardSource, {...opts, wardStore});
+  if (opts.v7Blade) v7BladeStatusHook(e, dmg, crit, opts);
   if (e.hp <= 0) killEnemy(e);
   return true;
 }
@@ -1989,6 +2410,9 @@ function hurtPlayer(rawDamage, sourceX = player.x, sourceY = player.y, opts = {}
   // 咬住的起始伤害要能穿过自身受击无敌；持续伤害/流血是状态伤害，闪避不能清除它，但也不会刷新受击无敌。
   if (!tick && (player.dashTime > 0 || (player.invuln > 0 && !returnAfterOwnHit && !grab))) return false;
   let incoming = rawDamage, armorNow = player.stats.armor;
+  if (v7HasCol('abyssbrand')) incoming *= 1.15;
+  if (v7HasCol('ironkelp')) incoming *= .92;
+  if (v8HasCurse('fragile')) incoming *= 1.12;
   if (gunnerMode && player.stats) {
     const v = player.v5 || (player.v5 = {});
     v.hurtUntil = state.runTime + 1.2;
@@ -2010,6 +2434,7 @@ function hurtPlayer(rawDamage, sourceX = player.x, sourceY = player.y, opts = {}
     }
   }
   player.hp -= dmg;
+  if (gunnerMode && dmg > 0 && v8HasCurse('fog')) player.v8FogPulseT = 1.6;
   if (gunnerMode && dmg > 0 && state.runStats) state.runStats.damageTaken = (state.runStats.damageTaken || 0) + dmg;
   if (gunnerMode && dmg > 0 && opts.attacker && !opts.attacker.dead) {
     const atk = opts.attacker;
@@ -2060,10 +2485,11 @@ function hurtPlayer(rawDamage, sourceX = player.x, sourceY = player.y, opts = {}
 
 function applyBoon(id) {
   if (gunnerMode) {
-    const g = GUNNER_BY_ID[id]; if (!g) return;
-    grantGunnerCard(id); recomputeStats();
+    const g = GUNNER_BY_ID[id]; if (!g) return false;
+    if (!grantGunnerCard(id)) return false;
+    recomputeStats();
     state.codexSeen = state.codexSeen || {}; state.codexSeen[id] = true; saveTideMeta();
-    return;
+    return true;
   }
   const b = BOON_BY_ID[id]; if (!b) return;
   player.upgrades[id] = (player.upgrades[id] || 0) + 1;
@@ -2075,7 +2501,8 @@ function applyBoon(id) {
 function rollBoons(count = 3, whiteOnly = false) {
   if (gunnerMode) {
     const d = state.depth || 1, r = Math.random;
-    const pool = GUNNER_CARDS.filter(b => b.tier < 2 && (!whiteOnly || b.tier === 0));
+    // 每张潮印一局只能获取一次；只抽当前武器可用的未持有牌。
+    const pool = GUNNER_CARDS.filter(b => b.tier < 2 && (!whiteOnly || b.tier === 0) && gunN(b.id) <= 0 && v7CardAllowed(b));
     const out = [];
     while (out.length < count && pool.length) {
       const weights = pool.map(b => b.tier === 0 ? 1 : .28 + d * .075);
@@ -2101,7 +2528,7 @@ function rollBoons(count = 3, whiteOnly = false) {
 
 function rollRelics(count = 3) {
   if (gunnerMode) {
-    const pool = GUNNER_CARDS.filter(b => b.tier === 2);
+    const pool = GUNNER_CARDS.filter(b => b.tier === 2 && gunN(b.id) <= 0 && v7CardAllowed(b));
     const out = []; while (out.length < count && pool.length) { const idx = (Math.random() * pool.length) | 0; out.push(pool[idx]); pool.splice(idx, 1); }
     return out;
   }
@@ -2222,6 +2649,19 @@ function openReward(context = null) {
   state.sonarMode = false;
   clearPlayerDebuffs();
   state.rewardChoices = state.rewardContext.type === 'relic' ? rollRelics(3) : state.rewardContext.type === 'start' ? rollBoons(3, true) : rollBoons(3);
+  // 127 张潮印全部拿完后奖池会空；此时不再留下无法操作的三选一，而是把奖励折算成潮贝与治疗。
+  if (gunnerMode && state.rewardChoices.length === 0 && state.rewardContext.type !== 'start') {
+    const ctx = state.rewardContext, d = state.dive;
+    if (d) {
+      const site = d.sites.find(s => s.id === ctx.diveSiteId) || null;
+      if (site) { site.cleared = true; site.revealed = true; site.rewardReady = false; site.rewardKind = null; }
+      addBeans(30, { noBonus: true }); healPlayer(Math.round(player.maxHp * .12), true);
+      d.log.unshift('本局潮印已尽，三选一化光散去 · 折算 30 潮贝与 12% 生命。'); if (d.log.length > 6) d.log.length = 6;
+    }
+    state.rewardChoices = []; state.rewardContext = null; state.scene = 'dive';
+    Sound.pickup(); resumeDive(); showToast('本局潮印已尽 · 化作 30 潮贝与暖流'); saveRun('dive');
+    return;
+  }
   input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); refreshTouchUI();
   hideDiveUi();
   if (state.rewardContext.type !== 'start') {
@@ -2860,10 +3300,247 @@ function fireRanged(angle) {
   state.shake = Math.max(state.shake, 1.1);
 }
 
+/* ───────────────────────────── v7 珊瑚刃：近战/重击、月牙潮刃与炽热潮池 ───────────────────────────── */
+const v7Waves = [], v7Zones = [], v7Delayed = [];
+/* v8：新敌的延迟落点、墨雾与状态计时；只在逐潮潜游里使用，进层/重开时清空。 */
+const v8Strikes = [];
+const V8_NEW_TYPES = ['reefturtle', 'barnacle', 'thunderloach', 'crownstar', 'spinedray', 'inksquid'];
+const V8_AURA_RADIUS = 250, V8_AURA_ATK = 1.20, V8_AURA_SPD = 1.20;
+let v7WaveSerial = 0;
+function v7BladeInterval() {
+  const n = gunN, lv = n('b_swift'), flow = n('b_flow') > 0 ? ((player.v7 && player.v7.flowStacks) || 0) * .02 * n('b_flow') : 0;
+  let t = (.38 * Math.max(.35, 1 - .08 * lv)) / (1 + flow);
+  const beats = (player.v5 && player.v5.gun && player.v5.gun.beats) || 0;
+  if (n('rhythm') && beats > 0) t *= Math.pow(.975, Math.min(12, beats));
+  return Math.max(.08, t);
+}
+function v7BladeBaseDamage(heavy, opts = {}) {
+  const n = gunN, v = player.v7 || {};
+  let mul = 1 + .12 * n('b_sharpen');
+  if (heavy) mul *= 1 + .20 * n('b_heavy');
+  if (heavy && (player.v5?.afterDashUntil || 0) > state.runTime) mul *= 1 + .10 * n('b_dashheavy');
+  if (player.hp / Math.max(1, player.maxHp) < .40) mul *= 1 + .10 * n('b_laststand');
+  if (!opts.noStacks) {
+    if (n('b_bladeintent') > 0) mul *= 1 + .02 * n('b_bladeintent') * Math.min(6 * n('b_bladeintent'), v.bladeStacks || 0);
+    if (n('b_resonance') > 0) {
+      const dirs = new Set();
+      for (const c of GUNNER_CARDS) if (c.dir && c.dir !== '通用' && n(c.id) > 0) dirs.add(c.dir);
+      mul *= 1 + .03 * n('b_resonance') * dirs.size;
+    }
+  }
+  return 46 * gunDamageMul() * mul * (heavy ? 1.85 : 1);
+}
+function v7BladeCut(angle, range, half, spin, heavy, px, py) {
+  const n = gunN, lvP = n('b_parry'), lvS = n('b_sunder');
+  if (lvP <= 0 && lvS <= 0) return 0;
+  px = px ?? player.x; py = py ?? player.y;
+  let cut = 0;
+  for (const b of eBullets) {
+    if (b.dead) continue;
+    const dx = b.x - px, dy = b.y - py, d = Math.hypot(dx, dy);
+    if (d > range + b.r || (!spin && Math.abs(angleDiff(angle, Math.atan2(dy, dx))) > half + .12)) continue;
+    b.dead = true; cut++;
+    burst(b.x, b.y, '#c8fbff', 6, 150, .3, 2.2, 'spark');
+    if (lvS > 0) {
+      const target = enemies.filter(o => !o.dead && o.spawnT <= .28 && Math.hypot(o.x - px, o.y - py) <= 520)
+        .sort((a, c) => Math.hypot(a.x - px, a.y - py) - Math.hypot(c.x - px, c.y - py))[0];
+      if (target) {
+        const a = Math.atan2(target.y - py, target.x - px);
+        v7Waves.push({ x: px, y: py, vx: Math.cos(a) * 680, vy: Math.sin(a) * 680, angle: a, damage: gunBaseDamage() * .40 * lvS, life: .65, hitIds: new Set(), pierce: 1, radius: 22, heavy: false, v7Wave: true, noSplit: true });
+        v7WaveSerial++;
+      }
+    }
+  }
+  if (cut > 0) {
+    Sound.deflect();
+    if (lvS > 0 && player.v7 && (state.runTime - (player.v7.sunderDashT || -99)) >= 2.5) { player.v7.sunderDashT = state.runTime; player.dashCd = 0; addText(player.x, player.y - 36, '断浪 · 闪避已刷新', '#bdf6ff', 13); }
+    if (lvP > 0) {
+      for (const e of enemies) {
+        if (e.dead || e.spawnT > .28 || Math.hypot(e.x - px, e.y - py) > range + 70) continue;
+        const ev = v5Enemy(e);
+        if (ev.broken <= 0) ev.daze = Math.min(ev.dazeMax, ev.daze + 12 * lvP * (heavy ? 1.5 : 1));
+      }
+    }
+    return cut;
+  }
+  return 0;
+}
+function v7BladeStatusHook(e, dmg, crit, opts) {
+  if (!e || e.dead) return;
+  const n = gunN, lvF = n('b_fire');
+  const ev = v5Enemy(e);
+  const base = gunBaseDamage();
+  const burning = (ev.burnUntil || 0) > state.runTime;
+  const slowed = (ev.slowUntil || 0) > state.runTime;
+  if (lvF > 0) v6ApplyBurn(e, 3, base * .08 * lvF);
+  if (opts.v7Wave && !opts.v7NoSplit && n('b_moonwheel') > 0) {
+    const a = opts.waveAngle ?? player.facing;
+    for (const da of [-.34, .34]) {
+      const aa = a + da;
+      v7Waves.push({ x: e.x, y: e.y, vx: Math.cos(aa) * 560, vy: Math.sin(aa) * 560, angle: aa, damage: base * .30 * n('b_moonwheel'), life: .55, hitIds: new Set([e.id]), pierce: 2, radius: 20, heavy: false, v7Wave: true, noSplit: true });
+    }
+  }
+  if (e.hp <= 0 && n('b_afterdash') > 0) player.dashCd = Math.max(0, player.dashCd - .12 * n('b_afterdash'));
+  if (n('b_return') > 0 && (state.runTime - ((player.v7 && player.v7.returnT) || -99)) >= .25) {
+    player.v7.returnT = state.runTime; player.dashCd = Math.max(0, player.dashCd - .04 * n('b_return'));
+  }
+  if (n('b_leech') > 0 && (state.runTime - ((player.v7 && player.v7.leechT) || -99)) >= .5) {
+    player.v7.leechT = state.runTime; healPlayer(n('b_leech'), true);
+  }
+  if (n('b_tread') > 0) player.v7.treadUntil = state.runTime + .8;
+  if (crit && n('b_mirror') > 0 && !opts.v7Wave) {
+    v7Waves.push({ x: e.x, y: e.y, vx: Math.cos(opts.waveAngle ?? player.facing) * 620, vy: Math.sin(opts.waveAngle ?? player.facing) * 620, angle: opts.waveAngle ?? player.facing, damage: base * .40 * n('b_mirror'), life: .5, hitIds: new Set([e.id]), pierce: 1, radius: 20, heavy: false, v7Wave: true, noSplit: true, noTrigger: true });
+  }
+  if (crit && n('b_blood') > 0 && (state.runTime - ((player.v7 && player.v7.bloodT) || -99)) >= 1.0) {
+    player.v7.bloodT = state.runTime; healPlayer(Math.round(player.maxHp * .02 * n('b_blood')), true);
+  }
+  if (opts.v7Heavy && n('b_thin') > 0 && ev.broken > 0) {
+    const add = Math.max(0, .20 * n('b_thin') - (ev.v7ThinExt || 0));
+    if (add > 0) { ev.broken += add; ev.v7ThinExt = (ev.v7ThinExt || 0) + add; }
+  }
+  if (n('b_falltide') > 0 && (ev.broken > 0 || burning || slowed) && (state.runTime - (ev.v7FallT || -99)) >= .8) {
+    ev.v7FallT = state.runTime;
+    for (const o of enemies.slice()) if (!o.dead && o.id !== e.id && Math.hypot(o.x - e.x, o.y - e.y) <= 120) gunHitEnemy(o, base * .20 * n('b_falltide'), 0, 0, {proc:true, canCrit:false, noWard:true});
+    ripple(e.x, e.y, '#8fe8ff', 12, 110, .35, 2);
+  }
+  if (n('b_tideburst') > 0 && (ev.broken > 0 || burning || slowed) && (state.runTime - (ev.v7TideT || -99)) >= 1.2) {
+    ev.v7TideT = state.runTime;
+    ripple(e.x, e.y, '#ffd693', 22, 175, .5, 3); burst(e.x, e.y, '#ffe8b8', 22, 220, .5, 2.8, 'spark'); state.shake = Math.max(state.shake, 6);
+    for (const o of enemies.slice()) {
+      if (o.dead || o.spawnT > .28 || Math.hypot(o.x - e.x, o.y - e.y) > 150) continue;
+      gunHitEnemy(o, base * .50 * n('b_tideburst'), 0, 0, {proc:true, canCrit:false, noWard:true});
+      const ov = v5Enemy(o); if (!o.dead && ov.broken > 0) ov.broken += .5;
+    }
+    addText(e.x, e.y - e.r - 30, '潮尽爆', '#ffe0a0', 16);
+  }
+  if (e.hp <= 0 && n('b_molten') > 0 && (burning || lvF > 0)) {
+    v7Zones.push({ x: e.x, y: e.y, radius: 86, until: state.runTime + 2, next: state.runTime + .28, dps: base * .15 * n('b_molten') });
+  }
+}
+function v7BladeSweep(spec) {
+  const px = spec.x ?? player.x, py = spec.y ?? player.y;
+  const heavy = !!spec.heavy, spin = !!spec.spin, half = spin ? Math.PI : spec.half;
+  player.swingDir = -(player.swingDir || 1);
+  slashes.push({ x: px, y: py, angle: spec.angle, dir: player.swingDir, t: 0, dur: heavy ? .27 : .2, range: spec.range, v7: true, heavy, spin, tag: spec.tag || '' });
+  const cx = Math.cos(spec.angle), cy = Math.sin(spec.angle);
+  burst(px + cx * spec.range * .7, py + cy * spec.range * .7, heavy ? '#ffd2a6' : '#bafaff', heavy ? 9 : 5, heavy ? 170 : 130, .26, 2.2, 'spark');
+  let hitAny = false;
+  const shotId = spec.shotId || ('blade' + Math.floor(state.runTime * 1000) + Math.random().toString(36).slice(2, 6));
+  for (const e of enemies.slice()) {
+    if (!e || e.dead || e.spawnT > .28) continue;
+    const dx = e.x - px, dy = e.y - py, d = Math.hypot(dx, dy);
+    if (d > spec.range + e.r || (!spin && Math.abs(angleDiff(spec.angle, Math.atan2(dy, dx))) > spec.half + Math.min(.24, e.r / Math.max(1, d) * .45))) continue;
+    const nx = dx / (d || 1), ny = dy / (d || 1);
+    const damage = spec.damage ?? v7BladeBaseDamage(heavy);
+    const ok = gunHitEnemy(e, damage, nx * (heavy ? 320 : 190), ny * (heavy ? 320 : 190), { v7Blade: true, v7Heavy: heavy, kind: spec.wave ? 'v7wave' : 'main', shotId, canCrit: spec.canCrit !== false && spec.tag !== 'twin', noTrigger: spec.tag === 'twin' || !!spec.noTrigger, v7Wave: !!spec.wave, waveAngle: spec.angle, v7NoSplit: !!spec.noSplit, v7Mirage: spec.tag === 'mirage' });
+    if (ok) hitAny = true;
+  }
+  v7BladeCut(spec.angle, spec.range, spec.half, spin, heavy, px, py);
+  return hitAny;
+}
+function v7SpawnWave(angle, damage, opts = {}) {
+  const speed = opts.speed || 560;
+  v7Waves.push({ x: player.x + Math.cos(angle) * 42, y: player.y + Math.sin(angle) * 42, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, angle, damage, life: opts.life || .72, hitIds: new Set(), pierce: opts.pierce ?? 99, radius: opts.radius || 28, heavy: !!opts.heavy, v7Wave: true, noSplit: !!opts.noSplit });
+  v7WaveSerial++;
+  ripple(player.x + Math.cos(angle) * 58, player.y + Math.sin(angle) * 58, '#93edff', 10, 95, .3, 1.8);
+}
+function doBladeAttack(angle) {
+  if (!gunnerMode || state.mode !== 'dive' || state.scene !== 'dive' || player.attackCd > 0) return false;
+  const n = gunN;
+  const v = player.v7 || (player.v7 = { counter:0, swings:0, flowStacks:0, bladeStacks:0, lastHitT:-99, lastStandT:0, flowT:0, bladeT:0, miragePending:false, dashHeavyArmed:false });
+  v.swings = (v.swings || 0) + 1;
+  let heavy = false;
+  if (n('b_dashheavy') > 0 && (v.dashHeavyArmed || ((player.v5?.afterDashUntil || 0) > state.runTime && v.dashHeavyArmed !== false))) { heavy = true; v.dashHeavyArmed = false; addText(player.x, player.y - 44, '闪身重斩', '#ffd6a3', 14); }
+  else { v.counter = (v.counter || 0) + 1; if (v.counter % 3 === 0) { heavy = true; v.counter = 0; } }
+  const spin = heavy && n('b_spin') > 0;
+  const range = 132 * (1 + .08 * n('b_long')) * (heavy ? 1.08 : 1);
+  const half = spin ? Math.PI : (heavy ? 1.35 : .94);
+  const dmg = v7BladeBaseDamage(heavy);
+  const hit = v7BladeSweep({ angle, heavy, spin, half, range, damage: dmg });
+  if (hit) {
+    if (n('b_flow') > 0) { v.flowStacks = Math.min(4 * n('b_flow'), (v.flowStacks || 0) + 1); v.flowT = state.runTime + 2; }
+    if (n('b_bladeintent') > 0) { v.bladeStacks = Math.min(6 * n('b_bladeintent'), (v.bladeStacks || 0) + 1); v.bladeT = state.runTime + 3; }
+    v.lastHitT = state.runTime;
+  }
+  if (n('b_moon') > 0) v7SpawnWave(angle, v7BladeBaseDamage(false, {noStacks:true}) * .25 * n('b_moon'), { pierce: 99, radius: 26 });
+  if (heavy && n('b_wave') > 0) v7SpawnWave(angle, v7BladeBaseDamage(false, {noStacks:true}) * .60 * n('b_wave'), { pierce: 99, radius: 36, speed: 480, heavy: true, life: .85 });
+  if (n('b_twin') > 0 && v.swings % 2 === 0) {
+    v7BladeSweep({ angle: angle + Math.PI, heavy: false, spin: false, half: .92, range: range * .92, damage: v7BladeBaseDamage(false, {noStacks:true}) * .45 * n('b_twin'), tag: 'twin' });
+  }
+  if (n('b_mirage') > 0 && v.miragePending) {
+    v.miragePending = false;
+    v7Delayed.push({ x: player.x, y: player.y, at: state.runTime + .25, angle, heavy: false, spin: false, half: .94, range, damage: v7BladeBaseDamage(false, {noStacks:true}) * .50 * n('b_mirage'), tag: 'mirage' });
+  }
+  player.attackCd = v7BladeInterval();
+  Sound.slash(); state.shake = Math.max(state.shake, heavy ? 4.2 : 2.4);
+  return true;
+}
+function v7UpdateBladeFx(dt) {
+  if (!gunnerMode || state.mode !== 'dive') return;
+  const n = gunN, v = player.v7 || (player.v7 = {});
+  if (v.flowStacks > 0 && state.runTime > (v.flowT || 0)) v.flowStacks = 0;
+  if (v.bladeStacks > 0 && state.runTime > (v.bladeT || 0)) {
+    if (state.runTime >= (v.nextDecay || 0)) { v.bladeStacks = Math.max(0, v.bladeStacks - 1); v.nextDecay = state.runTime + 1.2; }
+  } else v.nextDecay = state.runTime + 1.2;
+  for (const d of v7Delayed.slice()) {
+    if (state.runTime < d.at) continue;
+    v7Delayed.splice(v7Delayed.indexOf(d), 1);
+    v7BladeSweep({ ...d, tag: 'mirage' });
+    addText(d.x, d.y - 42, '水影斩', '#a9edff', 13);
+  }
+  for (const w of v7Waves.slice()) {
+    w.life -= dt; w.x += w.vx * dt; w.y += w.vy * dt;
+    for (const e of enemies) {
+      if (e.dead || e.spawnT > .28 || w.hitIds.has(e.id)) continue;
+      if (Math.hypot(e.x - w.x, e.y - w.y) > w.radius + e.r) continue;
+      w.hitIds.add(e.id);
+      gunHitEnemy(e, w.damage, w.vx * .12, w.vy * .12, { v7Blade: true, v7Heavy: !!w.heavy, canCrit: false, noTrigger: !!w.noTrigger, kind: 'v7wave', shotId: 'wave' + (w.id || (w.id = ++v7WaveSerial)), v7Wave: true, waveAngle: w.angle, v7NoSplit: !!w.noSplit });
+      w.pierce -= 1;
+      if (w.pierce < 0 || w.life <= 0) break;
+    }
+    if (w.life <= 0 || w.pierce < 0 || w.x < -80 || w.y < -80 || w.x > DIVE_WORLD.w + 80 || w.y > DIVE_WORLD.h + 80) w.dead = true;
+  }
+  for (let i = v7Waves.length - 1; i >= 0; i--) if (v7Waves[i].dead) v7Waves.splice(i, 1);
+  for (const z of v7Zones.slice()) {
+    if (z.ink) {
+      if (state.runTime >= z.next && state.runTime < z.until) {
+        z.next += .2;
+        if (Math.hypot(player.x - z.x, player.y - z.y) <= z.radius && player.hp > 0) player.v8InkT = Math.max(player.v8InkT || 0, 1.1);
+      }
+      if (state.runTime >= z.until) { const i = v7Zones.indexOf(z); if (i >= 0) v7Zones.splice(i, 1); }
+      continue;
+    }
+    if (z.hostile) {
+      if (state.runTime >= z.next && state.runTime < z.until) {
+        z.next += .5;
+        if (z.dmg > 0 && Math.hypot(player.x - z.x, player.y - z.y) <= z.radius + player.r * .35 && player.hp > 0) hurtPlayer(z.dmg, z.x, z.y, { tick: true, knock: 0, source: 'v7field:' + z.x + ':' + z.y });
+        for (let k = 0; k < 2; k++) emitTrail(z.x + rand(-z.radius, z.radius), z.y + rand(-z.radius * .6, z.radius * .6), rand(-20, 20), -rand(25, 70));
+      }
+      if (state.runTime >= z.until) { const i = v7Zones.indexOf(z); if (i >= 0) v7Zones.splice(i, 1); }
+      continue;
+    }
+    if (state.runTime >= z.next && state.runTime < z.until) {
+      z.next += .5;
+      for (const e of enemies.slice()) {
+        if (e.dead || e.spawnT > .28 || Math.hypot(e.x - z.x, e.y - z.y) > z.radius + e.r) continue;
+        gunHitEnemy(e, z.dps, 0, 0, { proc: true, canCrit: false, noWard: true });
+        v6ApplyBurn(e, 1.5, z.dps * .5);
+      }
+      ripple(z.x, z.y, '#ffb46a', 8, z.radius, .35, 2);
+    }
+    if (state.runTime >= z.until) { const i = v7Zones.indexOf(z); if (i >= 0) v7Zones.splice(i, 1); }
+  }
+  if (n('b_laststand') > 0 && player.hp > 0 && player.hp / Math.max(1, player.maxHp) < .40 && state.runTime >= (v.lastStandT || 0)) {
+    v.lastStandT = state.runTime + 3.2;
+    v7BladeSweep({ angle: player.facing, heavy: true, spin: true, half: Math.PI, range: 132 * (1 + .08 * n('b_long')), damage: v7BladeBaseDamage(true, {noStacks:true}) * .9, tag: 'laststand' });
+    ripple(player.x, player.y, '#ffb0a0', 22, 190, .55, 3); addText(player.x, player.y - 46, '绝境回旋', '#ffd2c0', 15);
+  }
+}
+
 let gunnerShotSerial = 0;
 function gunBaseDamage() {
   const lost = 1 - player.hp / Math.max(1, player.maxHp);
-  return 18 * gunDamageMul() * (1 + .04 * Math.floor(Math.max(0,lost) * 10) * gunN('bloodheart')) * (gunN('thunder') ? 1.75 : 1);
+  return 18 * gunDamageMul() * (1 + .04 * Math.floor(Math.max(0,lost) * 10) * gunN('bloodheart')) * (gunN('thunder') ? 1.75 : 1) * (1 + .07 * gunN('g_caliber'));
 }
 function spawnGunnerProjectile(angle, damage, extra = {}) {
   const n = gunN, kind = extra.kind || 'main', v = player.v5.gun;
@@ -2874,7 +3551,7 @@ function spawnGunnerProjectile(angle, damage, extra = {}) {
   pBullets.push({ x:ox, y:oy, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed, r:kind==='echo'?6.4:kind==='sentinel'?5.6:7.2,
     life:(.95*(1+.10*n('swift')))*(extra.lifeMul||1), damage, baseSpeed:speed, kind, shotId:extra.shotId || '', hits:new Set(), pierceLeft:extra.pierce||0,
     bouncesLeft:extra.bounces||0, zhBouncePending:!!extra.zhBouncePending, chainHits:0, canCrit:extra.canCrit !== false, forcedCrit:!!extra.forcedCrit, angle, age:0, dead:false,
-    seed:rand(TAU), tint:kind==='echo'?1:0, harmless:!!extra.harmless, confused:!!extra.harmless });
+    seed:rand(TAU), tint:kind==='echo'?1:0, harmless:!!extra.harmless, confused:!!extra.harmless, v7Ember:!!extra.v7Ember });
   return pBullets[pBullets.length - 1];
 }
 function fireGunner(angle) {
@@ -2885,8 +3562,8 @@ function fireGunner(angle) {
   const back = after && !!v.reshot && n('back') > 0;
   if (back) v.reshot = false;
   const forced = back;
-  let count = 1 + n('split') + n('mirror') + (back ? n('back') : 0);
-  const spread = .14 * Math.pow(.88, n('focus'));
+  let count = 1 + n('split') + n('mirror') + (back ? n('back') : 0) + n('g_salvo');
+  const spread = .14 * Math.pow(.88, n('focus')) * Math.max(.4, 1 - .08 * n('g_salvo'));
   const muzzle = art.ready ? 44 : 30;
   const base = gunBaseDamage();
   const confused = state.mode === 'dive' && player.confusionT > 0;
@@ -2898,6 +3575,28 @@ function fireGunner(angle) {
     const chaos = confused ? rand(-1,1)*.58 : 0;
     const a = angle + (i-(count-1)/2)*spread + rand(-.014,.014) + chaos;
     spawnGunnerProjectile(a, base, {kind:'main',shotId,pierce:mainPierce,bounces:mainBounces,zhBouncePending:zhe>0,canCrit:true,harmless:confused,forcedCrit:forced});
+  }
+  // 连珠：每第 6 次主动射击追加两枚 62% 的副珠；潮雨：每第 4 次射出一排烬雨珠。
+  if (n('g_gear') > 0 && g.shots % 6 === 0) {
+    for (let i = 0; i < 2 * n('g_gear'); i++) {
+      const aa = angle + (i - (2 * n('g_gear') - 1) / 2) * .09 + (confused ? rand(-1, 1) * .58 : 0);
+      spawnGunnerProjectile(aa, base * .62, { kind:'echo', shotId, canCrit:true, harmless:confused, forcedCrit:forced });
+    }
+    addText(player.x, player.y - 38, '连珠', '#c8f6ff', 13);
+  }
+  if (n('g_rapid') > 0 && g.shots % 5 === 0) {
+    for (let i = 0; i < n('g_rapid'); i++) {
+      const aa = angle + (i - (n('g_rapid') - 1) / 2) * .12 + (confused ? rand(-1, 1) * .58 : 0);
+      spawnGunnerProjectile(aa, base * .55, { kind:'echo', shotId, canCrit:true, harmless:confused, forcedCrit:forced });
+    }
+    addText(player.x, player.y - 38, '星弹', '#ffe6a1', 13);
+  }
+  if (n('g_emberrain') > 0 && g.shots % 5 === 0) {
+    for (let i = 0; i < 6; i++) {
+      const aa = angle + (i - 2.5) * .12 + (confused ? rand(-1, 1) * .58 : 0);
+      spawnGunnerProjectile(aa, base * .35 * n('g_emberrain'), { kind:'main', shotId, canCrit:false, harmless:confused, v7Ember:true });
+    }
+    addText(player.x, player.y - 38, '烬雨', '#ffc08a', 13);
   }
   // 鲸歌每层追发一枚30%回声；余音只认每第8次主动射击，回声不吃分潮/千面/穿萤/折镜等弹药数量词条。
   let echoes = n('whale');
@@ -3006,7 +3705,7 @@ function updateGunnerBullets(dt) {
     const hitWeak = Math.abs(angleDiff(b.angle, ev.weakAngle)) < weakWidth;
     const g = player.v5.gun;
     if ((b.kind==='main'||b.kind==='echo') && g.hitShot !== b.shotId) { g.hitShot = b.shotId; if (n('ret')>0) player.dashCd = Math.max(0, player.dashCd - .04*n('ret')); }
-    gunHitEnemy(e, b.damage * (b.kind !== 'sentinel' || true ? (1) : 1), b.vx*inv*92, b.vy*inv*92, {shotId:b.shotId, kind:b.kind, travelAge:b.age, echo:b.kind==='echo', hitWeak: hitWeak && b.kind!=='sentinel', chainHits:b.chainHits||0, forcedCrit:b.forcedCrit, noStarfire:b.kind==='counter', proc:b.kind==='return', extraDamage:(e.v6Den||e.v6Role==='horner'||e.v6Role==='vice'||e.isBoss) ? (.30*n('denbreak') + .20*n('warbanner')) : 0});
+    gunHitEnemy(e, b.damage * (b.kind !== 'sentinel' || true ? (1) : 1), b.vx*inv*92, b.vy*inv*92, {fromGun:true, shotId:b.shotId, kind:b.kind, travelAge:b.age, echo:b.kind==='echo', hitWeak: hitWeak && b.kind!=='sentinel', chainHits:b.chainHits||0, forcedCrit:b.forcedCrit, noStarfire:b.kind==='counter', proc:b.kind==='return', extraDamage:(e.v6Den||e.v6Role==='horner'||e.v6Role==='vice'||e.isBoss) ? (.30*n('denbreak') + .20*n('warbanner')) : 0});
     if (b.pierceLeft > 0) { b.pierceLeft -= 1; b.chainHits = (b.chainHits || 0) + 1; continue; }
     if (b.bouncesLeft > 0) {
       const next = enemies.filter(x=>!x.dead && !b.hits.has(x.id) && Math.hypot(x.x-b.x,x.y-b.y)<=320).sort((a,c)=>Math.hypot(a.x-b.x,a.y-b.y)-Math.hypot(c.x-b.x,c.y-b.y))[0];
@@ -3021,7 +3720,7 @@ function useWhaleSong() {
   if (!gunnerMode || state.scene !== 'dive' || state.divePaused || player.hp <= 0) return false;
   const v = player.v5 || (player.v5 = {}), rc = v.raceCd || (v.raceCd = {song:0, spout:0});
   if ((rc.song || 0) > 0) { addText(player.x, player.y - 34, `白鲸之歌 ${rc.song.toFixed(1)}s`, '#9defff', 13); return false; }
-  rc.song = 12;
+  rc.song = 12 * (1 - .20 * v7ColBonus('conch')) * (v8HasDiffDebuff('skill') ? 1.20 : 1);
   ripple(player.x, player.y, '#b7f5ff', 18, 430, .8, 3.2);
   ripple(player.x, player.y, '#78dcff', 8, 310, .56, 2.3);
   Sound.sonar?.(); let affected = 0;
@@ -3039,7 +3738,7 @@ function useWhaleSpout() {
   if (!gunnerMode || state.scene !== 'dive' || state.divePaused || player.hp <= 0) return false;
   const v = player.v5 || (player.v5 = {}), rc = v.raceCd || (v.raceCd = {song:0, spout:0});
   if ((rc.spout || 0) > 0) { addText(player.x, player.y - 34, `喷潮 ${rc.spout.toFixed(1)}s`, '#9bf2ff', 13); return false; }
-  rc.spout = 16; player.invuln = Math.max(player.invuln || 0, .18);
+  rc.spout = 16 * (1 - .20 * v7ColBonus('whalebone')) * (v8HasDiffDebuff('skill') ? 1.20 : 1); player.invuln = Math.max(player.invuln || 0, .18);
   ripple(player.x, player.y, '#d4fbff', 16, 186, .45, 3); burst(player.x, player.y, '#c4f7ff', 20, 220, .46, 2.8, 'bubble');
   let cleared = 0;
   for (const b of eBullets) { if (!b.dead && Math.hypot(b.x-player.x,b.y-player.y) <= 180) { b.dead = true; cleared++; } }
@@ -3076,6 +3775,7 @@ function updatePlayer(dt) {
     if (v.gun && v.gun.beats && state.runTime - (v.gun.lastBeatHit || 0) > 3) v.gun.beats = 0;
     if (v.monsterHealthT > 0) v.monsterHealthT = Math.max(0, v.monsterHealthT - dt);
     updateGunExtras(dt);
+    v7UpdateBladeFx(dt);
   }
   player.hurtFlash = Math.max(0, player.hurtFlash - dt);
   player.hitFlash = Math.max(0, player.hitFlash - dt);
@@ -3134,6 +3834,7 @@ function updatePlayer(dt) {
       if (gunnerMode) {
         const v = player.v5 || (player.v5 = {});
         v.postDashT = .8; v.afterDashUntil = state.runTime + .8; v.reshot = true; v.returnShotUsed = false;
+        if (player.v7) { player.v7.miragePending = true; player.v7.dashHeavyArmed = true; }
         if (gunN('retwave') > 0) healPlayer(3 * gunN('retwave'), true);
         v.dodgeCount = (v.dodgeCount || 0) + 1;
         if (gunN('tidering') > 0 && v.dodgeCount >= 2) { v.dodgeCount -= 2; v.ringReady = true; addText(player.x, player.y - 38, '潮环待发', '#aef6ff', 13); }
@@ -3146,7 +3847,8 @@ function updatePlayer(dt) {
     player.moving = mv.len > 0.06;
     if (player.moving) {
       let moveMul = player.speed * field.move;
-      if (gunnerMode) { const v = player.v5 || {}; if ((v.afterDashUntil || 0) > state.runTime) moveMul *= 1 + .10*gunN('tail'); if ((v.hurtUntil || 0) > state.runTime) moveMul *= 1 + .15*gunN('grit'); if ((v.playerSlowUntil || 0) > state.runTime) moveMul *= 1 - (v.playerSlowPct || .15); }
+      if (player.v8InkT > 0) moveMul *= .86; if (player.v8ShockT > 0) moveMul *= .55;
+      if (gunnerMode) { const v = player.v5 || {}; if ((v.afterDashUntil || 0) > state.runTime) moveMul *= 1 + .10*gunN('tail'); if ((v.hurtUntil || 0) > state.runTime) moveMul *= 1 + .15*gunN('grit'); if ((v.playerSlowUntil || 0) > state.runTime) moveMul *= 1 - (v.playerSlowPct || .15); if (state.runWeapon === 'blade' && ((player.v7 && player.v7.treadUntil) || 0) > state.runTime) moveMul *= 1 + .06 * gunN('b_tread'); }
       player.x += mv.x * moveMul * dt;
       player.y += mv.y * moveMul * dt;
       if (Math.random() < dt * 8) emitTrail(player.x + rand(-10, 10), player.y + rand(-8, 12), -mv.x * 45, -mv.y * 45);
@@ -3160,7 +3862,7 @@ function updatePlayer(dt) {
     player.facing = getAimAngle(mv);
     const attacking = input.mouseDown || input.keyAttack || input.touchAttack;
     if (attacking) {
-      if (state.mode === 'dive') { if (player.fireCd <= 0) fireRanged(player.facing); }
+      if (state.mode === 'dive') { if (state.runWeapon === 'blade') { if (player.attackCd <= 0) doBladeAttack(player.facing); } else if (player.fireCd <= 0) fireRanged(player.facing); }
       else if (player.weapon === 0) { if (player.attackCd <= 0) doMelee(player.facing); }
       else if (player.fireCd <= 0) fireRanged(player.facing);
     }
@@ -3176,10 +3878,12 @@ function updatePlayer(dt) {
 
 /* ───────────────────────────── 敌方弹幕与 AI ───────────────────────────── */
 function spawnEnemyBullet(x, y, angle, speed, damage, type = 'ink', r = 8, color = '#c499ff', variant = 'big', ownerId = null) {
-  eBullets.push({
+  const bullet = {
     x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r, damage, type, color, variant,
     age: 0, life: 6.5, dead: false, spin: rand(TAU), ownerId,
-  });
+  };
+  eBullets.push(bullet);
+  return bullet;
 }
 
 function moveEnemy(e, angle, speed, dt) {
@@ -3236,14 +3940,35 @@ function triggerAnglerChaos(e) {
   Sound.lampChaos();
   if (dist2(e.lampX, e.lampY, player.x, player.y) <= K.chaosRadius * K.chaosRadius && player.hp > 0) {
     player.confusionT = K.confusionTime;
+    player.v7LureT = 2.3; player.v7LureSourceId = e.id;
     showToast('灯饵乱了心神 · 珠光弹会偏离准星，先挪出光圈再开火');
   }
 }
 function startAnglerBite(e,dx,dy,d) {
   const K = ANGLER_KIT;
   e.biteWarnT = K.biteWarn; e.biteConnected = false; e.facing = Math.atan2(dy, dx);
+  e.v7Aim = Math.atan2(dy, dx);
   ripple(e.x, e.y, '#ffbd7e', e.r * .6, e.r + 54, .34, 2.3);
   Sound.lashWind();
+}
+/** 灯鮟鱇的咬合：先由灯饵锁定，再沿锁定方向猛扑。只有真正咬进嘴里才进入擒拿挣扎。 */
+function v7AnglerGrab(e) {
+  if (!e || e.dead || player.dashTime > 0 || player.hp <= 0 || player.biteT > 0) return false;
+  const K = ANGLER_KIT, dx = player.x - e.x, dy = player.y - e.y, d = Math.hypot(dx, dy) || 1;
+  if (d > e.r + player.r + 16) return false;
+  const inDive = state.mode === 'dive' && state.scene === 'dive';
+  if (!inDive) return false;
+  const hold = Math.max(12, Math.min(d, e.r + player.r * .3));
+  player.x = clamp(e.x + dx / d * hold, DIVE_WORLD.pad, DIVE_WORLD.w - DIVE_WORLD.pad);
+  player.y = clamp(e.y + dy / d * hold, DIVE_WORLD.pad, DIVE_WORLD.h - DIVE_WORLD.pad);
+  player.biteT = K.biteHold; player.biteMax = K.biteHold; player.biteMash = 0; player.biteNeed = K.strugglePresses;
+  player.biteTick = K.biteTick; player.biteSourceId = e.id; player.biteRaw = e.damage; player.biteConnected = true;
+  player.bleedRaw = Math.max(e.damage, player.bleedRaw || 0); player.bleedSourceId = e.id; player.bleedT = K.bleedDuration; player.bleedTick = .08;
+  player.invulnSource = 'bite:' + e.id;
+  e.biteConnected = true; e.mode = 'biteHold'; e.artKey = 'angler-dash'; e.v7LungeT = 0; e.v7MissT = 0;
+  hurtPlayer(e.damage, e.x, e.y, { source: 'bite:' + e.id, grab: true, attacker: e });
+  if (player.hp > 0) { Sound.bite(); showToast('被灯鮟鱇咬住了！连续点按 空格 / 闪避键 挣脱，否则被困 5 秒并持续流血'); }
+  return true;
 }
 function attemptPlayerStruggle() {
   if (state.mode !== 'dive' || state.scene !== 'dive' || player.biteT <= 0) return false;
@@ -3276,28 +4001,32 @@ function updateAnglerAI(e, dt, dx, dy, d, toP) {
     return;
   }
   if (e.mode === 'biteHold') { e.mode = 'idle'; e.biteConnected = false; }
+  if ((e.v7LungeT || 0) > 0) {
+    // 收线猛扑：方向在灯亮/蓄势时已锁定，中途不能拐弯；空扑后进入硬直破绽。
+    e.v7LungeT = Math.max(0, e.v7LungeT - dt); e.mode = 'biteLunge'; e.artKey = 'angler-dash'; e.facing = e.v7Aim ?? toP;
+    const ux = Math.cos(e.v7Aim ?? toP), uy = Math.sin(e.v7Aim ?? toP);
+    e.x += ux * 960 * dt; e.y += uy * 960 * dt;
+    if (Math.random() < dt * 40) emitTrail(e.x + rand(-e.r, e.r) * .5, e.y + rand(-e.r, e.r) * .5, -ux * 100, -uy * 100);
+    if (v7AnglerGrab(e)) { ripple(e.x, e.y, '#ffd894', 12, 90, .3, 2.4); return; }
+    if (e.v7LungeT <= 0) {
+      e.v7MissT = 1.0; e.v7Exposed = true; e.biteCd = K.biteRest + 1.1; e.mode = 'biteMiss'; e.artKey = null;
+      ripple(e.x + ux * e.r, e.y + uy * e.r, '#ffd894', 10, 60, .3, 2.1);
+      addText(e.x, e.y - e.r - 22, '灯鮟鱇扑空 · 硬直破绽', '#ffe0a0', 13);
+    }
+    return;
+  }
+  if ((e.v7MissT || 0) > 0) {
+    e.v7MissT = Math.max(0, e.v7MissT - dt); e.mode = 'biteMiss'; e.v7Exposed = e.v7MissT > 0;
+    if (e.v7MissT <= 0) { e.v7Exposed = false; e.biteCd = Math.max(e.biteCd || 0, .45); }
+    return;
+  }
   if (e.biteWarnT > 0) {
-    // 张口前缩身：尾鳍与灯杆往后拉、金牙前探，给玩家半个呼吸的走位窗口。
-    e.mode = 'biteWarn'; e.biteWarnT = Math.max(0, e.biteWarnT - dt); e.facing = toP;
-    if (Math.random() < dt * 26) emitTrail(e.x + rand(-e.r, e.r) * .7, e.y + rand(-e.r, e.r) * .7, -Math.cos(toP) * 45, -Math.sin(toP) * 45);
+    // 灯饵锁定后的蓄势：尾部后缩、金牙前探，方向锁在灯亮时的目标线上，给玩家一个呼吸的走位窗口。
+    e.mode = 'biteWarn'; e.biteWarnT = Math.max(0, e.biteWarnT - dt); e.facing = e.v7Aim ?? toP;
+    if (Math.random() < dt * 26) emitTrail(e.x + rand(-e.r, e.r) * .7, e.y + rand(-e.r, e.r) * .7, -Math.cos(e.facing) * 45, -Math.sin(e.facing) * 45);
     if (e.biteWarnT <= 0) {
-      e.mode = 'idle';
-      const inDive = state.mode === 'dive' && state.scene === 'dive';
-      if (d <= K.biteTrigger + K.bitePad && player.dashTime <= 0 && player.hp > 0 && inDive) {
-        const hold = Math.max(12, Math.min(d, e.r + player.r * .3));
-        player.x = clamp(e.x + dx / d * hold, DIVE_WORLD.pad, DIVE_WORLD.w - DIVE_WORLD.pad);
-        player.y = clamp(e.y + dy / d * hold, DIVE_WORLD.pad, DIVE_WORLD.h - DIVE_WORLD.pad);
-        player.biteT = K.biteHold; player.biteMax = K.biteHold; player.biteMash = 0; player.biteNeed = K.strugglePresses;
-        player.biteTick = K.biteTick; player.biteSourceId = e.id; player.biteRaw = e.damage; player.biteConnected = true;
-        player.bleedRaw = Math.max(e.damage, player.bleedRaw || 0); player.bleedSourceId = e.id; player.bleedT = K.bleedDuration; player.bleedTick = .08;
-        player.invulnSource = 'bite:' + e.id;
-        e.biteConnected = true; e.mode = 'biteHold'; e.artKey = 'angler-dash';
-        hurtPlayer(e.damage, e.x, e.y, { source: 'bite:' + e.id, grab: true, attacker: e });
-        if (player.hp > 0) { Sound.bite(); showToast('被灯鮟鱇咬住了！连续点按 空格 / 闪避键 挣脱，否则被困 5 秒并持续流血'); }
-      } else {
-        e.biteCd = Math.max(e.biteCd, K.biteRest);
-        ripple(e.x + Math.cos(toP) * e.r, e.y + Math.sin(toP) * e.r, '#ffd894', 10, 52, .28, 2.1);
-      }
+      e.v7LungeT = K.biteLungeDur; e.mode = 'biteLunge'; e.artKey = 'angler-dash'; e.v7Exposed = false;
+      Sound.dash(); ripple(e.x, e.y, '#ffbd7e', e.r * .6, e.r + 54, .24, 2.3);
     }
     return;
   }
@@ -3318,9 +4047,10 @@ function updateAnglerAI(e, dt, dx, dy, d, toP) {
     moveEnemy(e, strafe + drift * .55 * e.strafeDir, e.speed * .72, dt);
   }
   // 噬咬在预警时就锁住方向；给嘴够得着的预警余量，脱战只靠玩家自己走出巨口。
-  if (e.biteCd <= 0 && d <= K.biteTrigger + K.bitePad && player.biteT <= 0 && player.dashTime <= 0) {
+  const lured = (player.v7LureT || 0) > 0 && (player.v7LureSourceId == null || player.v7LureSourceId === e.id);
+  if (e.biteCd <= 0 && player.biteT <= 0 && player.dashTime <= 0 && (lured ? d <= 390 : d <= K.biteTrigger + K.bitePad)) {
     startAnglerBite(e, dx, dy, d);
-  } else if (e.lampCd <= 0 && d <= K.chaosRadius) {
+  } else if (e.lampCd <= 0 && d <= K.chaosRadius * 1.55) {
     e.lampWarnT = K.lampWarn; e.mode = 'lampWarn';
     ripple(e.lampX, e.lampY, '#f4ff98', 8, 68, .35, 2.3);
     Sound.lampCharge();
@@ -3330,6 +4060,7 @@ function updateAnglerAI(e, dt, dx, dy, d, toP) {
 /** 潮号手与暗潮旗手是独立敌怪：保持中距离，用号螺/旗杆蓄力扇射出可闪避的潮音弹。 */
 function updateHeraldAI(e, dt, dx, dy, d, toP) {
   const isVice = e.type === 'vice';
+  e.v8CastT = Math.max(0, (e.v8CastT || 0) - dt);
   const key = isVice ? 'bannerCd' : 'hornCd';
   if (!Number.isFinite(e[key])) e[key] = isVice ? rand(1.3, 2.1) : rand(1.2, 2.0);
   e[key] = Math.max(0, e[key] - dt);
@@ -3349,6 +4080,7 @@ function updateHeraldAI(e, dt, dx, dy, d, toP) {
       burst(e.x + Math.cos(aim) * e.r, e.y + Math.sin(aim) * e.r, vc ? '#a8edff' : '#ffe4a8', 8, 130, .34, 2.3, 'spark');
       ripple(e.x, e.y, vc ? '#8fe5ff' : '#ffd58e', e.r * .6, 86, .3, 2);
       Sound.enemyShoot();
+      e.v8CastT = .36;
     }
     return;
   }
@@ -3365,6 +4097,7 @@ function updateHeraldAI(e, dt, dx, dy, d, toP) {
 }
 
 function updateEnemies(dt) {
+  if (gunnerMode) v8UpdateAuras(dt);
   for (const e of [...enemies]) {
     if (e.dead) continue;
     e.hitFlash = Math.max(0, e.hitFlash - dt);
@@ -3391,6 +4124,10 @@ function updateEnemies(dt) {
       ev.weakAngle = (ev.weakAngle + dt * (e.isBoss ? .38 : e.elite ? .62 : .9)) % TAU;
       ev.broken = Math.max(0, ev.broken - dt);
       if (ev.broken > 0) ev.daze = Math.max(0, ev.daze - dt * 5);
+      // 架势：一段时间没有命中就会回落；破防后不再能被连续命中无限续控（会有短暂破绽抗性）。
+      if (ev.broken <= 0 && ev.daze > 0 && (state.runTime || 0) - (ev.lastHitT || -99) > 1.25) {
+        ev.daze = Math.max(0, ev.daze - dt * Math.max(12, (ev.dazeMax || 80) * .14));
+      }
       if (hasAffix(e,'再生') && ev.broken <= 0 && e.hp > 0 && e.hp < e.maxHp && (state.runTime || 0) - (ev.lastHitT || 0) > 2.5) {
         e.hp = Math.min(e.maxHp, e.hp + e.maxHp * .024 * dt);
       }
@@ -3590,22 +4327,53 @@ function updateEnemies(dt) {
         }
       }
     } else if (e.type === 'jelly') {
-      e.facing = toP;
-      if (d < 255) moveAngle = toP + Math.PI;
-      else if (d > 410) moveAngle = toP;
-      else moveAngle = toP + Math.PI / 2 * e.strafeDir;
-      moveEnemy(e, moveAngle + Math.sin(e.age * 1.7) * 0.18, e.speed, dt);
-      e.shootCd -= dt;
-      if (e.shootCd <= 0 && d < 860) {
-        // 普通吐一枚大潮泡；精锐的三连与图三对应：两侧小珠，中间一枚饱满的大珠。
-        const bubbles = e.elite ? [['smallA', -0.25], ['big', 0], ['smallB', 0.25]] : [['big', 0]];
-        for (const [variant, off] of bubbles) {
-          spawnEnemyBullet(e.x + Math.cos(toP + off) * e.r * .7, e.y + Math.sin(toP + off) * e.r * .7, toP + off + rand(-.035, .035), 232, e.damage, 'ink', 8, '#8edfff', variant, e.id);
+      if (!gunnerMode) {
+        // 经典潮图保留旧水母：普通一枚大泡，精锐三连；v7 的电场重做只作用于逐潮活海床。
+        e.facing = toP;
+        if (d < 255) moveAngle = toP + Math.PI;
+        else if (d > 410) moveAngle = toP;
+        else moveAngle = toP + Math.PI / 2 * e.strafeDir;
+        moveEnemy(e, moveAngle + Math.sin(e.age * 1.7) * 0.18, e.speed, dt);
+        e.shootCd -= dt;
+        if (e.shootCd <= 0 && d < 860) {
+          const bubbles = e.elite ? [['smallA', -0.25], ['big', 0], ['smallB', 0.25]] : [['big', 0]];
+          for (const [variant, off] of bubbles) {
+            spawnEnemyBullet(e.x + Math.cos(toP + off) * e.r * .7, e.y + Math.sin(toP + off) * e.r * .7, toP + off + rand(-.035, .035), 232, e.damage, 'ink', 8, '#8edfff', variant, e.id);
+          }
+          burst(e.x + Math.cos(toP) * e.r, e.y + Math.sin(toP) * e.r, '#b7ecff', 4, 100, .25, 2.2, 'spark');
+          e.jellyCastT = .36;
+          e.shootCd = e.elite ? 1.55 : rand(1.9, 2.45);
+          Sound.enemyShoot();
         }
-        burst(e.x + Math.cos(toP) * e.r, e.y + Math.sin(toP) * e.r, '#b7ecff', 4, 100, .25, 2.2, 'spark');
-        e.jellyCastT = .36;
-        e.shootCd = e.elite ? 1.55 : rand(1.9, 2.45);
-        Sound.enemyShoot();
+      } else if (e.v7JellyCharge > 0) {
+        // v7 潮盈水母：漂游电场 → 伞盖蓄力脉冲（核心暴露）→ 留下一片会伤人的电场。
+        e.facing = toP; e.mode = 'charge';
+        e.mode = 'charge'; e.v7JellyCharge = Math.max(0, e.v7JellyCharge - dt); e.v7Exposed = e.v7JellyCharge > 0;
+        if (e.v7JellyCharge <= 0) {
+          e.v7Exposed = false; e.mode = 'idle'; e.jellyCastT = .36;
+          const n = e.elite ? 12 : 8;
+          for (let i = 0; i < n; i++) {
+            const a = toP + i * TAU / n;
+            spawnEnemyBullet(e.x + Math.cos(a) * e.r * .8, e.y + Math.sin(a) * e.r * .8, a, e.elite ? 215 : 195, e.damage * .62, 'ink', 7, '#9fe6ff', i % 2 ? 'smallA' : 'big', e.id);
+          }
+          v7Zones.push({ x: e.x, y: e.y, radius: e.elite ? 96 : 78, until: state.runTime + (e.elite ? 4.0 : 3.2), next: state.runTime + .25, dps: e.damage * .45, dmg: Math.max(1, Math.round(e.damage * .45 * .5)), hostile: true, nextTick: 0, color: '#8fe8ff' });
+          burst(e.x, e.y, '#b7ecff', 16, 200, .38, 2.5, 'spark'); ripple(e.x, e.y, '#8fe8ff', 16, e.elite ? 110 : 92, .42, 2.4);
+          Sound.lampChaos(); state.shake = Math.max(state.shake, 2.4);
+          e.shootCd = e.elite ? 2.45 : 3.05;
+        }
+      } else {
+        e.facing = toP;
+        e.mode = 'idle';
+        if (d < 255) moveAngle = toP + Math.PI;
+        else if (d > 410) moveAngle = toP;
+        else moveAngle = toP + Math.PI / 2 * e.strafeDir;
+        moveEnemy(e, moveAngle + Math.sin(e.age * 1.7) * 0.18, e.speed, dt);
+        e.shootCd -= dt;
+        if (e.shootCd <= 0 && d < 760) {
+          e.v7JellyCharge = e.elite ? .68 : .95; e.mode = 'charge'; e.v7Exposed = true;
+          ripple(e.x, e.y, '#9fe6ff', e.r * .7, e.elite ? 112 : 96, e.v7JellyCharge, 2.2);
+          Sound.lampCharge(); addText(e.x, e.y - e.r - 26, '电场蓄力 · 核心暴露', '#a9edff', 12);
+        }
       }
     } else if (e.type === 'angler') {
       updateAnglerAI(e, dt, dx, dy, d, toP);
@@ -3613,6 +4381,20 @@ function updateEnemies(dt) {
       updateHeraldAI(e, dt, dx, dy, d, toP);
     } else if (e.type === 'crab') {
       updateCrabAI(e, dt, dx, dy, d, toP);
+    } else if (e.type === 'v7shark') {
+      updateSharkAI(e, dt, dx, dy, d, toP);
+    } else if (e.type === 'reefturtle') {
+      updateReefturtleAI(e, dt, dx, dy, d, toP);
+    } else if (e.type === 'thunderloach') {
+      updateThunderloachAI(e, dt, dx, dy, d, toP);
+    } else if (e.type === 'crownstar') {
+      updateCrownstarAI(e, dt, dx, dy, d, toP);
+    } else if (e.type === 'barnacle') {
+      updateBarnacleAI(e, dt, dx, dy, d, toP);
+    } else if (e.type === 'spinedray') {
+      updateSpinedrayAI(e, dt, dx, dy, d, toP);
+    } else if (e.type === 'inksquid') {
+      updateInksquidAI(e, dt, dx, dy, d, toP);
     }
 
     if (state.mode === 'dive' && (e.diveSiteId != null || e.v6FreeGroup != null)) {
@@ -3661,7 +4443,7 @@ function updateEnemies(dt) {
       const b = enemies[j]; if (b.dead || b.spawnT > 0) continue;
       const dx = b.x - a.x, dy = b.y - a.y;
       // 逐潮的立绘比碰撞半径大：按视觉体量做软分离，让同屏潮群各自读得清；不改碰撞/伤害。
-      const visualR = e => gunnerMode ? ({oyster:60, shrimp:28, jelly:34, angler:44, crab:68}[e.type] || e.r) : e.r;
+      const visualR = e => gunnerMode ? ({oyster:60, shrimp:28, jelly:34, angler:44, crab:68, v7shark:118, horner:34, vice:38}[e.type] || e.r) : e.r;
       const minD = (visualR(a) + visualR(b)) * .82;
       const d = Math.hypot(dx, dy);
       if (d > 0.01 && d < minD) {
@@ -3685,6 +4467,398 @@ function updateEnemies(dt) {
   if (boss && boss.dead) boss = null;
 }
 
+/* ───────────────────────────── 第二 Boss · 刃鲨（溟刃鲨） ─────────────────────────────
+ * 一技能 尾扇刃：尾部甩出有缝隙的扇形刀片；二技能 追踪连冲：蓄力后连续直线冲刺；
+ * 三技能 溟流绞杀：下潜（只露发光背鳍）→ 漩涡吸附与刃痕切割 → 中心咬合。
+ * 半血进入狂暴：头到尾扫过红纹/红眼，冲刺更快更密、漩涡红青双色、吸附与伤害提高。 */
+function v7SharkFan(e, aim, rage) {
+  const n = rage ? 7 : 5, spread = rage ? 1.12 : .96;
+  const ox = e.x - Math.cos(aim) * e.r * .42, oy = e.y - Math.sin(aim) * e.r * .42;
+  for (let i = 0; i < n; i++) {
+    const off = -spread / 2 + spread * i / (n - 1), a = aim + off;
+    spawnEnemyBullet(ox + Math.cos(a) * 12, oy + Math.sin(a) * 12, a, rage ? 470 : 405, e.damage * (rage ? .62 : .54), 'blade', 9, rage ? '#ff9d8c' : '#9febff', 'sharkblade', e.id);
+  }
+  ripple(ox, oy, rage ? '#ff9d8c' : '#9febff', 24, 178, .38, 3);
+  burst(ox, oy, rage ? '#ffd0bf' : '#c5f4ff', 16, 220, .34, 2.4, 'spark');
+  state.shake = Math.max(state.shake, 6); Sound.lashSwing();
+}
+function updateSharkAI(e, dt, dx, dy, d, toP) {
+  if (!Number.isFinite(e.v7Cd)) e.v7Cd = 1.8;
+  e.facing = e.v7Aim = e.v7Skill ? e.v7Aim : toP;
+  const hpRatio = e.hp / Math.max(1, e.maxHp);
+  const rage = !!e.v7Enraged;
+  // 半血转阶段：停下当前招式，从头到尾扫过红纹；期间不是无敌，但招式被打断后仍要完成警示。
+  if (!rage && !e.v7EnrageAnim && hpRatio <= .5 && e.v7Skill !== 'enrage') {
+    e.v7EnrageAnim = 1.65; e.v7Skill = 'enrage'; e.v7SkillT = 1.65; e.mode = 'enrage';
+    e.v7Vortex = null; e.v7Submerged = 0; e.v7Exposed = false; e.mode = 'enrage';
+    e.contactCd = 999; Sound.bossRoar(); state.shake = Math.max(state.shake, 10);
+    ripple(e.x, e.y, '#ff8d7e', 30, 260, .6, 3.2); ripple(e.x, e.y, '#8fe7ff', 18, 180, .5, 2.5);
+    addText(e.x, e.y - e.r - 48, '潮血沸腾 · 刃鲨狂暴', '#ffb0a0', 18);
+  }
+  if (e.v7Skill === 'enrage') {
+    e.v7SkillT -= dt; e.v7EnrageAnim = Math.max(0, e.v7SkillT);
+    if (Math.random() < dt * 26) emitTrail(e.x + rand(-e.r, e.r), e.y + rand(-e.r * .5, e.r * .5), rand(-60, 60), -rand(40, 110));
+    if (e.v7SkillT <= 0) {
+      e.v7Enraged = true; e.v7EnrageAnim = 0; e.v7Skill = null; e.v7Cd = .55;
+      e.speed *= 1.20; e.damage = Math.round(e.damage * 1.18); e.damageBase = e.damage;
+      addText(e.x, e.y - e.r - 40, '狂暴 · 溟刃绞流', '#ff9f94', 16);
+    }
+    return;
+  }
+  const beginRecover = (t) => { e.v7Skill = 'recover'; e.v7SkillT = t; e.mode = 'recover'; e.v7Exposed = true; e.contactCd = 999; };
+  // 溟流下潜起手即锁定一块固定海床：预警、下潜终点与漩涡都只认这个点，不再追着玩家瞬移。
+  const lockMire = () => {
+    const R = rage ? 205 : 172;
+    e.v7MireR = R;
+    e.v7MireX = clamp(player.x, DIVE_WORLD.pad + R, DIVE_WORLD.w - DIVE_WORLD.pad - R);
+    e.v7MireY = clamp(player.y, DIVE_WORLD.pad + R * .8, DIVE_WORLD.h - DIVE_WORLD.pad - R * .8);
+    e.v7MireFromX = e.x; e.v7MireFromY = e.y;
+    e.v7MireMax = rage ? .62 : .82;
+  };
+  if (e.v7Skill) {
+    const sk = e.v7Skill; e.v7SkillT -= dt;
+    if (sk === 'tailWind') {
+      e.mode = 'tailWind'; e.v7Exposed = false;
+      if (e.v7SkillT <= 0) { v7SharkFan(e, e.v7Aim, rage); e.v7Cd = rage ? 1.0 : 1.45; beginRecover(rage ? .36 : .55); }
+    } else if (sk === 'dashWind') {
+      e.mode = 'dashWind'; e.v7Exposed = false;
+      if (e.v7SkillT <= 0) {
+        e.v7Skill = 'dash'; e.v7SkillT = rage ? .235 : .29; e.mode = 'dash';
+        e.v7Dx = Math.cos(e.v7Aim); e.v7Dy = Math.sin(e.v7Aim); e.v7DashHit = false;
+        Sound.dash(); ripple(e.x, e.y, rage ? '#ff9b8e' : '#9febff', 18, 150, .32, 2.6);
+      }
+    } else if (sk === 'dash') {
+      e.mode = 'dash'; e.v7Exposed = false;
+      e.x += (e.v7Dx || 0) * (rage ? 1280 : 1080) * dt; e.y += (e.v7Dy || 0) * (rage ? 1280 : 1080) * dt;
+      const edge = DIVE_WORLD.pad + e.r * .55;
+      const hit = e.x < edge || e.x > DIVE_WORLD.w - edge || e.y < edge || e.y > DIVE_WORLD.h - edge;
+      e.x = clamp(e.x, edge, DIVE_WORLD.w - edge); e.y = clamp(e.y, edge, DIVE_WORLD.h - edge);
+      if (!e.v7DashHit && dist2(e.x, e.y, player.x, player.y) < (e.r * .68 + player.r) ** 2) {
+        const ok = hurtPlayer(e.damage * (rage ? .92 : .78), e.x, e.y, { attacker: e, source: 'shark-dash:' + e.id });
+        if (ok) { e.v7DashHit = true; burst(player.x, player.y, '#d9f6ff', 12, 200, .3, 2.5, 'spark'); }
+      }
+      if (Math.random() < dt * 48) emitTrail(e.x - (e.v7Dx || 0) * e.r * .6, e.y - (e.v7Dy || 0) * e.r * .6, rand(-50, 50), rand(-50, 50));
+      if (e.v7SkillT <= 0 || hit) {
+        e.v7DashLeft = (e.v7DashLeft || 1) - 1;
+        if (e.v7DashLeft > 0 && !hit) {
+          e.v7Aim = Math.atan2(player.y - e.y, player.x - e.x);
+          e.v7Skill = 'dashWind'; e.v7SkillT = rage ? .115 : .17; e.mode = 'dashWind'; e.facing = e.v7Aim;
+        } else {
+          e.v7Cd = rage ? 1.1 : 1.65; beginRecover(rage ? .4 : .66);
+        }
+      }
+    } else if (sk === 'mireDive') {
+      e.mode = 'mireDive'; e.v7Submerged = 1; e.v7Exposed = false;
+      if (!Number.isFinite(e.v7MireX) || !Number.isFinite(e.v7MireY)) {
+        lockMire(); e.v7MireMax = rage ? .62 : .82; e.v7SkillT = Math.min(e.v7SkillT, e.v7MireMax);
+      }
+      const mx = e.v7MireX, my = e.v7MireY, fromX = Number.isFinite(e.v7MireFromX) ? e.v7MireFromX : e.x, fromY = Number.isFinite(e.v7MireFromY) ? e.v7MireFromY : e.y;
+      const maxT = Math.max(.1, e.v7MireMax || (rage ? .62 : .82));
+      const k = clamp(1 - e.v7SkillT / maxT, 0, 1), ease = k * k * (3 - 2 * k);
+      e.x = fromX + (mx - fromX) * ease; e.y = fromY + (my - fromY) * ease;
+      if (Math.hypot(mx - e.x, my - e.y) > 4) { const swimAng = Math.atan2(my - e.y, mx - e.x); e.facing = e.v7Aim = swimAng; }
+      if (Math.random() < dt * 30) emitTrail(e.x + rand(-e.r, e.r), e.y + rand(-e.r * .5, e.r * .5), rand(-20, 20), -rand(30, 80));
+      if (e.v7SkillT <= 0) {
+        const R = e.v7MireR || (rage ? 205 : 172), cx = mx, cy = my;
+        e.x = cx; e.y = cy; e.v7Skill = 'mireSpin'; e.v7SkillT = rage ? 2.7 : 2.35; e.mode = 'mireSpin';
+        e.v7Vortex = { x: cx, y: cy, radius: R, rage, spin: 0, born: state.runTime };
+        e.v7Spin = 0; e.v7HitCd = 0; e.v7Submerged = rage ? .55 : .5;
+        Sound.bossRoar(); ripple(cx, cy, rage ? '#ff9588' : '#8fe7ff', 24, R * 1.5, .55, 3);
+        addText(cx, cy - 70, '溟流绞杀 · 向外游出刃环', rage ? '#ffb0a2' : '#a9edff', 15);
+      }
+    } else if (sk === 'mireSpin') {
+      e.mode = 'mireSpin'; e.v7Spin += dt * (rage ? 7.8 : 5.6);
+      const v = e.v7Vortex;
+      if (v) {
+        v.spin += dt * (rage ? 2.8 : 2.0);
+        const pdx = player.x - v.x, pdy = player.y - v.y, pd = Math.hypot(pdx, pdy) || 1;
+        // 潮旋引力只做很轻的拖拽，远低于玩家步速：提前离开固定预警圈就能走脱，不会把人硬锁进中心。
+        if (pd < v.radius * 1.6 && player.hp > 0) {
+          const pull = (rage ? 58 : 34) * dt * (pd < v.radius * .95 ? 1 : .35);
+          player.x = clamp(player.x - pdx / pd * pull, DIVE_WORLD.pad, DIVE_WORLD.w - DIVE_WORLD.pad);
+          player.y = clamp(player.y - pdy / pd * pull, DIVE_WORLD.pad, DIVE_WORLD.h - DIVE_WORLD.pad);
+        }
+        e.v7HitCd = Math.max(0, e.v7HitCd - dt);
+        if (pd < v.radius * .96 && e.v7HitCd <= 0 && player.hp > 0) {
+          e.v7HitCd = rage ? .28 : .36;
+          hurtPlayer(e.damage * (rage ? .42 : .34), v.x, v.y, { attacker: e, source: 'shark-mire:' + e.id });
+        }
+        if (Math.random() < dt * 16) emitTrail(v.x + Math.cos(v.spin + rand(0, TAU)) * v.radius * rand(.3, .9), v.y + Math.sin(v.spin + rand(0, TAU)) * v.radius * .7 * rand(.3, .9), rand(-80, 80), rand(-80, 80));
+      }
+      if (e.v7SkillT <= 0) {
+        if (v) {
+          const pd = Math.hypot(player.x - v.x, player.y - v.y);
+          if (pd < v.radius * .44 && player.dashTime <= 0 && player.hp > 0) {
+            hurtPlayer(e.damage * (rage ? 1.55 : 1.25), v.x, v.y, { attacker: e, source: 'shark-bite:' + e.id });
+            burst(player.x, player.y, rage ? '#ffb0a2' : '#c5f4ff', 22, 280, .45, 3.2, 'spark'); Sound.bossRoar(); state.shake = Math.max(state.shake, 11);
+            addText(e.x, e.y - e.r - 44, '中心咬合！', rage ? '#ffb0a2' : '#d3f8ff', 17);
+          } else {
+            addText(e.x, e.y - e.r - 34, '绞杀落空 · 破绽', '#b9f0ff', 14);
+          }
+        }
+        e.v7Vortex = null; e.v7Cd = rage ? 1.3 : 1.9; beginRecover(rage ? .55 : .82);
+      }
+    } else if (sk === 'recover') {
+      e.mode = 'recover'; e.v7Exposed = true;
+      // 收招时缓缓后撤：给近战/追击一个能看懂的破绽窗口。
+      moveEnemy(e, toP + Math.PI + Math.sin(e.age * 1.7) * .35, e.speed * (rage ? .28 : .2), dt);
+      if (e.v7SkillT <= 0) {
+        e.v7Skill = null; e.v7Exposed = false; e.contactCd = 0; e.v7Cd = Math.max(e.v7Cd || 0, rage ? .9 : 1.3);
+      }
+    }
+    return;
+  }
+  // 巡游：与玩家保持中距离绕行；不接触也能读招。接触伤害仍由通用碰撞判定。
+  e.mode = 'idle'; e.facing = toP; e.v7Submerged = Math.max(0, (e.v7Submerged || 0) - dt * 2.4);
+  const orbit = toP + Math.PI / 2 * e.strafeDir;
+  if (d > 420) moveEnemy(e, toP + Math.sin(e.age * 1.5) * .28, e.speed * .85, dt);
+  else if (d < 280) moveEnemy(e, toP + Math.PI + Math.sin(e.age * 1.4) * .26, e.speed * .8, dt);
+  else moveEnemy(e, orbit + Math.sin(e.age * 1.9) * .3, e.speed * .62, dt);
+  e.v7Cd = Math.max(0, (e.v7Cd || 0) - dt);
+  if (e.v7Cd <= 0) {
+    const which = e.v7Next = ((e.v7Next || 0) + 1) % 3;
+    e.v7Aim = toP; e.contactCd = 999;
+    if (which === 0) { e.v7Skill = 'tailWind'; e.v7SkillT = rage ? .42 : .58; e.mode = 'tailWind'; Sound.lashWind(); ripple(e.x, e.y, '#ffd9a0', e.r * .6, 130, .4, 2.4); }
+    else if (which === 1) { e.v7Skill = 'dashWind'; e.v7SkillT = rage ? .30 : .44; e.mode = 'dashWind'; e.v7DashLeft = rage ? 5 : 3; Sound.lashWind(); ripple(e.x, e.y, '#a9edff', e.r * .6, 120, .35, 2.2); }
+    else {
+      lockMire();
+      e.v7Skill = 'mireDive'; e.v7SkillT = rage ? .62 : .82; e.mode = 'mireDive'; Sound.lampCharge();
+      ripple(e.x, e.y, '#8fe7ff', e.r * .5, 150, .4, 2.2);
+      ripple(e.v7MireX, e.v7MireY, rage ? '#ff9b8e' : '#8fe7ff', 18, (e.v7MireR || 172) + 24, .48, 2.6);
+      addText(e.v7MireX, e.v7MireY - (e.v7MireR || 172) - 18, '溟流落点已锁定 · 离开预警圈', rage ? '#ffb0a2' : '#a9edff', 15);
+    }
+  }
+}
+
+/* ───────────────────────────── v8：六种新敌、号手/旗手光环与延迟落点 ───────────────────────────── */
+function v8DistSeg(px, py, x1, y1, x2, y2) {
+  const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy || 1;
+  const t = clamp(((px - x1) * dx + (py - y1) * dy) / l2, 0, 1);
+  return Math.hypot(px - (x1 + dx * t), py - (y1 + dy * t));
+}
+function v8EnemyActive(e) {
+  if (!e || e.dead || e.spawnT > .28 || e.v6Den) return false;
+  if (state.mode === 'dive' && (e.diveSiteId != null || e.v6FreeGroup != null) && !e.aggro) return false;
+  return true;
+}
+/** 号手给 250 内其他友军 +20% 攻击，旗手给 +20% 移速；不叠加，破防/死亡即失效。 */
+function v8UpdateAuras(dt) {
+  const sources = enemies.filter(e => v8EnemyActive(e) && (e.type === 'horner' || e.type === 'vice') && (v5Enemy(e).broken || 0) <= 0);
+  const showAtk = new Set(), showSpd = new Set();
+  for (const s of sources) {
+    const role = s.v6Role || s.type;
+    for (const e of enemies) {
+      if (e.id === s.id || !v8EnemyActive(e)) continue;
+      if (Math.hypot(e.x - s.x, e.y - s.y) > V8_AURA_RADIUS) continue;
+      if (role === 'horner') showAtk.add(e.id); else if (role === 'vice') showSpd.add(e.id);
+    }
+  }
+  for (const e of enemies) {
+    if (e.dead) continue;
+    const role = e.v6Role || e.type;
+    const isSourceActive = (role === 'horner' || role === 'vice') && v8EnemyActive(e) && (v5Enemy(e).broken || 0) <= 0;
+    e.v8AuraShowAtk = isSourceActive && role === 'horner';
+    e.v8AuraShowSpd = isSourceActive && role === 'vice';
+    const atk = showAtk.has(e.id) ? V8_AURA_ATK : 1, spd = showSpd.has(e.id) ? V8_AURA_SPD : 1;
+    const oldA = e.v8AuraAtk || 1, oldS = e.v8AuraSpd || 1;
+    if (Math.abs(atk - oldA) > 1e-6) {
+      if (oldA !== 1) { e.damage = Math.max(1, e.damage / oldA); if (Number.isFinite(e.dmg)) e.dmg = Math.max(1, e.dmg / oldA); }
+      if (atk !== 1) { e.damage = Math.max(1, e.damage * atk); if (Number.isFinite(e.dmg)) e.dmg = Math.max(1, e.dmg * atk); }
+      e.v8AuraAtk = atk;
+    }
+    if (Math.abs(spd - oldS) > 1e-6) {
+      if (oldS !== 1) e.speed = e.speed / oldS;
+      if (spd !== 1) e.speed = e.speed * spd;
+      e.v8AuraSpd = spd;
+    }
+    e.v8BuffAtk = atk > 1; e.v8BuffSpd = spd > 1;
+    if (Number.isFinite(e.dmg)) e.dmg = Math.max(1, e.dmg);
+    e.damage = Math.max(1, e.damage);
+  }
+}
+function v8SpawnStrike(opts) {
+  v8Strikes.push(Object.assign({ x: 0, y: 0, radius: 60, delay: .9, duration: 0, dmg: 0, kind: 'burst', t: 0, done: false, follow: false, color: '#8fe8ff', warn: '#b6f5ff', ownerId: null }, opts));
+}
+function v8UpdateStrikes(dt) {
+  for (let i = v8Strikes.length - 1; i >= 0; i--) {
+    const s = v8Strikes[i];
+    if (s.cancel) { v8Strikes.splice(i, 1); continue; }
+    s.t += dt;
+    // 伏沙落点在起手瞬间就固定，全程不再追踪玩家；看到预警圈后正常步行就能离开。
+    if (!s.done && s.t >= s.delay) {
+      s.done = true;
+      const owner = s.ownerId != null ? enemies.find(e => e.id === s.ownerId) : null;
+      if (s.kind === 'ink') {
+        if (Math.hypot(player.x - s.x, player.y - s.y) <= s.radius + player.r * .3 && player.hp > 0) player.v8InkT = Math.max(player.v8InkT || 0, (s.duration || 3) * .85);
+        v7Zones.push({ x: s.x, y: s.y, radius: s.radius, until: state.runTime + (s.duration || 3), next: state.runTime + .25, dps: 0, dmg: 0, hostile: true, ink: true, color: '#9d7cff' });
+        burst(s.x, s.y, '#b391ff', 22, 190, .7, 4, 'bubble'); ripple(s.x, s.y, '#a98bff', 18, s.radius + 20, .55, 3);
+        if (Math.hypot(player.x - s.x, player.y - s.y) <= s.radius + player.r * .3) addText(player.x, player.y - 46, '墨雾遮目', '#d9c9ff', 16);
+        v8Strikes.splice(i, 1); continue;
+      }
+      const inside = Math.hypot(player.x - s.x, player.y - s.y) <= s.radius + player.r * .35;
+      if (inside && s.dmg > 0 && player.hp > 0) {
+        const dealt = hurtPlayer(s.dmg, s.x, s.y, { attacker: owner && !owner.dead ? owner : null, source: 'v8:' + s.kind });
+        if (dealt) addText(player.x, player.y - 36, s.kind === 'ray' ? '伏沙刺鳐 · 破沙而出' : '潮岩藤壶 · 落壳爆裂', '#c8f5ff', 15);
+      }
+      burst(s.x, s.y, s.color || '#9ed8ff', 20, 220, .5, 3, 'spark');
+      ripple(s.x, s.y, s.color || '#9ed8ff', 14, s.radius + 30, .5, 2.8);
+      if (s.kind === 'ray' && owner && !owner.dead) {
+        owner.x = s.x; owner.y = s.y; owner.v8Burrow = 3; owner.v8SkillT = .75; owner.mode = 'recover';
+        owner.v7Exposed = true; owner.contactCd = 999; owner.v8Cd = Math.max(owner.v8Cd || 0, 1.0);
+      }
+      if (s.kind === 'burst' && owner && !owner.dead && owner.isBoss) state.shake = Math.max(state.shake, 3);
+      v8Strikes.splice(i, 1);
+    }
+  }
+}
+function updateReefturtleAI(e, dt, dx, dy, d, toP) {
+  if (e.v8ExposedT > 0) { e.v8ExposedT = Math.max(0, e.v8ExposedT - dt); if (e.v8ExposedT <= 0) e.v7Exposed = false; }
+  e.v8Cd = Math.max(0, (e.v8Cd || 0) - dt);
+  e.facing = toP;
+  if (e.v8Shell > 0) {
+    e.v8Shell = Math.max(0, e.v8Shell - dt); e.mode = 'shell'; e.contactCd = Math.max(e.contactCd || 0, .26);
+    if (Math.random() < dt * 8) emitTrail(e.x + rand(-e.r * .4, e.r * .4), e.y + e.r * .4, rand(-10, 10), -rand(8, 22));
+    if (e.v8Shell <= 0) {
+      e.mode = 'idle'; e.v8Cd = rand(3.4, 4.6); e.contactCd = 0;
+      ripple(e.x, e.y, '#9af3d4', e.r * .7, e.r + 36, .35, 2.2); addText(e.x, e.y - e.r - 24, '探出头 · 露出破绽', '#bdf5e4', 12);
+    }
+    return;
+  }
+  e.mode = 'idle';
+  if (d > 86) moveEnemy(e, toP + Math.sin(e.age * 1.2 + e.id) * .16, e.speed * (d > 260 ? 1 : .55), dt);
+  if (e.v8Cd <= 0 && d < 540) {
+    e.v8Shell = 2.4; e.mode = 'shell'; e.v8Cd = 0; e.contactCd = Math.max(e.contactCd || 0, .2);
+    ripple(e.x, e.y, '#8ff0cf', e.r * .8, e.r + 34, .38, 2.4); addText(e.x, e.y - e.r - 24, '缩壳 · 破势可击穿', '#c5f7e6', 13);
+  }
+}
+function updateThunderloachAI(e, dt, dx, dy, d, toP) {
+  if (e.v8ZapT > 0) {
+    e.v8ZapT = Math.max(0, e.v8ZapT - dt); e.mode = 'zap'; e.contactCd = Math.max(e.contactCd || 0, .18);
+    if (e.v8ZapT <= 0) { e.mode = 'idle'; e.v8Cd = Math.max(e.v8Cd || 0, .9); }
+    return;
+  }
+  if (e.v8Line) {
+    const L = e.v8Line; L.t += dt; e.mode = 'aim'; e.facing = Math.atan2(L.y2 - L.y1, L.x2 - L.x1);
+    if (Math.random() < dt * 22) emitTrail(L.x1 + rand(-14, 14), L.y1 + rand(-14, 14), rand(-20, 20), -rand(8, 24));
+    if (L.t >= L.delay) {
+      const hit = v8DistSeg(player.x, player.y, L.x1, L.y1, L.x2, L.y2) <= 22 + player.r * .25;
+      if (hit && player.hp > 0) { if (player.invuln <= 0 && player.dashTime <= 0) player.v8ShockT = Math.max(player.v8ShockT || 0, .85); hurtPlayer(e.damage * .95, L.x1, L.y1, { attacker: e, source: 'v8lightning:' + e.id }); }
+      burst(L.x1 + (L.x2 - L.x1) * .5, L.y1 + (L.y2 - L.y1) * .5, '#fff3a0', 16, 170, .34, 2.8, 'spark');
+      ripple(L.x2, L.y2, '#ffe26e', 12, 70, .32, 2.4);
+      e.v8LastLine = { x1: L.x1, y1: L.y1, x2: L.x2, y2: L.y2 };
+      e.v8Line = null; e.v8ZapT = .24; e.mode = 'zap'; Sound.enemyShoot();
+    }
+    return;
+  }
+  e.mode = 'idle'; e.facing = toP; e.v8Cd = Math.max(0, (e.v8Cd || 0) - dt);
+  const orbit = toP + Math.PI / 2 * e.strafeDir;
+  if (d > 370) moveEnemy(e, toP + Math.sin(e.age * 2.1) * .28, e.speed, dt);
+  else if (d < 220) moveEnemy(e, toP + Math.PI, e.speed, dt);
+  else moveEnemy(e, orbit + Math.sin(e.age * 3.1 + e.id) * .34, e.speed * .72, dt);
+  if (e.v8Cd <= 0 && d < 620) {
+    e.v8Cd = rand(3.0, 3.8); e.mode = 'aim';
+    const len = Math.min(660, Math.max(190, Math.hypot(player.x - e.x, player.y - e.y) + 70));
+    e.v8Line = { x1: e.x, y1: e.y, x2: e.x + Math.cos(toP) * len, y2: e.y + Math.sin(toP) * len, t: 0, delay: .86 };
+    ripple(e.x, e.y, '#ffe26e', e.r, e.r + 32, .3, 2.2); addText(e.x, e.y - e.r - 26, '雷线锁定 · 离开轨迹', '#ffec9a', 12);
+  }
+}
+function updateCrownstarAI(e, dt, dx, dy, d, toP) {
+  if (e.v8ExposedT > 0) { e.v8ExposedT = Math.max(0, e.v8ExposedT - dt); if (e.v8ExposedT <= 0) e.v7Exposed = false; }
+  e.v8RegenDelay = (e.v8RegenDelay || 0) + dt;
+  const regen = e.hp > 0 && e.hp < e.maxHp && e.v8RegenDelay > 2.2;
+  e.v8RegenOn = regen;
+  if (regen) e.hp = Math.min(e.maxHp, e.hp + e.maxHp * .032 * dt);
+  e.facing = toP;
+  if (e.v8CastT > 0) {
+    e.mode = 'cast'; e.v8CastT = Math.max(0, e.v8CastT - dt); e.contactCd = Math.max(e.contactCd || 0, .2);
+    if (e.v8CastT <= 0) {
+      const cnt = e.elite ? 10 : 7;
+      for (let i = 0; i < cnt; i++) { const a = toP + i * TAU / cnt; spawnEnemyBullet(e.x + Math.cos(a) * e.r * .7, e.y + Math.sin(a) * e.r * .7, a, e.elite ? 204 : 186, e.damage * .60, 'thorn', 10, '#ff7faa', 'spike', e.id); }
+      burst(e.x, e.y, '#ffb0cf', 14, 180, .36, 2.4, 'spark'); ripple(e.x, e.y, '#ffb0cf', e.r * .7, e.r + 34, .36, 2.2); Sound.enemyShoot(); e.shootCd = rand(2.8, 3.4);
+    }
+    return;
+  }
+  e.mode = 'idle'; e.shootCd = Math.max(0, (e.shootCd || 0) - dt);
+  if (d > 112) moveEnemy(e, toP + Math.sin(e.age * 1.3 + e.id) * .22, e.speed, dt);
+  if (e.shootCd <= 0 && d < 640) {
+    e.shootCd = rand(2.8, 3.4); e.v8CastT = .6; e.mode = 'cast';
+    ripple(e.x, e.y, '#ffb0cf', e.r * .6, e.r + 30, .35, 2.2); addText(e.x, e.y - e.r - 26, '棘刺蓄势', '#ffc1d8', 12);
+  }
+}
+function updateBarnacleAI(e, dt, dx, dy, d, toP) {
+  e.facing = toP; e.v8MovePhase += dt;
+  if (e.v8CastT > 0) {
+    e.mode = 'cast'; e.v8CastT = Math.max(0, e.v8CastT - dt);
+    if (e.v8CastT <= 0) {
+      const cnt = e.elite ? 3 : 2, side = toP + Math.PI / 2;
+      for (let j = 0; j < cnt; j++) {
+        const off = (j - (cnt - 1) / 2) * 70;
+        const tx = clamp(player.x + Math.cos(side) * off, DIVE_WORLD.pad + 30, DIVE_WORLD.w - DIVE_WORLD.pad - 30);
+        const ty = clamp(player.y + Math.sin(side) * off, DIVE_WORLD.pad + 30, DIVE_WORLD.h - DIVE_WORLD.pad - 30);
+        v8SpawnStrike({ x: tx, y: ty, radius: e.elite ? 58 : 52, delay: .95, dmg: e.damage * .72, kind: 'burst', ownerId: e.id, color: '#7ff0d0', warn: '#8ff7dc' });
+      }
+      burst(e.x, e.y, '#84f0cf', 9, 120, .34, 2.3, 'spark'); ripple(e.x, e.y, '#84f0cf', e.r * .8, e.r + 26, .34, 2.1); e.shootCd = rand(3.5, 4.3);
+    }
+    return;
+  }
+  e.mode = 'idle'; e.shootCd = Math.max(0, (e.shootCd || 0) - dt);
+  if (e.shootCd <= 0 && d < 760) {
+    e.shootCd = 0; e.v8CastT = .68; e.mode = 'cast';
+    ripple(e.x, e.y, '#8ff7dc', e.r * .8, e.r + 24, .36, 2.2); addText(e.x, e.y - e.r - 24, '潮壳炮蓄力', '#baf8e6', 12);
+  }
+}
+function updateSpinedrayAI(e, dt, dx, dy, d, toP) {
+  if (e.v8ExposedT > 0) { e.v8ExposedT = Math.max(0, e.v8ExposedT - dt); if (e.v8ExposedT <= 0 && e.v8Burrow === 0) e.v7Exposed = false; }
+  if (e.v8Burrow === 0) {
+    e.mode = 'idle'; e.facing = toP; e.v8Cd = Math.max(0, (e.v8Cd || 0) - dt);
+    const orbit = toP + Math.PI / 2 * e.strafeDir;
+    if (d > 340) moveEnemy(e, toP + Math.sin(e.age * 1.8 + e.id) * .3, e.speed * .95, dt);
+    else if (d < 160) moveEnemy(e, toP + Math.PI, e.speed * .8, dt);
+    else moveEnemy(e, orbit + Math.sin(e.age * 2.4 + e.id) * .3, e.speed * .7, dt);
+    if (e.v8Cd <= 0 && d < 570) {
+      e.v8Cd = rand(3.3, 4.3); e.v8Burrow = 1; e.v8SkillT = .55; e.mode = 'burrow'; e.v7Exposed = false; e.contactCd = 999;
+      ripple(e.x, e.y, '#b8e8ff', e.r * .5, e.r + 48, .4, 2); burst(e.x, e.y, '#b8e8ff', 8, 90, .42, 2.4, 'bubble'); addText(e.x, e.y - e.r - 24, '伏沙潜行', '#c8f0ff', 12);
+    }
+  } else if (e.v8Burrow === 1) {
+    e.mode = 'burrow'; e.v8SkillT = Math.max(0, (e.v8SkillT || 0) - dt); e.contactCd = 999; e.v8Wobble += dt * 6;
+    if (Math.random() < dt * 14) emitTrail(e.x + rand(-e.r, e.r), e.y + rand(-e.r * .4, e.r * .4), rand(-15, 15), -rand(8, 24));
+    if (e.v8SkillT <= 0) {
+      e.v8Burrow = 2; e.mode = 'hidden'; e.v8SkillT = 0; e.contactCd = 999;
+      v8SpawnStrike({ x: player.x, y: player.y, radius: e.elite ? 86 : 74, delay: e.elite ? 1.0 : 1.15, dmg: e.damage * (e.elite ? .95 : .84), kind: 'ray', ownerId: e.id, color: '#9fd8ff', warn: '#a8e6ff' });
+      addText(player.x, player.y - 42, '沙下伏影 · 离开落点', '#c5efff', 13);
+    }
+  } else if (e.v8Burrow === 2) {
+    e.mode = 'hidden'; e.contactCd = 999; e.v8SkillT = (e.v8SkillT || 0) + dt;
+    if (e.v8SkillT > 3.2) { e.v8Burrow = 3; e.v8SkillT = .7; e.v7Exposed = true; e.mode = 'recover'; }
+  } else {
+    e.mode = 'recover'; e.v8SkillT = Math.max(0, (e.v8SkillT || 0) - dt); e.contactCd = 999; e.v7Exposed = e.v8SkillT > 0;
+    if (e.v8SkillT <= 0) { e.v8Burrow = 0; e.v7Exposed = false; e.v8ExposedT = 0; e.contactCd = 0; e.v8Cd = rand(.8, 1.4); }
+  }
+}
+function updateInksquidAI(e, dt, dx, dy, d, toP) {
+  e.facing = toP;
+  if (e.v8CastT > 0) {
+    e.mode = 'cast'; e.v8CastT = Math.max(0, e.v8CastT - dt); e.contactCd = Math.max(e.contactCd || 0, .2);
+    if (e.v8CastT <= 0) {
+      const cnt = e.elite ? 5 : 3;
+      for (let i = 0; i < cnt; i++) { const off = (i - (cnt - 1) / 2) * .22; const bb = spawnEnemyBullet(e.x + Math.cos(toP + off) * e.r * .8, e.y + Math.sin(toP + off) * e.r * .8, toP + off, 205, e.damage * .55, 'ink', 8, '#b391ff', 'big', e.id); if (bb) bb.v8Ink = true; }
+      const tx = clamp(player.x, DIVE_WORLD.pad + 30, DIVE_WORLD.w - DIVE_WORLD.pad - 30), ty = clamp(player.y, DIVE_WORLD.pad + 30, DIVE_WORLD.h - DIVE_WORLD.pad - 30);
+      v8SpawnStrike({ x: tx, y: ty, radius: e.elite ? 82 : 72, delay: .55, duration: e.elite ? 4.2 : 3.4, dmg: e.damage * .42, kind: 'ink', ownerId: e.id, color: '#9d7cff', warn: '#b99bff' });
+      burst(e.x, e.y, '#b391ff', 14, 170, .46, 3, 'bubble'); ripple(e.x, e.y, '#b391ff', e.r * .6, e.r + 44, .38, 2.4); Sound.enemyShoot();
+    }
+    return;
+  }
+  e.mode = 'idle'; e.v8Cd = Math.max(0, (e.v8Cd || 0) - dt);
+  const orbit = toP + Math.PI / 2 * e.strafeDir;
+  if (d < 240) moveEnemy(e, toP + Math.PI + Math.sin(e.age * 2.1 + e.id) * .26, e.speed * 1.05, dt);
+  else if (d > 440) moveEnemy(e, toP + Math.sin(e.age * 1.7 + e.id) * .26, e.speed, dt);
+  else moveEnemy(e, orbit + Math.sin(e.age * 2.2 + e.id) * .3, e.speed * .72, dt);
+  if (e.v8Cd <= 0 && d < 640) {
+    e.v8Cd = rand(4.0, 5.0); e.v8CastT = e.elite ? .52 : .7; e.mode = 'cast';
+    ripple(e.x, e.y, '#a98bff', e.r * .6, e.r + 34, .36, 2.2); addText(e.x, e.y - e.r - 28, '墨囊鼓起 · 远离墨雾', '#d3c4ff', 12);
+  }
+}
+
 function updateEBullets(dt) {
   const F = state.mode === 'dive' ? DIVE_WORLD : WORLD;
   for (const b of eBullets) {
@@ -3695,7 +4869,10 @@ function updateEBullets(dt) {
     if (b.life <= 0 || b.x < F.pad - 20 || b.y < F.pad - 20 || b.x > F.w - F.pad + 20 || b.y > F.h - F.pad + 20) { b.dead = true; continue; }
     if (dist2(b.x, b.y, player.x, player.y) < (b.r + player.r - 2) ** 2) {
       if (player.invuln <= 0 && player.dashTime <= 0) {
-        if (hurtPlayer(b.damage, b.x - b.vx * .1, b.y - b.vy * .1, { attacker: enemies.find(x => x.id === b.ownerId) || null })) b.dead = true;
+        if (hurtPlayer(b.damage, b.x - b.vx * .1, b.y - b.vy * .1, { attacker: enemies.find(x => x.id === b.ownerId) || null })) {
+          if (b.v8Ink) player.v8InkT = Math.max(player.v8InkT || 0, 2.6);
+          b.dead = true;
+        }
       }
     }
   }
@@ -3891,7 +5068,7 @@ function update(dt) {
 /* ───────────────────────────── 潜游探海：没有切场的活海床 ───────────────────────────── */
 const DIVE_WORLD = { w: 2240, h: 1440, pad: 68 };
 const DIVE_SONAR_MAX = 3, DIVE_START_SONAR = 2, DIVE_SONAR_RADIUS = 820;
-function sonarCap() { return DIVE_SONAR_MAX + (gunnerMode ? 1 : 0); }
+function sonarCap() { return Math.max(0, DIVE_SONAR_MAX + (gunnerMode ? 1 : 0) - (v8HasDiffDebuff('sonar') ? 1 : 0)); }
 const DIVE_DISCOVER = 190, DIVE_TRIGGER = 74;
 const DIVE_SITE_META = {
   guard: { label: '巡游守卫', glyph: '刃', color: '#ff9c86', hint: '巡卫分几波守着潮印。沉睡时只沿据点洄游，擦肩而过也不会醒；声呐回波或先手命中才会惊醒整群。清完所有增援，潮印才会浮出来追向你。' },
@@ -3900,11 +5077,14 @@ const DIVE_SITE_META = {
   spring: { label: '珊瑚泉', glyph: '泉', color: '#7df3dc', hint: '温热的泉眼。靠近会回复 35% 最大生命，每层只有一次。' },
   wreck: { label: '沉船秘藏', glyph: '舟', color: '#ffd88f', hint: '沉船里锁着三枚金印。靠近可选择支付当前最大生命的 18% 撬开它；生命不足时不会致死，但会只剩一滴血。' },
   tablet: { label: '观潮碑', glyph: '碑', color: '#b8baff', hint: '触碰石碑，整层的据点都会显形，并回复 1 枚声呐（不超过上限）。' },
-  shop: { label: '潮汐商船', glyph: '商', color: '#ffd27d', hint: '每层一艘可选商船：靠近后只显示登船提示，按 Enter 或点按提示才进入货栈；每个货栈均陈列至少一枚金印，可用本局潮贝购买白蓝金潮印、刷新货单或淬炼已有潮印。沉船潮路另多一枚黑市寄售金印。' },
+  event: { label: '潮隙奇遇', glyph: '遇', color: '#f3c7ff', hint: '潮隙里漂着一件无主遗物。靠近后从三件藏品中择一收入本局行囊，藏品只在本次潜游生效。' },
+  forge: { label: '潮铸炉', glyph: '炉', color: '#ffbf7a', hint: '潮心凝成的铸炉。靠近后可将已持有的潮印淬炼升层，不设层数上限。' },
+  shop: { label: '潮汐商船', glyph: '商', color: '#ffd27d', hint: '只在商店节点固定出现的商船：靠近后按 F 或点按提示登船。潮印商人与藏品商人都在船上；货单每次全随机（可能出金，不再固定出金），用本局潮贝购买。' },
+  blackmarket: { label: '潮影黑市', glyph: '影', color: '#c9a2ff', hint: '小概率漂在非商店潮域的暗摊。随机售卖补给、祝福、换牌或带代价的黑潮契；靠近后按 F 进入。' },
   exit: { label: '下潜涡流', glyph: '涡', color: '#8cecff', hint: '通往下一层的涡流。先击退本层守卫，它才肯回应你。' },
   boss: { label: '渊底巨螯', glyph: '螯', color: '#ff8f8a', hint: '盘在渊底的巨大阴影正沉睡着。游近不会惊动它；声呐回波或珠光铳命中才会惊醒；讨伐巨螯，把潮心带回灯塔。' },
 };
-const DIVE_WAVE_MIN = 3, DIVE_WAVE_MAX = 6, DIVE_BATCH_MIN = 2, DIVE_BATCH_MAX = 3;
+const DIVE_WAVE_MIN = 4, DIVE_WAVE_MAX = 7, DIVE_BATCH_MIN = 3, DIVE_BATCH_MAX = 5;
 /* 每一层的潮路都更长：总节点 7→8→9→10→11→12→13→14，含回息与遗珍的馈赠点 6→7→…→13。
    普通潮印的三选一机会逐层增加，渊底两处精锐沉影还会给两枚大潮印；新增的泉眼与更深回息保证每层奖励继续变多。
    全八层最多拿 38 枚普通潮印，潜海可用叠层容量扩展到 48；任意取舍都不可能抽干到凑不齐三张。
@@ -3922,10 +5102,18 @@ const DIVE_DEPTH_PLANS = [
   { guards: 4, elites: 2, relics: 1, springs: 4, guardHealPct: .090, eliteHealPct: .29, springHealPct: .50 },
   { guards: 4, elites: 2, relics: 1, springs: 4, guardHealPct: .095, eliteHealPct: .30, springHealPct: .52 },
   { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .100, eliteHealPct: .32, springHealPct: .55 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .105, eliteHealPct: .32, springHealPct: .55 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .110, eliteHealPct: .33, springHealPct: .56 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .115, eliteHealPct: .34, springHealPct: .56 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .120, eliteHealPct: .34, springHealPct: .58 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .125, eliteHealPct: .35, springHealPct: .58 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .130, eliteHealPct: .35, springHealPct: .60 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .135, eliteHealPct: .36, springHealPct: .60 },
+  { guards: 3, elites: 2, relics: 2, springs: 4, guardHealPct: .140, eliteHealPct: .36, springHealPct: .62 },
 ];
 function diveDepthPlan(depth) {
-  const p = DIVE_DEPTH_PLANS[Math.max(1, Math.min(12, depth | 0)) - 1];
-  // 四章 × 三小层：每章最后一层（3 / 6 / 9 / 12）是章末守卫，讨伐后换路或带走潮心。
+  const p = DIVE_DEPTH_PLANS[Math.max(1, Math.min(20, depth | 0)) - 1];
+  // 五章 × 四小层：每四层（4 / 8 / 12 / 16 / 20）是固定首领层，讨伐后换路或带走潮心。
   const boss = isBossDepth(depth) ? 1 : 0, exit = boss ? 0 : 1;
   return { ...p, exit, boss, cards: p.guards + p.elites + p.relics, rewards: p.guards + p.elites + p.relics + p.springs, nodes: p.guards + p.elites + p.relics + p.springs + exit + boss };
 }
@@ -4071,16 +5259,41 @@ function ensureDiveDecor(d, seed = state.seed) {
 }
 function diveExitOpen(d) {
   // 潮钥：攻克任意一处守卫/精锐据点即可开涡流；想继续拿潮印、泉眼则由玩家自己取舍。
+  if (d.nodeType && d.nodeType !== 'battle' && d.nodeType !== 'elite') return true;
   return d.sites.some(s => (s.kind === 'guard' || s.kind === 'elite') && s.cleared);
 }
-function createDive(depth, sonar = DIVE_START_SONAR, route = 'calm') {
+/** 四章箱庭潮域：每章三块主题沙盘（入口浅滩 / 主战回廊 / 深处祭台），
+ * 据点按手工锚点落在沙盘内，不由随机撒点决定；入口、主战、支路和 Boss 台一眼可读。 */
+const V7_GARDEN_ZONES = {
+  1: [{name:'潮门浅滩',theme:'礁柱与暖潮',x:.19,y:.71,w:.30,h:.46},{name:'珊瑚回廊',theme:'气泡珊瑚与浅潮',x:.50,y:.47,w:.34,h:.48},{name:'环礁祭台',theme:'发光潮池',x:.77,y:.26,w:.30,h:.40}],
+  2: [{name:'断船入口',theme:'搁浅龙骨',x:.19,y:.71,w:.28,h:.42},{name:'货舱夹道',theme:'沉箱与暗流',x:.50,y:.48,w:.34,h:.48},{name:'断桅斗场',theme:'残骸与桅影',x:.77,y:.26,w:.30,h:.42}],
+  3: [{name:'热泉浅沟',theme:'暖池与蒸汽',x:.19,y:.71,w:.28,h:.42},{name:'间歇泉盆地',theme:'喷口读秒',x:.50,y:.48,w:.34,h:.48},{name:'断桥裂谷',theme:'断桥与热流',x:.77,y:.26,w:.30,h:.42}],
+  4: [{name:'古纹回廊',theme:'潮纹石板',x:.19,y:.71,w:.28,h:.42},{name:'潮心祭道',theme:'环形祭台',x:.50,y:.48,w:.34,h:.48},{name:'王座深台',theme:'潮压王座',x:.77,y:.26,w:.30,h:.42}],
+  5: [{name:'无光海沟',theme:'裂光深沟',x:.19,y:.71,w:.28,h:.42},{name:'王座前庭',theme:'沉金潮砖',x:.50,y:.48,w:.34,h:.48},{name:'潮心祭坛',theme:'潮压王座',x:.77,y:.26,w:.30,h:.42}],
+};
+const V7_NODE_TYPES = ['battle','elite','shop','event','forge'];
+const V7_NODE_INFO = {
+  battle:{name:'战斗 · 巡游潮域',glyph:'战',color:'#8cecff',desc:'两道潮群营地与巡游队；巡游护卫身边有潮号手与暗潮旗手随行。击破任意营地取得潮钥。'},
+  elite:{name:'精锐 · 守门潮域',glyph:'锐',color:'#ffd183',desc:'精锐沉影与号手旗手把守主廊，奖励更丰厚，风险也更高。'},
+  shop:{name:'商店 · 商船泊地',glyph:'商',color:'#ffd27d',desc:'无战斗潮域；珠贝掌柜卖潮印、藏宝掌柜卖藏品，货单全随机、不保证金印。'},
+  event:{name:'事件 · 潮隙奇遇',glyph:'遇',color:'#f3c7ff',desc:'无战斗潮域；「潮声里的低语」三选一：打捞藏品、改写潮印，或汲取暖潮。'},
+  forge:{name:'淬炼 · 潮铸炉',glyph:'炉',color:'#ffbf7a',desc:'无战斗潮域；在潮铸炉里为已持有的任意潮印淬炼升层，不设上限。'},
+};
+function createDive(depth, sonar = DIVE_START_SONAR, route = 'calm', nodeType = 'battle') {
   if (!V5_ROUTES[route]) route = 'calm';
   const rng = mulberry32((state.seed ^ Math.imul(depth, 0x9e3779b1) ^ 0x5bd1e995) >>> 0);
   const jitter = (v, amount) => Math.round(v + (rng() * 2 - 1) * amount);
   const sites = [];
-  const add = (kind, rx, ry, jx, jy, revealed = false) => {
+  const chapter = Math.max(1, Math.min(5, Math.ceil((depth | 0) / 4)));
+  const zones = V7_GARDEN_ZONES[chapter].map((z, i) => ({...z, i}));
+  const point = (zi, u, v) => {
+    const z = zones[zi], left = (z.x - z.w / 2) * DIVE_WORLD.w, top = (z.y - z.h / 2) * DIVE_WORLD.h;
+    return { x: clamp(left + u * z.w * DIVE_WORLD.w, 110, DIVE_WORLD.w - 110), y: clamp(top + v * z.h * DIVE_WORLD.h, 110, DIVE_WORLD.h - 140) };
+  };
+  let add;
+  const addAt = (kind, x, y, revealed = false) => {
     const site = {
-      id: sites.length, kind, x: jitter(DIVE_WORLD.w * rx, jx), y: jitter(DIVE_WORLD.h * ry, jy),
+      id: sites.length, kind, x: jitter(x, kind === 'guard' || kind === 'elite' ? 10 : 6), y: jitter(y, kind === 'guard' || kind === 'elite' ? 10 : 6),
       revealed, cleared: false, rewardReady: false, alerted: false, alertT: 0,
       waveTotal: 0, wavesCleared: 0, reinforceT: 0,
     };
@@ -4090,57 +5303,100 @@ function createDive(depth, sonar = DIVE_START_SONAR, route = 'calm') {
     }
     sites.push(site);
   };
+  add = (kind, zi, u, v, revealed = false) => { const p = point(zi, u, v); addAt(kind, p.x, p.y, revealed); };
   const plan = diveDepthPlan(depth);
   const bossAt = isBossDepth(depth);
-  if (bossAt) add('boss', .58, .49, 36, 30, true);
-  const routeExtra = route === 'calm' ? {spring:1, tablet:1} : route === 'wreck' ? {relic:1, elite:1, wreck:1, spring:-1} : {guard:1, tablet:1, spring:1};
-  // 三条支路各有不同的潮路节点；数量足够，所有金色潮印三选一都可能凑齐三张。
-  const routePlan = { guards:plan.guards+(routeExtra.guard||0), elites:plan.elites+(routeExtra.elite||0), relics:plan.relics+(routeExtra.relic||0), springs:plan.springs+(routeExtra.spring||0), wrecks:routeExtra.wreck||0, tablets:routeExtra.tablet||0 };
-  const kinds = [
-    ...Array(routePlan.guards).fill('guard'), ...Array(routePlan.elites).fill('elite'),
-    ...Array(routePlan.relics).fill('relic'), ...Array(Math.max(1,routePlan.springs)).fill('spring'),
-    ...Array(routePlan.wrecks).fill('wreck'), ...Array(routePlan.tablets).fill('tablet'),
-  ];
-  if (gunnerMode) kinds.push('shop');
-  // 每次下潜重新洗牌：潮声墓道起普通据点增加，后段加精锐与泉眼，渊底王座沿途的馈赠最多。
-  // 首领层避开首领会占住的中轴岩台，免得战斗据点、光效和巨螯挤在同一处。
-  const anchors = DIVE_LAYOUT_ANCHORS
-    .filter(([rx, ry]) => !bossAt || Math.hypot(DIVE_WORLD.w * (rx - .58), DIVE_WORLD.h * (ry - .49)) >= DIVE_BOSS_ANCHOR_GAP)
-    .map(a => a.slice());
-  for (let i = anchors.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [anchors[i], anchors[j]] = [anchors[j], anchors[i]]; }
-  for (let i = kinds.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
-  kinds.forEach((kind, i) => {
-    const [rx, ry] = anchors[i];
-    add(kind, rx, ry, kind === 'guard' || kind === 'elite' ? 24 : 20, 20, false);
-  });
-  if (plan.exit) add('exit', .90, .22, 30, 25, true);
+  let type = bossAt ? 'battle' : (V7_NODE_TYPES.includes(nodeType) && nodeType !== 'battle' ? nodeType : (nodeType === 'elite' ? 'elite' : 'battle'));
+  let bossKind = null, arena = null;
+  if (bossAt) {
+    // v8：每四层固定首领；第 8、16 层为刃鲨，第 4、12、20 层为巨螯。
+    bossKind = depth === 8 || depth === 16 ? 'shark' : 'crab';
+    arena = bossKind === 'shark' ? { x: .54, y: .50 } : { x: .56, y: .48 };
+    addAt('boss', DIVE_WORLD.w * arena.x, DIVE_WORLD.h * arena.y, true);
+    const bossSite = sites[sites.length - 1];
+    bossSite.bossKind = bossKind;
+    bossSite.title = bossKind === 'shark' ? '刃鲨 · 溟刃' : '渊底巨螯';
+    bossSite.glyph = bossKind === 'shark' ? '鲨' : '螯';
+    addAt('spring', point(0, .78, .30).x, point(0, .78, .30).y, true);
+    addAt('spring', DIVE_WORLD.w * .25, DIVE_WORLD.h * .78, true);
+    type = 'boss';
+  } else if (type === 'shop') {
+    add('shop', 1, .50, .52, true);
+    add('spring', 0, .78, .30, true);
+    addAt('exit', DIVE_WORLD.w * .90, DIVE_WORLD.h * .78, true);
+  } else if (type === 'event') {
+    add('event', 1, .50, .52, true);
+    add('spring', 0, .78, .30, true);
+    addAt('exit', DIVE_WORLD.w * .90, DIVE_WORLD.h * .78, true);
+    if (rng() < .22) addAt('blackmarket', DIVE_WORLD.w * .52, DIVE_WORLD.h * .22, false);
+  } else if (type === 'forge') {
+    add('forge', 1, .50, .52, true);
+    add('spring', 0, .78, .30, true);
+    addAt('exit', DIVE_WORLD.w * .90, DIVE_WORLD.h * .78, true);
+    if (rng() < .22) addAt('blackmarket', DIVE_WORLD.w * .52, DIVE_WORLD.h * .22, false);
+  } else if (type === 'elite') {
+    add('elite', 1, .50, .42);
+    add('guard', 2, .28, .45);
+    add('spring', 0, .78, .30, true);
+    add('relic', 2, .72, .72);
+    addAt('exit', DIVE_WORLD.w * .90, DIVE_WORLD.h * .78, true);
+    if (rng() < .20) addAt('blackmarket', DIVE_WORLD.w * .74, DIVE_WORLD.h * .22, false);
+  } else {
+    type = 'battle';
+    add('guard', 1, .50, .42);
+    if (route === 'wreck') add('elite', 2, .28, .45); else add('guard', 2, .28, .45);
+    add('spring', 0, .78, .30, true);
+    add('relic', 2, .60, .28);
+    if (depth === 1) add('tablet', 0, .45, .16, true);
+    addAt('exit', DIVE_WORLD.w * .90, DIVE_WORLD.h * .78, true);
+    if (route === 'wreck') addAt('wreck', DIVE_WORLD.w * .74, DIVE_WORLD.h * .18, true);
+    if (rng() < .18) addAt('blackmarket', DIVE_WORLD.w * .76, DIVE_WORLD.h * .24, false);
+  }
   const d = {
-    depth, route, x: Math.round(DIVE_WORLD.w * .13), y: Math.round(DIVE_WORLD.h * .74), facing: 0,
+    depth, route, nodeType: type, chapter, zones, theme: V6_CHAPTERS[chapter - 1].name, bossKind, arena,
+    x: Math.round(DIVE_WORLD.w * .13), y: Math.round(DIVE_WORLD.h * .74), facing: 0,
     sonar: clamp(Math.round(sonar), 0, gunnerMode ? DIVE_SONAR_MAX + 1 : DIVE_SONAR_MAX), sites, log: [], currentSiteId: null,
     foes: [], threat: 0, bossDownT: 0, bossDefeated: false, rewardReady: false,
   };
+  d.nodeType = type;
   d.decor = generateDiveDecor(d, state.seed);
+  if (gunnerMode && v7HasCol('shipmap')) for (const s of d.sites) s.revealed = true;
   const meta = depthMetaAt(depth);
   d.log.push(bossAt
-    ? `第${CN_NUM[depth]}层 · ${meta.name}。渊底巨螯沉在暗处，讨伐它，带回潮心。`
-    : `第${CN_NUM[depth]}层 · ${meta.name}。巡卫分波守着据点；不必切场，沿着海底游；攻克任意一处守卫或精锐据点拿到潮钥，涡流便会醒来，也可留下继续搜刮。`);
-  d.log.push(`${V5_ROUTES[route].name} · ${routePlan.guards} 巡卫 / ${routePlan.elites} 精锐 / ${routePlan.relics + routePlan.wrecks} 遗珍 / ${routePlan.springs} 泉 / ${routePlan.tablets} 观潮碑 ${gunnerMode ? ' · 潮汐商船 1' : ''}${plan.boss ? ` · ${bossAt && depth < 12 ? '章末巨螯' : '渊底巨螯'} 1` : ' · 涡流 1'}。`);
+    ? `第${CN_NUM[depth]}层 · ${meta.name}「${V7_GARDEN_ZONES[chapter][1].name}」。${bossKind === 'shark' ? '刃鲨守着断桅残骸斗场，讨伐它。' : '渊底巨螯沉在潮压祭台，讨伐它，带回潮心。'}`
+    : `第${CN_NUM[depth]}层 · ${meta.name}「${V7_GARDEN_ZONES[chapter][1].name}」。${type === 'battle' ? '两道潮群营地分踞箱庭沙盘，号手与旗手随队增益；击破一处取得潮钥。' : type === 'elite' ? '精锐沉影与号手旗手把守主廊，清理后打开涡流。' : type === 'shop' ? '商船泊地：潮印商人与藏品商人都在中央，只有这里固定有商船。' : type === 'event' ? '潮隙在沙盘中央呼吸，一个命名的潮隙事件等你选择。' : '潮铸炉在沙盘中央燃烧，为潮印淬炼升层。'}`);
+  d.log.push(`${V5_ROUTES[route].name} · ${type === 'battle' ? '巡卫×2 / 遗珍1 / 泉1' : type === 'elite' ? '精锐×1 / 巡卫×1 / 遗珍1 / 泉1' : type === 'shop' ? '商船泊地 / 泉1' : type === 'event' ? '奇遇×1 / 泉1' : type === 'forge' ? '潮铸炉×1 / 泉1' : bossKind === 'shark' ? '刃鲨 / 泉2' : '巨螯 / 泉2'}${bossAt ? '' : ' / 涡流1'}。`);
   return d;
 }
 
 const DIVE_TYPE_POOLS = {
   1: [['oyster', 1]], 2: [['oyster', .72], ['shrimp', .28]],
   3: [['oyster', .55], ['shrimp', .27], ['jelly', .18]],
-  4: [['oyster', .49], ['shrimp', .28], ['jelly', .23]],
-  5: [['oyster', .40], ['shrimp', .29], ['jelly', .31]],
+  4: [['oyster', .42], ['shrimp', .25], ['jelly', .23], ['reefturtle', .10]],
+  5: [['oyster', .28], ['shrimp', .19], ['jelly', .15], ['reefturtle', .20], ['inksquid', .18]],
+  6: [['shrimp', .22], ['jelly', .18], ['oyster', .12], ['reefturtle', .20], ['inksquid', .17], ['thunderloach', .11]],
+  7: [['shrimp', .20], ['jelly', .16], ['reefturtle', .19], ['inksquid', .16], ['thunderloach', .16], ['crownstar', .13]],
+  8: [['jelly', .15], ['reefturtle', .18], ['inksquid', .15], ['thunderloach', .18], ['crownstar', .18], ['oyster', .16]],
+  9: [['jelly', .14], ['reefturtle', .14], ['inksquid', .12], ['thunderloach', .22], ['crownstar', .22], ['shrimp', .16]],
+  10: [['jelly', .14], ['reefturtle', .16], ['inksquid', .11], ['thunderloach', .22], ['crownstar', .23], ['shrimp', .14]],
+  11: [['jelly', .13], ['reefturtle', .17], ['inksquid', .11], ['thunderloach', .21], ['crownstar', .23], ['barnacle', .08], ['spinedray', .07]],
+  12: [['jelly', .12], ['reefturtle', .16], ['inksquid', .11], ['thunderloach', .21], ['crownstar', .21], ['barnacle', .10], ['spinedray', .09]],
+  13: [['reefturtle', .15], ['inksquid', .11], ['thunderloach', .17], ['crownstar', .17], ['spinedray', .20], ['barnacle', .20]],
+  14: [['reefturtle', .14], ['inksquid', .12], ['thunderloach', .16], ['crownstar', .16], ['spinedray', .21], ['barnacle', .21]],
+  15: [['reefturtle', .14], ['inksquid', .10], ['thunderloach', .17], ['crownstar', .17], ['spinedray', .21], ['barnacle', .21]],
+  16: [['reefturtle', .14], ['inksquid', .10], ['thunderloach', .17], ['crownstar', .16], ['spinedray', .22], ['barnacle', .21]],
+  17: [['reefturtle', .14], ['inksquid', .12], ['thunderloach', .17], ['crownstar', .15], ['spinedray', .21], ['barnacle', .21]],
+  18: [['reefturtle', .15], ['inksquid', .13], ['thunderloach', .17], ['crownstar', .15], ['spinedray', .20], ['barnacle', .20]],
+  19: [['reefturtle', .15], ['inksquid', .13], ['thunderloach', .17], ['crownstar', .16], ['spinedray', .20], ['barnacle', .19]],
+  20: [['reefturtle', .16], ['inksquid', .13], ['thunderloach', .17], ['crownstar', .17], ['spinedray', .19], ['barnacle', .18]],
 };
 function diveTypeFor(depth, rng) {
-  const pool = DIVE_TYPE_POOLS[Math.max(1, Math.min(5, depth | 0))];
-  let r = rng(), acc = 0;
+  const pool = DIVE_TYPE_POOLS[Math.max(1, Math.min(20, depth | 0))];
+  const total = pool.reduce((a, p) => a + p[1], 0);
+  let r = rng() * total, acc = 0;
   for (const [type, weight] of pool) { acc += weight; if (r <= acc) return type; }
   return pool[pool.length - 1][0];
 }
-
 /** 每次潮涌有自己独立的随机流：同一份存档续上后，下一批仍会从同一片潮水里长出来。 */
 function diveWaveRng(d, site, wave) {
   const seed = ((state.seed >>> 0) ^ Math.imul(d.depth, 0x9e3779b1) ^ Math.imul(site.id + 1, 0x85ebca6b)
@@ -4175,12 +5431,12 @@ function spawnDiveWave(d, site, wave, opts = {}) {
     const y = clamp(origin.y + Math.sin(angle) * radius * (fromDen ? 1 : .80), 106, DIVE_WORLD.h - 170);
     const roll = rng();
     let leader = false, type, role = null;
-    if (wave === 1 && site.kind === 'guard' && i === 0) { type = 'horner'; role = 'horner'; }
-    else if (wave === 1 && site.kind === 'elite' && i === 0) { type = 'horner'; role = 'horner'; }
-    else if (wave === 1 && site.kind === 'elite' && i === 1) { type = 'vice'; role = 'vice'; }
+    // v8：巡游护卫/精锐身边都配一名号手与一名旗手（加攻击 + 加速度），成对站在首波队伍里。
+    if (wave === 1 && (site.kind === 'guard' || site.kind === 'elite') && i === 0) { type = 'horner'; role = 'horner'; }
+    else if (wave === 1 && (site.kind === 'guard' || site.kind === 'elite') && i === 1) { type = 'vice'; role = 'vice'; }
     else {
       leader = site.kind === 'elite' && wave === 1 && i === 2 && count >= 3;
-      type = leader ? 'angler' : (roll < .18 + (d.depth >= 5 ? .10 : 0) ? 'jelly' : roll < .40 + (d.depth >= 3 ? .12 : 0) ? 'shrimp' : 'oyster');
+      type = leader ? 'angler' : diveTypeFor(d.depth, rng);
     }
     const e = makeEnemy(type, x, y, leader);
     if (opts.becomeHorner && !role && i === 0) {
@@ -4322,10 +5578,10 @@ function v6CampWaveCombatAlive(site) {
   // 号手/副旗手是唤潮链本身：清掉每波普通潮群后，号手仍活着就会吹号唤来下一波。
   return enemies.some(o => !o.dead && o.diveSiteId === site.id && !o.v6Den && o.v6Role !== 'horner' && o.v6Role !== 'vice' && o.type !== 'horner' && o.type !== 'vice');
 }
-/** 每层 1–2 支独立自由游群：没有号手与潮穴，绕着海床自己的椭圆潮路巡游。 */
+/** 每层 1–2 支独立自由游群：号手 + 旗手随队给全体护卫加攻击加速度，其余成员按层数出怪池抽取。 */
 function v6SpawnFreeGroups(d) {
   const rng = mulberry32(((state.seed >>> 0) ^ Math.imul(d.depth, 0x3c6ef372) ^ 0x51ed270b) >>> 0);
-  const packCount = 1 + (rng() < .55 ? 1 : 0);
+  const packCount = 1 + (rng() < .60 ? 1 : 0);
   const made = [];
   for (let g = 1; g <= packCount; g++) {
     let cx = 0, cy = 0, ok = false;
@@ -4337,17 +5593,15 @@ function v6SpawnFreeGroups(d) {
           ? Math.hypot(cx - s.x, cy - s.y) > 390 : Math.hypot(cx - s.x, cy - s.y) > 230);
     }
     if (!ok) { cx = g === 1 ? DIVE_WORLD.w * .48 : DIVE_WORLD.w * .60; cy = g === 1 ? DIVE_WORLD.h * .40 : DIVE_WORLD.h * .64; }
-    const count = 2 + (rng() < .45 ? 1 : 0);
-    const r0 = rng();
-    const baseType = d.depth >= 5 ? (r0 < .40 ? 'jelly' : r0 < .72 ? 'shrimp' : 'oyster')
-      : d.depth >= 3 ? (r0 < .28 ? 'jelly' : r0 < .58 ? 'shrimp' : 'oyster')
-      : (r0 < .55 ? 'oyster' : 'shrimp');
+    const count = 4 + (rng() < .35 ? 1 : 0);
     const radius = 128 + g * 26;
     for (let i = 0; i < count; i++) {
-      const off = i * .42, type = i === 0 ? baseType : (d.depth >= 3 && rng() < .22 ? (rng() < .5 ? 'jelly' : 'shrimp') : baseType);
+      const off = i * .52, role = i === 0 ? 'horner' : i === 1 ? 'vice' : null;
+      const type = role === 'horner' ? 'horner' : role === 'vice' ? 'vice' : diveTypeFor(d.depth, rng);
       const x = clamp(cx + Math.cos(off + g * .9) * radius * .82, 96, DIVE_WORLD.w - 96);
       const y = clamp(cy + Math.sin(off + g * .9) * radius * .55, 96, DIVE_WORLD.h - 150);
       const e = makeEnemy(type, x, y, false);
+      if (role) e.v6Role = role;
       Object.assign(e, {
         diveSiteId: null, diveRole: 'guard', v6FreeGroup: g, v6FreePackSize: count,
         aggro: false, alertT: 0, spawnT: .55 + i * .16 + rng() * .08,
@@ -4368,7 +5622,7 @@ function populateDiveFoes(d) {
     site.rewardReady = false;
     if (site.cleared) continue;
     if (site.kind === 'boss') {
-      const e = makeEnemy('crab', site.x, site.y, false);
+      const e = makeEnemy(d.bossKind === 'shark' ? 'v7shark' : 'crab', site.x, site.y, false);
       Object.assign(e, {
         diveSiteId: site.id, diveRole: 'boss', aggro: false, alertT: 0,
         patrolHomeX: site.x, patrolHomeY: site.y, patrolR: 0, patrolAng: -Math.PI / 2, spawnT: 1.05,
@@ -4386,7 +5640,7 @@ function populateDiveFoes(d) {
     // 新波次必须在自己的第一只还没出现前就定下是否已惊动；否则第一波会因 site.alerted=false 又睡着。
     spawnDiveWave(d, site, 1, { initial: true });
   }
-  if (gunnerMode) v6SpawnFreeGroups(d);
+  if (gunnerMode && (d.nodeType === 'battle' || d.nodeType === 'elite')) v6SpawnFreeGroups(d);
   d.threat = 0;
   return enemies;
 }
@@ -4430,7 +5684,7 @@ function wakeDiveEnemy(e, opts = {}) {
   if (site.kind === 'guard' || site.kind === 'elite') { if (!(site.hornT > 0) && site.wavesCleared < site.waveTotal) { site.hornT = 1.25; site.hornWarn = true; } addText(site.x, site.y - 30, '号角将响 · 留意潮穴', '#ffd38a', 14); }
   site.alertT = Math.max(site.alertT || 0, opts.sonar ? 1.15 : .82);
   if (opts.quiet) return;
-  const msg = e.isBoss ? '警觉 · 渊底巨螯睁开了眼，整片海床都在震颤！'
+  const msg = e.isBoss ? `警觉 · ${(e.type === 'v7shark' || e.v7Shark || e.v5Role === '刃鲨') ? '刃鲨' : '渊底巨螯'}睁开了眼，整片海床都在震颤！`
     : `警觉 · 「${DIVE_SITE_META[site.kind].label}」的潮水竖起了一片鳍，循着你追来了！`;
   d.log.unshift(msg); if (d.log.length > 6) d.log.length = 6;
   ripple(site.x, site.y, e.isBoss ? '#ff9c8b' : '#ffd1a6', e.r * .8, e.isBoss ? 360 : 170, .6, 2.4);
@@ -4559,6 +5813,9 @@ function saveDiveRun(scene) {
     dive: JSON.parse(JSON.stringify(state.dive)),
     runBeans: state.runBeans || 0, scoreItems: state.scoreItems || 0, scoreEnemies: state.scoreEnemies || 0, scoreResolved: state.scoreResolved || 0,
     runStats: state.runStats || {}, activeRunId: state.activeRunId || '', shop: state.shop || null, shopSiteId: state.shopSiteId ?? null,
+    runWeapon: state.runWeapon || 'gun', collectibles: Array.isArray(state.collectibles) ? state.collectibles.slice() : [],
+    nextNodeType: state.nextNodeType || 'battle', nodeHistory: Array.isArray(state.nodeHistory) ? state.nodeHistory.slice() : [],
+    v8Curses: Array.isArray(state.v8Curses) ? state.v8Curses.filter(id => V8_CURSE_BY_ID[id]) : [],
   };
   writeJSON(DIVE_KEY, data);
   return true;
@@ -4568,7 +5825,7 @@ function loadDiveSave() {
   const raw = readJSON(DIVE_KEY, null);
   if (!raw || raw.version !== DIVE_VERSION || !['dive', 'combat', 'reward'].includes(raw.scene)) return null;
   const oldDive = raw.version === 1;
-  if (!Number.isInteger(raw.depth) || raw.depth < 1 || raw.depth > 12) return null;
+  if (!Number.isInteger(raw.depth) || raw.depth < 1 || raw.depth > 20) return null;
   if (!Number.isFinite(raw.seed) || !Number.isFinite(raw.runTime) || raw.runTime < 0 || !Number.isFinite(raw.kills) || raw.kills < 0 || !Number.isInteger(raw.battles) || raw.battles < 0) return null;
   if (!raw.player || !Number.isFinite(raw.player.hp) || raw.player.hp <= 0) return null;
   const d = raw.dive;
@@ -4621,7 +5878,8 @@ function loadDiveSave() {
       || !Number.isFinite(f.r) || f.r <= 0 || !Number.isFinite(f.speed) || f.speed < 0 || !Number.isFinite(f.damage) || f.damage < 0
       || (isFreePack ? f.diveSiteId !== null : (!Number.isInteger(f.diveSiteId) || !d.sites[f.diveSiteId]))
       || !['guard', 'elite', 'minion', 'boss'].includes(f.diveRole)) return null;
-    if ((f.type === 'crab') !== (f.isBoss === true)) return null;
+    const bossTypes = ['crab', 'v7shark'];
+    if (bossTypes.includes(f.type) !== (f.isBoss === true)) return null;
     f.aggro = f.aggro === true;
     if (f.alertT !== undefined && (!Number.isFinite(f.alertT) || f.alertT < 0 || f.alertT > 5)) return null;
     f.alertT = Number.isFinite(f.alertT) && f.alertT > 0 ? f.alertT : 0;
@@ -4661,6 +5919,21 @@ function loadDiveSave() {
       f.slamResolved = f.slamResolved === true; f.grabResolved = f.grabResolved === true;
       if (!['gripHold'].includes(f.mode)) f.stateT = Math.min(f.stateT, 1.1);
     }
+    if (f.type === 'v7shark') {
+      // 刃鲨的阶段、冲刺段数与漩涡不写进旧档；续档统一回到招式间收招态，伤害数值用已存倍率重算。
+      const valid = ['tailWind','dashWind','dash','mireDive','mireSpin','recover','enrage'];
+      f.v7Shark = true; f.isBoss = true; f.v7Enraged = f.v7Enraged === true;
+      f.v7Skill = valid.includes(f.v7Skill) ? f.v7Skill : null;
+      f.v7Cd = Number.isFinite(f.v7Cd) ? clamp(f.v7Cd, 0, 4) : 1.6;
+      f.v7SkillT = Number.isFinite(f.v7SkillT) ? clamp(f.v7SkillT, 0, 3) : 0;
+      f.v7DashLeft = Number.isInteger(f.v7DashLeft) ? clamp(f.v7DashLeft, 0, 5) : 0;
+      f.v7Vortex = null; f.v7Submerged = 0; f.v7Spin = 0; f.v7HitCd = 0;
+      f.v7Exposed = false; f.v7DashHit = false; f.mode = f.v7Skill || 'idle';
+      f.v7EnrageAnim = 0; f.v7Aim = Number.isFinite(f.v7Aim) ? f.v7Aim : (f.facing || 0);
+      if (!Number.isFinite(f.v7Dx)) f.v7Dx = Math.cos(f.facing || 0);
+      if (!Number.isFinite(f.v7Dy)) f.v7Dy = Math.sin(f.facing || 0);
+      f.contactCd = Math.max(0, f.contactCd || 0);
+    }
   }
   if (d.bossDownT === undefined) d.bossDownT = 0;
   if (!Number.isFinite(d.bossDownT) || d.bossDownT < 0 || d.bossDownT > 5) return null;
@@ -4668,8 +5941,8 @@ function loadDiveSave() {
   if (d.rewardReady !== undefined && typeof d.rewardReady !== 'boolean') return null;
   // 海床布景是纯视觉的随层随机层；旧档没有这个字段，按它原本的种子与深度补生，不影响战斗存档。
   ensureDiveDecor(d, raw.seed >>> 0);
-  if (!d.sites.some(s => s.kind === 'guard' || s.kind === 'boss')) return null;
-  const bossLayer = raw.gunner === true ? raw.depth % 3 === 0 : raw.depth === 8;
+  if (!d.sites.some(s => ['guard', 'boss', 'shop', 'forge', 'event'].includes(s.kind))) return null;
+  const bossLayer = raw.gunner === true ? raw.depth % 4 === 0 : raw.depth === 8;
   if (bossLayer ? (d.sites.some(s => s.kind === 'exit') || !d.sites.some(s => s.kind === 'boss')) : !d.sites.some(s => s.kind === 'exit')) return null;
   if (d.currentSiteId === undefined) d.currentSiteId = null;
   else if (d.currentSiteId !== null && (!Number.isInteger(d.currentSiteId) || !d.sites[d.currentSiteId])) return null;
@@ -4680,7 +5953,11 @@ function loadDiveSave() {
     if (Number.isInteger(n) && n > 0) upgrades[b.id] = gunnerSave ? n : Math.min(b.max, n);
   }
   raw.player.upgrades = upgrades;
-  raw.player.weapon = raw.player.weapon === 1 ? 1 : 0;
+  raw.runWeapon = raw.runWeapon === 'blade' || raw.player.weapon === 0 ? 'blade' : 'gun';
+  raw.player.weapon = raw.runWeapon === 'blade' ? 0 : 1;
+  raw.collectibles = Array.isArray(raw.collectibles) ? raw.collectibles.filter(id => V7_COL_BY_ID[id]) : [];
+  raw.nextNodeType = ['battle', 'elite', 'shop', 'event', 'forge'].includes(raw.nextNodeType) ? raw.nextNodeType : 'battle';
+  raw.nodeHistory = Array.isArray(raw.nodeHistory) ? raw.nodeHistory.filter(x => typeof x === 'string').slice(-24) : [];
   raw.battleKind = ['battle', 'elite', 'boss'].includes(raw.battleKind) ? raw.battleKind : 'battle';
   if (raw.rewardContext) {
     const c = raw.rewardContext;
@@ -4694,6 +5971,7 @@ function loadDiveSave() {
     && new Set(raw.rewardChoices).size === 3 && raw.rewardChoices.every(id => typeof id === 'string' && pool[id]);
   if (raw.scene === 'reward' && (!validChoices || !raw.rewardContext)) return null;
   raw.rewardChoices = validChoices ? raw.rewardChoices : [];
+  raw.v8Curses = Array.isArray(raw.v8Curses) ? raw.v8Curses.filter(id => V8_CURSE_BY_ID[id]) : [];
   return raw;
 }
 
@@ -4708,7 +5986,7 @@ function showDiveUi() { const el = $('diveUi'); if (el) el.classList.remove('hid
 function hideDiveUi() { const el = $('diveUi'); if (el) el.classList.add('hidden'); }
 function auditSideFx() { const fx = $('diveLog'); if (fx) fx.textContent = ''; }
 
-function startDiveRun() {
+function startDiveRun(opts = {}) {
   Sound.init();
   state.mode = 'dive'; state.scene = 'dive'; state.paused = false; state.divePaused = false;
   state.runTime = 0; state.kills = 0; state.battles = 0; state.depth = 1; state.battleKind = 'battle';
@@ -4716,6 +5994,8 @@ function startDiveRun() {
   state.activeRunId = Date.now().toString(36) + '-' + Math.floor(Math.random()*1e8).toString(36);
   state.runStats = { beansIn:0, beansOut:0, damageDealt:0, damageTaken:0, healed:0, crits:0, dodges:0, horners:0, dens:0, fullClear:0, badges:{} };
   state.shop = null; state.shopSiteId = null; state.metaUI = null; state.codexPage = null; state.historyView = null;
+  state.runWeapon = opts && opts.weapon === 'blade' ? 'blade' : 'gun';
+  state.collectibles = []; state.nextNodeType = 'battle'; state.nodeHistory = []; state.lastNodeChoices = []; state.v7NodeUsed = {}; state.v8Curses = [];
   state.rewardContext = null; state.confirmNew = false; state.confirmDive = false; state.sonarMode = false;
   enemies.length = 0; pBullets.length = 0; eBullets.length = 0; particles.length = 0; floatTexts.length = 0; slashes.length = 0; pickups.length = 0; boss = null;
   state.clearing = false; state.clearTimer = 0; state.flash = 0; state.shake = 0; state.hitStop = 0; state.hurtOverlay = 0;
@@ -4723,9 +6003,10 @@ function startDiveRun() {
   state.seed = (Date.now() ^ ((Math.random() * 0x7fffffff) | 0)) >>> 0;
   if (state.menuDifficulty) state.tideDifficulty = clamp(state.menuDifficulty, 1, 10);
   gunnerMode = true; resetPlayer();
-  player.hp = player.maxHp; player.weapon = 1; player.x = DIVE_WORLD.w * .13; player.y = DIVE_WORLD.h * .74; player.facing = 0; player.moving = false; player.invuln = 0;
+  player.hp = player.maxHp; player.weapon = state.runWeapon === 'blade' ? 0 : 1; player.x = DIVE_WORLD.w * .13; player.y = DIVE_WORLD.h * .74; player.facing = 0; player.moving = false; player.invuln = 0;
   state.map = null;
-    state.dive = createDive(1, DIVE_START_SONAR + 1, state.tideRoute || 'calm');
+  state.dive = createDive(1, Math.min(sonarCap(), DIVE_START_SONAR + 1), state.tideRoute || 'calm', 'battle');
+  state.lastNodeChoices = Array.isArray(state.dive.nodeChoices) ? state.dive.nodeChoices.slice() : state.lastNodeChoices;
   populateDiveFoes(state.dive);
   player.x = state.dive.x; player.y = state.dive.y;
   hud.classList.add('hidden'); bossHud.classList.add('hidden'); overlay.innerHTML = '';
@@ -4736,7 +6017,7 @@ function startDiveRun() {
   if (gunN('merchantmark') > 0) addBeans(8 * gunN('merchantmark'), { noBonus:true });
   showDiveUi(); updateDiveUi();
   saveRun('dive');
-  showToast('潜入活海床 · 沉睡巡卫绕着据点洄游 · F 声呐惊动潮群，珠光铳先手也能惊醒它们');
+  showToast(state.runWeapon === 'blade' ? '潜入活海床 · 本局武器：珊瑚刃 · 挥砍近战，每第3刀重击；E 声呐 / F 登船' : '潜入活海床 · 本局武器：珠光铳 · 按住连射；E 声呐 / F 登船');
   if (metaLevel('g_start') > 0) openReward({ type:'start', kind:'battle', nodeId:null, diveSiteId:null });
 }
 
@@ -4751,7 +6032,8 @@ function continueDive() {
   player.upgrades = { ...save.player.upgrades };
   recomputeStats();
   player.hp = clamp(save.player.hp, 1, player.maxHp);
-  player.weapon = 1;
+  state.runWeapon = save.runWeapon || 'gun';
+  player.weapon = state.runWeapon === 'blade' ? 0 : 1;
   if (player.v5) player.v5.freeDashUsed = !!save.player.freeDashUsed;
   Object.assign(state, {
     mode: 'dive', scene: 'dive', dive: save.dive, depth: save.depth, seed: save.seed >>> 0, kills: save.kills, battles: save.battles,
@@ -4763,6 +6045,8 @@ function continueDive() {
   state.runStats = (save.runStats && typeof save.runStats === 'object') ? { ...save.runStats } : { beansIn:0, beansOut:0, damageDealt:0, damageTaken:0, healed:0, crits:0, dodges:0, horners:0, dens:0, fullClear:0, badges:{} };
   state.runStats.beansIn = ceilCurrency(state.runStats.beansIn); state.runStats.beansOut = ceilCurrency(state.runStats.beansOut);
   state.activeRunId = save.activeRunId || (Date.now().toString(36) + '-resume'); state.shop = save.shop || null; state.shopSiteId = save.shopSiteId ?? null; state.settled = false;
+  state.collectibles = (save.collectibles || []).filter(id => V7_COL_BY_ID[id]); state.nextNodeType = save.nextNodeType || 'battle'; state.nodeHistory = save.nodeHistory || [];
+  state.v8Curses = (save.v8Curses || []).filter(id => V8_CURSE_BY_ID[id]);
   input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); resetJoy();
   pauseBtn.textContent = 'Ⅱ'; hurtEl.style.opacity = '0';
   hideDiveUi(); hud.classList.add('hidden'); bossHud.classList.add('hidden'); overlay.innerHTML = '';
@@ -4801,7 +6085,7 @@ function resumeDive() {
   state.scene = 'dive'; state.paused = false; state.divePaused = false; state.clearing = false; state.clearTimer = 0;
   state.mode = 'dive'; state.battleKind = 'battle'; state.rewardContext = null; state.sonarMode = false;
   // 只用原始字段恢复玩家位置；不重建/清空任何守卫、弹幕、掉落或己方子弹。海床在你选潮印时仍活着。
-  player.weapon = 1; player.hurtFlash = 0; player.hitFlash = 0; player.trail = []; player.dashTime = 0; player.moving = false; player.dashHit.clear();
+  player.weapon = state.runWeapon === 'blade' ? 0 : 1; player.hurtFlash = 0; player.hitFlash = 0; player.trail = []; player.dashTime = 0; player.moving = false; player.dashHit.clear();
   player.invuln = Math.max(player.invuln || 0, .32);
   input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); resetJoy();
   overlay.innerHTML = ''; hud.classList.add('hidden'); bossHud.classList.add('hidden'); hurtEl.style.opacity = '0';
@@ -4811,6 +6095,136 @@ function resumeDive() {
   return true;
 }
 
+/* ───────────────────────────── v7 潮域箱庭：层后节点、事件与独立淬炼 ───────────────────────────── */
+const V7_NODE_META = {
+  battle:{label:'战斗', glyph:'潮', color:'#8de8ff', desc:'更密的潮群营地与巡游队，号手旗手随队；清场后开启涡流并领取潮印奖励。'},
+  elite:{label:'精锐', glyph:'锋', color:'#ffcf8c', desc:'更强的精锐营地与伏击守门者；风险更高，奖励更丰厚。'},
+  shop:{label:'商店', glyph:'舶', color:'#ffe29a', desc:'珠贝掌柜卖未持有潮印（白蓝金全随机，无金印保底），藏宝掌柜另售 2 件藏品。'},
+  event:{label:'事件', glyph:'谜', color:'#b7bcff', desc:'「潮声里的低语」：打捞藏品、改写潮印，或汲取暖潮。先做一个事件试水。'},
+  forge:{label:'淬炼', glyph:'炉', color:'#ffb58f', desc:'独立的潮铸炉节点。为已持有的潮印升层，不占奖励，本局内无限层。'},
+  boss:{label:'首领战', glyph:'鳌', color:'#ff9a9a', desc:'章末守关者就在下一层。首领层固定为战斗，没有商店、事件或淬炼绕路。'},
+};
+function v7RollNodeChoices(nextDepth = (state.depth || 1) + 1) {
+  // v8：非首领层从 战斗/事件/淬炼/商店 里随机给两个不同选项，不再保证有战斗；首领层固定。
+  if (isBossDepth(nextDepth)) return ['boss'];
+  const kinds = ['battle','event','forge','shop'];
+  for (let i = kinds.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  return kinds.slice(0, 2);
+}
+function openNodeChoice(opts = {}) {
+  const d = state.dive; if (!d || state.depth >= 20) return false;
+  if (!opts.force && !diveExitOpen(d)) return false;
+  state.pendingNextRoute = opts.route || null;
+  state.nodeChoices = v7RollNodeChoices(state.depth + 1);
+  state.scene = 'nodePick';
+  input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); refreshTouchUI();
+  hideDiveUi();
+  const next = state.depth + 1, meta = depthMetaAt(next);
+  const cards = state.nodeChoices.map((k, i) => { const n = V7_NODE_META[k]; return `<button class="boon-card frame-card white v7-node-card" data-next-node="${k}" type="button" style="--nc:${n.color}"><div class="boon-top"><span class="boon-icon">${n.glyph}</span><span class="boon-rarity">节点 ${i + 1}</span></div><h3>${n.label}</h3><p class="boon-desc">${n.desc}</p><div class="boon-foot"><span class="boon-stack">下一层 · 第${CN_NUM[next]}层</span><span class="boon-key">按 ${i + 1} 选择</span></div></button>`; }).join('');
+  overlay.innerHTML = `<section class="screen reward-screen chapter-pick v7-node-pick"><div class="end-kicker">第${CN_NUM[state.depth]}层已清 · 潮路摆在你面前</div><h2 class="reward-title">择一处潮域</h2><p class="reward-sub">下一层是第${CN_NUM[next]}层「${meta.name}」。潮水只推来两处未知潮域：战斗、商店、事件或淬炼随机其二；当前潮贝、潮印、藏品与生命全部保留。</p><div class="cards route-cards">${cards}</div></section>`;
+  return true;
+}
+function chooseNextFloorNode(kind) {
+  if (state.scene !== 'nodePick' || !Array.isArray(state.nodeChoices) || !state.nodeChoices.includes(kind)) return false;
+  const nextDepth = state.depth + 1;
+  state.nodeHistory = state.nodeHistory || [];
+  state.nodeHistory.push({ depth: nextDepth, type: kind });
+  const route = state.pendingNextRoute || undefined;
+  state.scene = 'dive'; overlay.innerHTML = ''; showDiveUi();
+  const ok = descendDive({ force: true, nextRoute: route, nodeType: kind === 'boss' ? 'battle' : kind });
+  if (ok) {
+    for (const s of state.dive.sites) if (s.kind === 'shop' || s.kind === 'forge' || s.kind === 'event' || s.kind === 'blackmarket') s.revealed = true;
+  }
+  return ok;
+}
+function v7RandomCollectible() {
+  const pool = V7_COLLECTIBLES.filter(c => !v7HasCol(c.id));
+  return pool.length ? pool[(Math.random() * pool.length) | 0] : null;
+}
+function openEventSite(site) {
+  const d = state.dive; if (!d || !site) return false;
+  d.x = player.x; d.y = player.y; d.facing = player.facing; d.currentSiteId = site.id;
+  state.eventSiteId = site.id;
+  state.scene = 'event';
+  input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); refreshTouchUI();
+  hideDiveUi(); renderEventScreen();
+  return true;
+}
+function renderEventScreen() {
+  const d = state.dive, site = d && d.sites.find(s => s.id === state.eventSiteId);
+  if (!site) { hideOverlayAndResume(); return; }
+  const hasCol = V7_COLLECTIBLES.some(c => !v7HasCol(c.id));
+  const opts = [
+    { id:'col', label:'打捞封闭的遗珍匣', desc: hasCol ? '获得一件本局藏品（带不出局，图鉴只做记录）。' : '没有新的藏品可捞，改为获得 40 潮贝。', glyph:'匣' },
+    { id:'card', label:'让潮水改写一枚潮印', desc: v7UnforgeableCount() > 0 ? '获得一枚尚未持有的潮印（优先高品阶，按当前武器分池）。' : '潮印已尽，化为 45 潮贝。', glyph:'印' },
+    { id:'rest', label:'汲取暖潮', desc: '回复 30% 最大生命，并获得 25 潮贝。', glyph:'泉' },
+  ];
+  const cards = opts.map((o, i) => `<button class="boon-card frame-card white v7-node-card" data-event-choice="${i}" type="button"><div class="boon-top"><span class="boon-icon">${o.glyph}</span><span class="boon-rarity">未知潮底 · ${i + 1}</span></div><h3>${o.label}</h3><p class="boon-desc">${o.desc}</p><div class="boon-foot"><span class="boon-stack">只能选一次</span><span class="boon-key">按 ${i + 1} 选择</span></div></button>`).join('');
+  overlay.innerHTML = `<section class="screen reward-screen"><div class="end-kicker">第${CN_NUM[state.depth]}层「${depthMetaAt(state.depth).name}」· 潮底奇遇</div><h2 class="reward-title">潮声里的低语</h2><p class="reward-sub">一件被潮水封存的东西缓缓浮起。选一样带走，然后继续潜行。</p><div class="cards">${cards}</div></section>`;
+}
+function chooseEventOption(index) {
+  if (state.scene !== 'event') return false;
+  const d = state.dive, site = d && d.sites.find(s => s.id === state.eventSiteId); if (!site) return false;
+  const opts = ['col','card','rest'], kind = opts[index]; if (!kind) return false;
+  site.revealed = true; site.cleared = true;
+  let message = '';
+  if (kind === 'col') {
+    const c = v7RandomCollectible();
+    if (c) { grantCollectible(c.id); message = `遗珍匣开启 · 获得藏品「${c.name}」：${c.desc}`; }
+    else { addBeans(40, { noBonus: true }); message = '遗珍匣已空 · 获得 40 潮贝。'; }
+  } else if (kind === 'card') {
+    const gold = rollRelics(1)[0] || rollBoons(1)[0];
+    if (gold) { applyBoon(gold.id); message = `潮水改写了一枚潮印 · 获得「${gold.name}」。`; }
+    else { addBeans(45, { noBonus: true }); message = '本局潮印已尽 · 获得 45 潮贝。'; }
+  } else {
+    healPlayer(Math.round(player.maxHp * .30), true);
+    addBeans(25, { noBonus: true });
+    message = '暖潮涌入身体 · 回复 30% 最大生命并获 25 潮贝。';
+  }
+  d.log.unshift(message); if (d.log.length > 6) d.log.length = 6;
+  state.eventSiteId = null; state.scene = 'dive'; overlay.innerHTML = '';
+  Sound.pickup(); showToast(message); hideOverlayAndResume();
+  return true;
+}
+function openForgeAt(site) {
+  const d = state.dive; if (!d || !site) return false;
+  d.x = player.x; d.y = player.y; d.facing = player.facing; d.currentSiteId = site.id;
+  site.revealed = true; site.cleared = true;
+  state.forgeSiteId = site.id; state.scene = 'forge';
+  input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); refreshTouchUI();
+  hideDiveUi(); renderForgeScreen();
+  return true;
+}
+function renderForgeScreen() {
+  const d = state.dive, site = d && d.sites.find(s => s.id === state.forgeSiteId);
+  if (!d || !site) { hideOverlayAndResume(); return; }
+  const owned = Object.entries(player.upgrades).filter(([id,v]) => v > 0 && !!GUNNER_BY_ID[id]).sort((a,b) => GUNNER_BY_ID[b[0]].tier - GUNNER_BY_ID[a[0]].tier);
+  const free = !site.forgeFreeUsed;
+  const rows = owned.map(([id,v]) => {
+    const b = GUNNER_BY_ID[id], price = free ? 0 : forgePrice(b.tier, v);
+    return `<button class="btn-mini v7-forge-btn" data-forge-node="${id}" type="button" ${!free && state.runBeans < price ? 'disabled' : ''}>${b.name} · ${v}层 → ${v + 1}层 <small>${free ? '本节点首次免费' : price + ' 潮贝'}</small></button>`;
+  }).join('');
+  overlay.innerHTML = `<section class="screen reward-screen v7-forge-screen"><div class="end-kicker">第${CN_NUM[state.depth]}层「${depthMetaAt(state.depth).name}」· 独立节点</div><h2 class="reward-title">潮铸炉</h2><div class="shop-wallet" role="status">◈ 当前持有潮贝 <b>${ceilCurrency(state.runBeans)}</b> 枚 <small>· 只在本局使用</small></div><p class="reward-sub">这里只负责淬炼：给已持有的潮印 +1 层，价格随品阶与层数上涨，层数无上限。每处潮铸炉第一次淬炼免费。</p><div class="shop-bar" style="justify-content:flex-start;flex-wrap:wrap">${rows || '<span>还没有可淬炼的潮印。</span>'}</div><div class="shop-bar"><button class="btn-mini" id="forgeLeave" type="button">离开潮铸炉 · 返回海床</button></div></section>`;
+}
+function forgeAtNode(id) {
+  if (state.scene !== 'forge') return false;
+  const d = state.dive, site = d && d.sites.find(s => s.id === state.forgeSiteId); if (!site) return false;
+  const b = GUNNER_BY_ID[id], lv = gunN(id); if (!b || lv <= 0) return false;
+  const free = !site.forgeFreeUsed;
+  if (free) site.forgeFreeUsed = true;
+  else { const price = forgePrice(b.tier, lv); if (!spendBeans(price)) { showToast(`潮贝不足 · 淬炼需要 ${price}`); renderForgeScreen(); return false; } }
+  forgeGunnerCard(id);
+  Sound.tone(880, .16, 'sine', .03, 200);
+  showToast(`${free ? '免费淬炼' : '淬炼成功'} · ${b.name} 升至 ${lv + 1} 层`);
+  renderForgeScreen(); saveRunDiveFromShop();
+  return true;
+}
+function closeForgeNode() {
+  if (state.scene !== 'forge') return;
+  state.forgeSiteId = null;
+  hideOverlayAndResume();
+}
+
 function openChapterChoice() {
   input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); refreshTouchUI();
   state.scene = 'routePick'; state.pendingChapter = true; hideDiveUi();
@@ -4818,27 +6232,34 @@ function openChapterChoice() {
   overlay.innerHTML = `<section class="screen reward-screen chapter-pick"><div class="end-kicker">第${CN_NUM[state.depth + 1]}层之前 · 选一条潮路</div><h2 class="reward-title">潮心换路</h2><p class="reward-sub">每到章末可以重选下一章的潮路；当前潮贝、潮印和生命都会保留。</p><div class="cards route-cards">${cards}</div></section>`;
 }
 function chooseChapterRoute(route) {
-  if (!['calm','wreck','surge'].includes(route)) return;
-  state.tideRoute = route; state.pendingChapter = false; state.scene = 'dive'; overlay.innerHTML = ''; showDiveUi(); descendDive({ force:true, nextRoute:route });
+  if (!['calm','wreck','surge'].includes(route)) return false;
+  const openNodes = arguments[1] === true;
+  state.tideRoute = route; state.pendingChapter = false; state.scene = 'dive'; overlay.innerHTML = ''; showDiveUi();
+  if (openNodes) return openNodeChoice({ force:true, route });
+  return descendDive({ force:true, nextRoute:route });
 }
 function descendDive(opts = {}) {
   const d = state.dive;
-  if (!d || state.depth >= 12) return false;
+  if (!d || state.depth >= 20) return false;
   if (!opts.force) {
     if (state.scene !== 'dive' || !diveExitOpen(d)) return false;
-    if (gunnerMode && state.depth % 3 === 0) { openChapterChoice(); return true; }
+    if (gunnerMode && state.depth % 4 === 0) { openChapterChoice(); return true; }
   }
   if (opts.nextRoute) state.tideRoute = opts.nextRoute;
+  const nodeType = (opts.nodeType || 'battle');
+  state.nextNodeType = nodeType;
   const oldDepth = state.depth, vortex = d.sites.find(s => s.kind === 'exit');
   const ox = vortex ? vortex.x - cam.x : VW / 2, oy = vortex ? vortex.y - cam.y : VH / 2;
   state.depth += 1;
-  state.dive = createDive(state.depth, d.sonar, opts.nextRoute || d.route || state.tideRoute || 'calm');
+  state.dive = createDive(state.depth, d.sonar, opts.nextRoute || d.route || state.tideRoute || 'calm', nodeType);
+  state.lastNodeChoices = (state.dive && state.dive.nodeChoices) || [];
   player.x = state.dive.x; player.y = state.dive.y; player.facing = 0; player.moving = false; player.invuln = 0;
   state.battleKind = 'battle'; state.rewardContext = null; state.clearing = false; state.clearTimer = 0; state.roomTime = 0;
   clearPlayerDebuffs(); bossFx.length = 0;
   enemies.length = 0; pBullets.length = 0; eBullets.length = 0; particles.length = 0; floatTexts.length = 0; slashes.length = 0; pickups.length = 0; boss = null;
   state.bossDead = false;
   populateDiveFoes(state.dive);
+  if (v7HasCol('bottle')) healPlayer(Math.round(player.maxHp * .15), true);
   if (gunN('moist') > 0) healPlayer(10 * gunN('moist'), true);
   if (gunN('merchantmark') > 0) addBeans(8 * gunN('merchantmark'), { noBonus:true });
   if (metaLevel('s_layer') > 0) healPlayer(Math.round(player.maxHp * .06 * metaLevel('s_layer')), true);
@@ -4870,9 +6291,10 @@ function useDiveSonar() {
   // 观潮：声呐响过后的 5 秒内提高武器伤害，从实际使用声呐的这一刻起算。
   if (gunN('watchtide') > 0 && player.v5) player.v5.watchUntil = state.runTime + 5;
   diveFx.sonarT = diveFx.sonarDur; diveFx.originX = player.x; diveFx.originY = player.y;
+  const sonarRadius = DIVE_SONAR_RADIUS * (1 + .25 * v7ColBonus('compass'));
   const found = [], alarmed = [];
   for (const s of d.sites) {
-    if (s.cleared || Math.hypot(s.x - player.x, s.y - player.y) > DIVE_SONAR_RADIUS) continue;
+    if (s.cleared || Math.hypot(s.x - player.x, s.y - player.y) > sonarRadius) continue;
     const wasRevealed = s.revealed;
     const combatSite = s.kind === 'guard' || s.kind === 'elite' || s.kind === 'boss';
     if (combatSite && !s.alerted) {
@@ -4890,10 +6312,10 @@ function useDiveSonar() {
   let freeAlarmed = 0;
   if (gunnerMode) for (const o of enemies) {
     if (o.dead || o.v6FreeGroup == null || o.aggro || o.spawnT > .28) continue;
-    if (Math.hypot(o.x - player.x, o.y - player.y) <= DIVE_SONAR_RADIUS) { wakeDiveEnemy(o, { sonar: true, quiet: true }); freeAlarmed += 1; }
+    if (Math.hypot(o.x - player.x, o.y - player.y) <= sonarRadius) { wakeDiveEnemy(o, { sonar: true, quiet: true }); freeAlarmed += 1; }
   }
   // 白鲸 · 回声定位：被声呐照到的醒敌留下 8 秒声纹，武器命中额外积累 15% 失衡。
-  for (const o of enemies) if (!o.dead && !o.v6Den && o.spawnT <= .28 && Math.hypot(o.x - player.x, o.y - player.y) <= DIVE_SONAR_RADIUS) { v5Enemy(o).sonarMarkUntil = state.runTime + 8; }
+  for (const o of enemies) if (!o.dead && !o.v6Den && o.spawnT <= .28 && Math.hypot(o.x - player.x, o.y - player.y) <= sonarRadius) { v5Enemy(o).sonarMarkUntil = state.runTime + 8; }
   for (const s of alarmed) {
     const m = DIVE_SITE_META[s.kind];
     ripple(s.x, s.y, '#ffd28a', 24, 250, .78, 2.8);
@@ -4926,6 +6348,7 @@ function triggerDiveSite(site) {
   if (site.kind === 'relic') {
     d.x = player.x; d.y = player.y; d.facing = player.facing; d.currentSiteId = site.id;
     d.log.unshift('潮底遗珍轻轻张开壳，暖金色的潮光涌了出来。'); if (d.log.length > 6) d.log.length = 6;
+    if (V7_COLLECTIBLES.some(c => !v7HasCol(c.id))) grantCollectible();
     openReward({ type: 'relic', kind: 'battle', nodeId: null, diveSiteId: site.id });
     return true;
   }
@@ -4953,6 +6376,7 @@ function triggerDiveSite(site) {
       addText(player.x, player.y - 58, `打捞 · 返血 ${cost} / 潮贝 +${15 * gunN('salvage')}`, '#ffe0a1', 15);
     }
     d.log.unshift('沉船的铁锁松动，三枚金印在暗舱里醒来。'); if (d.log.length > 6) d.log.length = 6;
+    if (V7_COLLECTIBLES.some(c => !v7HasCol(c.id))) grantCollectible();
     updateDiveUi();
     openReward({ type:'relic', kind:'battle', nodeId:null, diveSiteId:site.id });
     return true;
@@ -4961,11 +6385,15 @@ function triggerDiveSite(site) {
     for (const o of d.sites) if (o.kind !== 'exit' && o.kind !== 'boss') o.revealed = true;
     d.sonar = Math.min(sonarCap(), (d.sonar || 0) + 1);
     site.revealed = true; site.cleared = true;
+    if (V7_COLLECTIBLES.some(c => !v7HasCol(c.id))) grantCollectible();
     const msg = '观潮碑映出整层暗礁，声呐回气 +1 枚。';
     d.log.unshift(msg); if (d.log.length > 6) d.log.length = 6;
     ripple(site.x, site.y, '#b8baff', 26, 380, .9, 2.6); showToast(msg); updateDiveUi(); saveRun('dive');
     return true;
   }
+  if (site.kind === 'event') return openEventSite(site);
+  if (site.kind === 'forge') return openForgeAt(site);
+  if (site.kind === 'blackmarket') return openBlackMarket(site);
   if (site.kind === 'shop') {
     d.x = player.x; d.y = player.y; d.facing = player.facing; d.currentSiteId = site.id;
     openShop(site); return true;
@@ -4976,7 +6404,7 @@ function triggerDiveSite(site) {
       Sound.tone(170, .16, 'sine', .026, -25);
       return false;
     }
-    return descendDive();
+    return openNodeChoice();
   }
   return false;
 }
@@ -4998,6 +6426,7 @@ function updateDive(dt) {
   if (state.scene !== 'dive') return;
   updatePBullets(dt); updateEBullets(dt); updatePickups(dt); updateBossFx(dt);
   updateV6Hazards(dt);
+  v8UpdateStrikes(dt);
   if (state.scene !== 'dive') return;
   updateDiveReinforcements(d, dt);
   updateEffects(dt);
@@ -5010,7 +6439,7 @@ function updateDive(dt) {
   updateCamera(dt);
   if (d.bossDefeated) {
     d.bossDownT = Math.max(0, d.bossDownT - dt);
-    if (d.bossDownT <= 0) { if (state.depth >= 12) finishRun(true); else openChapterChoice(); return; }
+    if (d.bossDownT <= 0) { if (state.depth >= 20) finishRun(true); else openChapterChoice(); return; }
     updateDiveUi();
     return;
   }
@@ -5027,12 +6456,12 @@ function updateDive(dt) {
       showToast(msg); saveRun('dive');
     }
     // 潮汐商船改为主动登船：触手可及的触发圈里只亮出「按 Enter 登船」提示，不自动弹入商店。
-    if (s.kind === 'shop') {
+    if (s.kind === 'shop' || s.kind === 'blackmarket') {
       if (s.revealed && dist <= DIVE_TRIGGER) { nearShop = s; near = { site: s, dist, locked: false, shop: true }; }
       continue;
     }
-    // 守卫不靠触碰格子开战；只有遗珍、泉眼、沉船、观潮碑与涡流需要靠近触发。巡卫沉睡时擦肩不醒，声呐回波或先手命中才惊动整群。
-    const interactive = s.kind === 'relic' || s.kind === 'spring' || s.kind === 'exit' || s.kind === 'wreck' || s.kind === 'tablet';
+    // 守卫不靠触碰格子开战；遗珍、泉眼、沉船、观潮碑、事件、淬炼炉与涡流靠近触发。
+    const interactive = s.kind === 'relic' || s.kind === 'spring' || s.kind === 'exit' || s.kind === 'wreck' || s.kind === 'tablet' || s.kind === 'event' || s.kind === 'forge';
     if (interactive && s.revealed && dist < best) { best = dist; near = { site: s, dist, locked: s.kind === 'exit' && !diveExitOpen(d) }; }
     if (interactive && s.revealed && dist <= DIVE_TRIGGER && !reached && !(s.kind === 'exit' && !diveExitOpen(d))) reached = s;
   }
@@ -5048,6 +6477,8 @@ function statusChipsHtml(includeAngler) {
   if (includeAngler && player.biteT > 0) chips.push(`<span class="debuff bite"><i>咬合</i>被钳住 ${Math.max(0, player.biteT).toFixed(1)}s · 连点空格挣脱 ${Math.min(player.biteNeed, player.biteMash || 0)}/${player.biteNeed}</span>`);
   if (includeAngler && player.bleedT > 0) chips.push(`<span class="debuff bleed"><i>流血</i>每 ${ANGLER_KIT.bleedTick}s 受伤 · 剩 ${Math.max(0, player.bleedT).toFixed(1)}s</span>`);
   if (includeAngler && player.confusionT > 0) chips.push(`<span class="debuff confuse"><i>灯惑</i>珠光弹偏离且无伤害 · 剩 ${Math.max(0, player.confusionT).toFixed(1)}s</span>`);
+  if (includeAngler && (player.v8InkT || 0) > 0) chips.push(`<span class="debuff confuse"><i>墨盲</i>乌贼墨云遮住视野 · 剩 ${Math.max(0, player.v8InkT).toFixed(1)}s</span>`);
+  if (includeAngler && (player.v8ShockT || 0) > 0) chips.push(`<span class="debuff stun"><i>麻痹</i>雷纹电鳗余电 · 移速降低 · 剩 ${Math.max(0, player.v8ShockT).toFixed(1)}s</span>`);
   if (state.scene === 'dive' || state.scene === 'playing') {
     const field = crabFieldAt(player.x, player.y);
     if (field.pressure) chips.push(`<span class="debuff pressure"><i>深压</i>铳与闪避回速 ×${CRAB_KIT.pressure.skillSlow.toFixed(2)}</span>`);
@@ -5075,23 +6506,48 @@ function updateDiveUi() {
   const heat = battleHeat(state.battles);
   set('diveHeatText', `潮阶 ${state.tideDifficulty}·${v5Difficulty().name}${gunnerMode ? ' · ' + (V5_ROUTES[d.route||'calm']?.name||'') : ''}${heat.stacks > 0 ? ` · 战潮 +${heat.hpPct}%血 / +${heat.damagePct}%伤` : ''}`);
   paintStatus('diveStatus', true);
+  const colEl = $('diveCollectibles');
+  if (colEl) {
+    const cols = (state.collectibles || []).filter(id => V7_COL_BY_ID[id]);
+    const sig = cols.join('|');
+    if (colEl.dataset.sig !== sig) {
+      colEl.dataset.sig = sig;
+      colEl.innerHTML = cols.map(id => { const c = V7_COL_BY_ID[id]; return `<span style="--cc:${c.color}" title="${c.name}：${c.desc}">${c.glyph} ${c.name}</span>`; }).join('');
+      colEl.classList.toggle('has', cols.length > 0);
+    }
+  }
+  const modEl = $('diveModifiers');
+  if (modEl) {
+    const mods = [];
+    if (gunnerMode) for (const dd of v8DiffDebuffs()) mods.push({ id: 'd_' + dd.id, cls: 'diff', label: dd.name, tip: `${dd.short}｜${dd.desc}` });
+    for (const id of (state.v8Curses || [])) { const cc = V8_CURSE_BY_ID[id]; if (cc) mods.push({ id: 'c_' + id, cls: 'curse', label: cc.name, tip: cc.desc + (cc.gold ? `（潮贝收益 +${cc.gold}%）` : '') }); }
+    const sig = mods.map(m => m.id).join('|');
+    if (modEl.dataset.sig !== sig) {
+      modEl.dataset.sig = sig;
+      modEl.innerHTML = mods.map(m => `<span class="${m.cls}" title="${m.tip}">${m.label}</span>`).join('');
+      modEl.classList.toggle('has', mods.length > 0);
+    }
+  }
   refreshDiveDashTouch();
   const nodeCount = ` · 本层节点 ${d.sites.length} 处`;
   if (isBossDepth(state.depth)) {
     const bossAlive = enemies.find(e => e.isBoss && !e.dead);
     boss = bossAlive || null;
-    set('diveObjective', (d.bossDefeated ? '巨螯已伏 · 潮心归位' : bossAlive && bossAlive.aggro ? '讨伐渊底巨螯 · 它醒了！' : '渊底巨螯沉睡着 · 讨伐它，带回潮心') + nodeCount);
+    const bossName = bossAlive && (bossAlive.v7Shark || bossAlive.type === 'v7shark' || bossAlive.v5Role === '刃鲨') ? '溟刃·刃鲨' : '渊底巨螯';
+    set('diveObjective', (d.bossDefeated ? `${bossName}已伏 · 潮心归位` : bossAlive && bossAlive.aggro ? `讨伐${bossName}${bossAlive.v7Shark ? (bossAlive.v7Enraged ? ' · 狂暴！' : (bossAlive.v7EnrageAnim > 0 ? ' · 潮血沸腾！' : ' · 它醒了！')) : (bossAlive.phaseTwo ? ' · 潮压失控！' : ' · 它醒了！')}` : `${bossName}沉睡着 · 讨伐它，带回潮心`) + nodeCount);
   } else {
     const rests = d.sites.filter(s => !s.cleared && (s.kind === 'guard' || s.kind === 'elite'));
     const awake = rests.filter(s => s.alerted).length;
-    set('diveObjective', `潮印据点 ${rests.length} 处 · 已惊醒 ${awake} · 涡流${diveExitOpen(d) ? '潮钥已得 · 已开启' : '待潮钥'}${nodeCount}`);
+    const nodeLabel = V7_NODE_META[d.nodeType]?.label || '战斗';
+    set('diveObjective', (rests.length ? `潮印据点 ${rests.length} 处 · 已惊醒 ${awake}` : `${nodeLabel}潮域 · 无战斗据点`) + ` · 涡流${diveExitOpen(d) ? '已开启' : '待潮钥'}${nodeCount}`);
   }
   // Boss 血条沿用原 HUD；潜游时也挂在屏幕上，不再等到下一场切场房才出现。
   const showBoss = !!boss && !boss.dead && isBossDepth(state.depth);
   bossHud.classList.toggle('hidden', !showBoss);
   if (showBoss) {
     const bf = $('bossFill'); if (bf) bf.style.width = clamp(boss.hp / boss.maxHp * 100, 0, 100).toFixed(1) + '%';
-    const bp = $('bossPhase'); if (bp) bp.textContent = boss.phaseTwo ? '第二阶段 · 潮压失控' : boss.aggro ? '潮压 · 已惊醒' : '潮压 · 沉睡中';
+    const bn = $('bossName'); if (bn) bn.textContent = boss.v7Shark ? '刃鲨 · 溟刃' : '渊底巨螯 · 遗迹守卫';
+    const bp = $('bossPhase'); if (bp) bp.textContent = boss.v7Shark ? (boss.v7Enraged ? '狂暴形态 · 红纹与双色漩涡' : (boss.v7EnrageAnim > 0 ? '半血转阶段 · 红纹从头蔓延至尾' : boss.aggro ? '溟流 · 已惊醒' : '溟流 · 沉睡中')) : (boss.phaseTwo ? '第二阶段 · 潮压失控' : boss.aggro ? '潮压 · 已惊醒' : '潮压 · 沉睡中');
   }
   const btn = $('btnDiveSonar');
   if (btn) {
@@ -5109,12 +6565,15 @@ function updateDiveUi() {
     const near = diveFx.near;
     if (near) {
       const m = DIVE_SITE_META[near.site.kind];
+      const isMarket = near.site.kind === 'shop' || near.site.kind === 'blackmarket';
       const text = near.site.kind === 'shop'
-        ? (document.body.classList.contains('touch-device') ? '点按登船 · 潮汐商船' : '按 Enter 登船 · 潮汐商船')
+        ? (document.body.classList.contains('touch-device') ? '点按登船 · 潮汐商船（珠贝掌柜 + 藏宝掌柜）' : '按 F 登船 · 潮汐商船（珠贝掌柜 + 藏宝掌柜）')
+        : near.site.kind === 'blackmarket'
+        ? (document.body.classList.contains('touch-device') ? '点按接近 · 潮影黑市' : '按 F 接近 · 潮影黑市')
         : near.locked ? '涡流沉眠 · 攻克任意一处守卫或精锐据点取潮钥' : near.site.kind === 'relic' ? '靠近即触发 · 潮底遗珍（可选）' : near.site.kind === 'exit' ? '漂入涡流 · 下潜更深的海床' : `靠近即触发 · ${m.label}`;
       if (prompt.textContent !== text) prompt.textContent = text;
       prompt.classList.add('show');
-      prompt.classList.toggle('shop', near.site.kind === 'shop');
+      prompt.classList.toggle('shop', isMarket);
       prompt.style.setProperty('--prompt-color', near.locked ? '#9bb6c5' : m.color);
     } else prompt.classList.remove('show', 'shop');
   }
@@ -5316,6 +6775,70 @@ function drawDiveTerrain(t, pal) {
   ctx.restore();
 }
 
+/** 潮汐商船的高分辨率掌柜立绘节点：水面金环、琉璃潮光与章鱼掌柜。 */
+function drawShopMerchantNode(t, s, col, pulse) {
+  const pixel = v8Art.merchant;
+  const img = pixel || merchantState.img;
+  if (!img || !img.naturalWidth) return;
+  // 暖色潮光铺在水面上
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const glow = ctx.createRadialGradient(0, 8, 8, 0, 8, 88 + pulse * 6);
+  glow.addColorStop(0, 'rgba(255,214,132,.36)'); glow.addColorStop(.5, 'rgba(255,183,96,.14)'); glow.addColorStop(1, 'rgba(255,183,96,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.ellipse(0, 10, 82 + pulse * 4, 58 + pulse * 3, 0, 0, TAU); ctx.fill();
+  ctx.restore();
+  // 商船泊位：两圈金色潮纹
+  ctx.save(); ctx.translate(0, 29);
+  ctx.fillStyle = 'rgba(5,21,30,.56)'; ctx.beginPath(); ctx.ellipse(0, 0, 56, 18, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = `rgba(255,220,146,${.62 + pulse * .2})`; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.ellipse(0, 0, 55 + pulse * 2.4, 18 + pulse * 1.2, 0, 0, TAU); ctx.stroke();
+  ctx.save(); ctx.rotate(t * .28); ctx.setLineDash([7, 8]); ctx.strokeStyle = 'rgba(255,231,174,.52)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.ellipse(0, 0, 67, 24, 0, 0, TAU); ctx.stroke(); ctx.restore();
+  ctx.restore();
+  // 潮泡上浮的碎光
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 6; i++) {
+    const ph = (t * .33 + i / 6) % 1, bx = Math.sin(i * 2.1 + t * .7) * (34 + i * 5), by = 30 - ph * 122;
+    ctx.globalAlpha = Math.sin(ph * Math.PI) * .55;
+    ctx.fillStyle = i % 2 ? '#ffe3a6' : '#9fefff';
+    ctx.beginPath(); ctx.arc(bx, by, 1.5 + (i % 3) * .6, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  // 掌柜本体：高分辨率透明 PNG，按脚底锚点稳稳站在泊位里
+  const ih = pixel ? 88 : 144, iw = ih * (img.naturalWidth / Math.max(1, img.naturalHeight));
+  const bob = Math.sin(t * 1.75 + s.id) * 2.1;
+  ctx.save(); ctx.imageSmoothingEnabled = !pixel; if (!pixel) ctx.imageSmoothingQuality = 'high';
+  ctx.shadowColor = 'rgba(255,196,105,.35)'; ctx.shadowBlur = 18;
+  ctx.drawImage(img, -iw / 2, 36 - ih + bob, iw, ih);
+  ctx.restore();
+  // 名字牌
+  const label = '潮汐商船 · 珠贝掌柜';
+  ctx.font = '600 13.5px "Microsoft YaHei UI","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(label).width, pw = tw + 24, py = 55;
+  ctx.fillStyle = 'rgba(20,17,14,.82)'; ctx.strokeStyle = 'rgba(255,214,136,.6)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(-pw / 2, py, pw, 25, 12.5); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff1cc'; ctx.fillText(label, 0, py + 13);
+}
+/** 潮影黑市：只在非商店节点小概率出现的行脚暗摊。低像素兜帽商人与紫色暗光。 */
+function drawBlackMarketNode(t, s, col, pulse) {
+  const img = v8Art.blackmarket; if (!img || !img.naturalWidth) return;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const glow = ctx.createRadialGradient(0, 6, 4, 0, 6, 78 + pulse * 6);
+  glow.addColorStop(0, 'rgba(194,152,255,.34)'); glow.addColorStop(.55, 'rgba(131,95,255,.13)'); glow.addColorStop(1, 'rgba(131,95,255,0)');
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.ellipse(0, 8, 74 + pulse * 4, 52 + pulse * 3, 0, 0, TAU); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(0, 24);
+  ctx.fillStyle = 'rgba(9,6,22,.55)'; ctx.beginPath(); ctx.ellipse(0, 0, 42, 13, 0, 0, TAU); ctx.fill();
+  ctx.strokeStyle = `rgba(201,162,255,${.5 + pulse * .22})`; ctx.lineWidth = 1.8; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.ellipse(0, 0, 45, 14, 0, 0, TAU); ctx.stroke(); ctx.restore();
+  const ih = 86, iw = ih * img.naturalWidth / Math.max(1, img.naturalHeight);
+  const bob = Math.sin(t * 1.6 + s.id) * 2.4;
+  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.shadowColor = 'rgba(170,130,255,.4)'; ctx.shadowBlur = 16;
+  ctx.drawImage(img, -iw / 2, 34 - ih + bob, iw, ih); ctx.restore();
+  const label = '潮影黑市 · 行脚商';
+  ctx.font = '600 13px "Microsoft YaHei UI","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const tw = ctx.measureText(label).width, pw = tw + 22, py = 52;
+  ctx.fillStyle = 'rgba(17,11,28,.84)'; ctx.strokeStyle = 'rgba(201,162,255,.56)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.roundRect(-pw / 2, py, pw, 24, 12); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f0e2ff'; ctx.fillText(label, 0, py + 12);
+}
+
 function drawDiveSite(t, s, d) {
   const m = DIVE_SITE_META[s.kind];
   if (s.cleared) return;
@@ -5332,6 +6855,16 @@ function drawDiveSite(t, s, d) {
   const pulse = .5 + .5 * Math.sin(t * 2.1 + s.id * 1.8);
   const big = s.kind === 'boss' || s.kind === 'elite';
   const R = s.kind === 'boss' ? 52 : big ? 42 : 35;
+  if (s.kind === 'shop' && merchantReady()) {
+    drawShopMerchantNode(t, s, col, pulse);
+    ctx.restore();
+    return;
+  }
+  if (s.kind === 'blackmarket' && v8Art.blackmarket) {
+    drawBlackMarketNode(t, s, col, pulse);
+    ctx.restore();
+    return;
+  }
   // 脚下/身周的潮光
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   const glow = ctx.createRadialGradient(0, 0, 4, 0, 0, R + 38 + pulse * 7);
@@ -5367,10 +6900,11 @@ function drawDiveSite(t, s, d) {
   ctx.fillStyle = locked ? 'rgba(161,190,202,.72)' : col;
   ctx.shadowColor = col; ctx.shadowBlur = locked ? 0 : 13;
   ctx.font = `700 ${largeGlyphSize(s.kind)}px "STKaiti","KaiTi","Microsoft YaHei",serif`;
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.glyph, 0, 2);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.glyph || m.glyph, 0, 2);
   ctx.shadowBlur = 0;
   // 名字牌
-  const label = locked ? `${m.label} · 锁` : m.label;
+  const siteTitle = s.title || m.label;
+  const label = locked ? `${siteTitle} · 锁` : siteTitle;
   ctx.font = `600 ${s.kind === 'boss' ? 15 : 13.5}px "Microsoft YaHei UI","Microsoft YaHei",sans-serif`;
   const tw = ctx.measureText(label).width, pw = tw + 22, py = R + 16;
   ctx.fillStyle = 'rgba(3,16,28,.78)'; ctx.strokeStyle = hexToRgba(col, locked ? .26 : .46); ctx.lineWidth = 1;
@@ -5524,7 +7058,7 @@ function drawDiveCompass(t, d) {
     ctx.fillStyle = 'rgba(4,20,33,.86)'; ctx.strokeStyle = hexToRgba(col, locked ? .4 : .68); ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(0, 0, 17, 0, TAU); ctx.fill(); ctx.stroke();
     ctx.save(); ctx.rotate(ang); ctx.fillStyle = col; ctx.globalAlpha = locked ? .55 : .9; ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(17, -5.5); ctx.lineTo(17, 5.5); ctx.closePath(); ctx.fill(); ctx.restore();
-    ctx.fillStyle = col; ctx.font = '700 15px "STKaiti","KaiTi","Microsoft YaHei",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.glyph, 0, 1);
+    ctx.fillStyle = col; ctx.font = '700 15px "STKaiti","KaiTi","Microsoft YaHei",serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s.glyph || m.glyph, 0, 1);
     ctx.fillStyle = 'rgba(213,242,250,.86)'; ctx.font = '600 10px "Microsoft YaHei UI",sans-serif'; ctx.fillText(`${Math.round(Math.hypot(player.x - s.x, player.y - s.y) / 10) * 10}m`, 0, 29);
     ctx.restore();
   }
@@ -5642,6 +7176,8 @@ function renderDive(t) {
   drawCrabArena(t);
   drawCrabSlamFx(t);
   drawV6Hazards(t);
+  drawV7Zones(t);
+  drawV8Strikes(t);
   // 活海床：守卫和小鲸灵就在同一套世界坐标里，按 y 排序绘制，和经典战斗同一画面手感。
   for (const e of [...enemies].sort((a, b) => a.y - b.y)) {
     if (e.dead) continue;
@@ -5693,6 +7229,7 @@ function renderDive(t) {
   const veil = ctx.createRadialGradient(VW / 2, VH * .46, Math.min(VW, VH) * .23, VW / 2, VH * .5, Math.max(VW, VH) * .74);
   veil.addColorStop(0, 'rgba(0,8,20,0)'); veil.addColorStop(.72, 'rgba(0,6,15,.2)'); veil.addColorStop(1, 'rgba(0,4,12,.67)');
   ctx.fillStyle = veil; ctx.fillRect(0, 0, VW, VH);
+  drawInkVeil(t);
   drawPlankton(t);
   if (diveFx.sonarT > 0) {
     ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(103,224,250,${.035 * diveFx.sonarT / diveFx.sonarDur})`; ctx.fillRect(0, 0, VW, VH); ctx.restore();
@@ -5955,6 +7492,22 @@ function drawSlash(s) {
   const from = s.dir > 0 ? -half : half;
   const to = from + s.dir * 2 * half * ease;
   const radius = s.range * (0.8 + ease * .22);
+  // v7 月牙斩贴图：切面弧光跟着挥砍方向扫过；回旋斩叠成两片完整水月环。
+  if (s.v7 && v7Art.slash) {
+    const img = v7Art.slash, w = s.range * (s.heavy ? 2.55 : 2.45), h = s.range * (s.heavy ? 2.0 : 1.78);
+    ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.angle);
+    ctx.globalAlpha = clamp(fade * (s.heavy ? 1 : .92), 0, 1);
+    if (s.spin) {
+      ctx.rotate((s.dir || 1) * ease * 1.2);
+      for (let i = 0; i < 2; i++) { ctx.save(); ctx.rotate(i * Math.PI); ctx.drawImage(img, -w * .5, -h * .5, w, h); ctx.restore(); }
+    } else {
+      const swing = (ease - .5) * .42 * (s.dir || 1);
+      ctx.rotate(swing - .25 * (s.dir || 1));
+      ctx.scale(1, s.dir < 0 ? -1 : 1);
+      ctx.drawImage(img, -w * .48, -h * .5, w, h);
+    }
+    ctx.restore();
+  }
   ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.angle);
   ctx.lineCap = 'round';
   ctx.globalCompositeOperation = 'lighter';
@@ -5996,6 +7549,30 @@ function drawPlayerGhost(tr) {
 /** 小鲸灵手中的当前武器：沿用原来的珊瑚刃 / 珠光球，但握点与新立绘的体型相配。 */
 function drawWeaponRig() {
   ctx.save();
+  if (state.mode === 'dive') {
+    // v7：活海床里的一把武器真正决定了外观。珊瑚刃的珍珠柄握在右侧，弧形水刃随朝向前伸；珠光铳翻转后贝壳炮口朝前。
+    ctx.rotate(player.facing);
+    const swing = player.weapon === 0 ? Math.sin(Math.max(0, player.attackCd || 0) * 10) * .04 : Math.sin(state.time * 3.1) * .015;
+    if (player.weapon === 0 && v8Art.coralblade) {
+      const img = v8Art.coralblade, w = img.naturalWidth * 2, h = img.naturalHeight * 2;
+      ctx.save(); ctx.translate(12, 10); ctx.rotate(-.36 + swing); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, -w * .44, -h * .58, w, h); ctx.restore();
+    } else if (player.weapon === 1 && v8Art.pearlgun) {
+      const img = v8Art.pearlgun, w = img.naturalWidth * 2, h = img.naturalHeight * 2;
+      ctx.save(); ctx.translate(-10, 8); ctx.rotate(Math.PI + swing); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, -w * .52, -h * .52, w, h); ctx.restore();
+    } else if (player.weapon === 0 && v7Art.coralblade) {
+      const img = v7Art.coralblade, w = 76, h = w * img.naturalHeight / img.naturalWidth;
+      ctx.save(); ctx.translate(17, 9); ctx.rotate(-.36 + swing); ctx.drawImage(img, -w * .44, -h * .58, w, h); ctx.restore();
+    } else if (player.weapon === 1 && v7Art.pearlgun) {
+      const img = v7Art.pearlgun, w = 82, h = w * img.naturalHeight / img.naturalWidth;
+      ctx.save(); ctx.translate(-9, 11); ctx.rotate(Math.PI + swing); ctx.drawImage(img, -w * .52, -h * .52, w, h); ctx.restore();
+    } else if (player.weapon === 0) {
+      ctx.save(); ctx.rotate(.16); ctx.strokeStyle = '#ff9c8d'; ctx.shadowColor = '#ff8e82'; ctx.shadowBlur = 12; ctx.lineWidth = 4.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(13, 22); ctx.lineTo(55, 12); ctx.stroke(); ctx.restore();
+    } else {
+      ctx.save(); ctx.translate(34, 9); ctx.fillStyle = '#d6fdff'; ctx.shadowColor = '#85f5ff'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(0, 0, 5.2, 0, TAU); ctx.fill(); ctx.restore();
+    }
+    ctx.restore();
+    return;
+  }
   if (player.weapon === 0 && state.mode !== 'dive') {
     ctx.save(); ctx.rotate(.16); ctx.strokeStyle = '#ff9c8d'; ctx.shadowColor = '#ff8e82'; ctx.shadowBlur = 12; ctx.lineWidth = 4.2; ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(13, 22); ctx.lineTo(55, 12); ctx.stroke();
@@ -6171,7 +7748,22 @@ function drawPBullets(t) {
 function drawEBullets(t) {
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
   for (const b of eBullets) {
-    if (b.type === 'ink' && jart.ready && jart.bubbles.big && drawJellyBubble(b, t)) continue;
+    if (b.type === 'ink' && !b.v8Ink && jart.ready && jart.bubbles.big && drawJellyBubble(b, t)) continue;
+    if (b.type === 'thorn') {
+      // 噬星海星的棘刺是硬质尖针而非水母泡：深色描边保证浅海床也能看清，亮芯沿飞行方向拉长。
+      const ang = Math.atan2(b.vy || 0, b.vx || 1);
+      ctx.save(); ctx.translate(b.x, b.y);
+      ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(0, 0, 1, 0, 0, 28);
+      g.addColorStop(0, 'rgba(255,174,204,.55)'); g.addColorStop(.45, 'rgba(255,112,162,.24)'); g.addColorStop(1, 'rgba(255,112,162,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 26, 0, TAU); ctx.fill();
+      ctx.rotate(ang); ctx.globalCompositeOperation = 'source-over';
+      ctx.beginPath(); ctx.moveTo(21, 0); ctx.lineTo(7, 5.5); ctx.lineTo(1, 12); ctx.lineTo(-6, 5); ctx.lineTo(-20, 0); ctx.lineTo(-6, -5); ctx.lineTo(1, -12); ctx.lineTo(7, -5.5); ctx.closePath();
+      ctx.fillStyle = '#ff78a8'; ctx.fill(); ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.strokeStyle = '#7c204a'; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(1, 3.6); ctx.lineTo(-11, 0); ctx.lineTo(1, -3.6); ctx.closePath(); ctx.fillStyle = '#ffe2eb'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,178,204,.9)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(4, 0); ctx.lineTo(-8, 0); ctx.stroke();
+      ctx.restore(); continue;
+    }
     ctx.save(); ctx.translate(b.x, b.y);
     let col = b.color;
     if (b.type === 'ink') col = '#c28cff'; else if (b.type === 'bubble') col = '#ff9d8c'; else if (b.type === 'orb') col = '#ffd182';
@@ -6536,6 +8128,41 @@ function drawHeraldEnemy(e, t) {
   const isVice = e.type === 'vice';
   const light = isVice ? '#a8edff' : '#ffe1a6', main = isVice ? '#2d78b0' : '#c56f45', dark = isVice ? '#14375f' : '#6b2c24';
   const sway = Math.sin(e.age * 3.1 + e.id) * .07;
+  if (e.v8AuraActive) {
+    ctx.save(); ctx.translate(e.x, e.y); ctx.globalCompositeOperation = 'lighter';
+    const isSpd = e.v6Role === 'vice' || (!e.v6Role && e.type === 'vice');
+    ctx.strokeStyle = isSpd ? `rgba(126,225,255,${.35 + .18 * Math.sin(t * 5 + e.id)})` : `rgba(255,214,132,${.35 + .18 * Math.sin(t * 5 + e.id)})`;
+    ctx.lineWidth = 2; ctx.setLineDash([7, 9]); ctx.lineDashOffset = t * 20;
+    ctx.beginPath(); ctx.arc(0, 0, e.r + 20 + 3 * Math.sin(t * 3 + e.id), 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.restore();
+  }
+  // v8：号手/旗手四态像素关键帧；旗手补位为主号手时改用号手帧。
+  const role = e.v6Role === 'vice' || (!e.v6Role && isVice) ? 'vice' : 'horner';
+  const frames = v8Art[role];
+  if (frames && frames[0] && frames[1] && frames[2] && frames[3]) {
+    let fr = 0;
+    if ((e.heraldWindT || 0) > 0) fr = 2;
+    else if ((e.v8CastT || 0) > 0) fr = 3;
+    else if ((e.moveBlend || 0) > .22) fr = 1;
+    const H = role === 'vice' ? [56, 53, 78, 132][fr] : [66, 68, 68, 64][fr];
+    const img = frames[fr], W = H * img.naturalWidth / Math.max(1, img.naturalHeight);
+    ctx.save();
+    ctx.translate(e.x, e.y + Math.sin(e.age * 2.6 + e.id) * 1.2 - (fr === 3 && role === 'vice' ? 12 : 2));
+    if (Math.cos(e.facing || 0) < 0) ctx.scale(-1, 1);
+    ctx.imageSmoothingEnabled = false;
+    if (e.v6BrokenGlow > 0) ctx.globalAlpha = .86;
+    ctx.drawImage(img, -W / 2, -H / 2, W, H);
+    if ((e.heraldWindT || 0) > 0) {
+      const p = clamp(1 - e.heraldWindT / .32, 0, 1);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.strokeStyle = role === 'vice' ? `rgba(143,229,255,${.6 + .25 * Math.sin(t * 18)})` : `rgba(255,213,142,${.65 + .25 * Math.sin(t * 18)})`; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(0, -4, e.r + 12 + p * 8, -1.2, 1.2); ctx.stroke();
+      ctx.restore();
+    }
+    if (e.hitFlash > 0) { ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.arc(0, -2, e.r * 1.02, 0, TAU); ctx.fill(); }
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.translate(e.x, e.y + Math.sin(e.age * 2.6 + e.id) * 1.4);
   ctx.scale(1.3, 1.3);
@@ -6592,8 +8219,297 @@ function drawHeraldEnemy(e, t) {
   ctx.restore();
 }
 
+/** 刃鲨 · 溟流绞杀的漩涡：外圈青红刃流、向心螺旋与中心咬合区。 */
+/** 溟流下潜预警：落点从起手瞬间固定，整圈与中心咬合圈同时提前画出，给步行离开读秒。 */
+function drawSharkMireTelegraph(e, t) {
+  if (!e || e.v7Skill !== 'mireDive' || !Number.isFinite(e.v7MireX) || !Number.isFinite(e.v7MireY)) return;
+  const rage = !!e.v7Enraged, R = Number.isFinite(e.v7MireR) ? e.v7MireR : (rage ? 205 : 172);
+  const maxT = Math.max(.1, e.v7MireMax || (rage ? .62 : .82));
+  const k = clamp(1 - (e.v7SkillT || 0) / maxT, 0, 1), pulse = .5 + .5 * Math.sin(t * 11);
+  ctx.save(); ctx.translate(e.v7MireX, e.v7MireY);
+  const gr = ctx.createRadialGradient(0, 0, R * .08, 0, 0, R);
+  gr.addColorStop(0, rage ? 'rgba(255,120,102,.18)' : 'rgba(94,216,255,.17)');
+  gr.addColorStop(.62, rage ? 'rgba(255,150,118,.08)' : 'rgba(124,226,255,.08)');
+  gr.addColorStop(.96, rage ? 'rgba(255,170,140,.22)' : 'rgba(160,240,255,.2)');
+  gr.addColorStop(1, 'rgba(140,230,255,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+  ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+  // 外缘是真正会持续绞杀的刃环边界；倒计时结束前整圈一直可见。
+  ctx.strokeStyle = rage ? `rgba(255,159,144,${.52 + pulse * .3})` : `rgba(155,239,255,${.52 + pulse * .3})`;
+  ctx.lineWidth = 3.2; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = rateColor(rage, .62 + pulse * .25);
+  ctx.lineWidth = 2.2; ctx.setLineDash([13, 9]); ctx.lineDashOffset = -t * 54; ctx.beginPath(); ctx.arc(0, 0, R - 9, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = rage ? 'rgba(255,205,175,.86)' : 'rgba(232,251,255,.86)'; ctx.lineWidth = 4.2;
+  ctx.beginPath(); ctx.arc(0, 0, R + 9, -Math.PI / 2, -Math.PI / 2 + TAU * k); ctx.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = i * TAU / 12 + t * .25;
+    ctx.strokeStyle = rage ? 'rgba(255,166,144,.55)' : 'rgba(160,238,255,.52)'; ctx.lineWidth = 1.8;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * (R - 20), Math.sin(a) * (R - 20)); ctx.lineTo(Math.cos(a) * (R + 3), Math.sin(a) * (R + 3)); ctx.stroke();
+  }
+  // 中心咬合区（R×.44）：离开整圈或至少别停在正中心。
+  ctx.strokeStyle = rage ? `rgba(255,212,186,${.7 + pulse * .25})` : `rgba(235,252,255,${.7 + pulse * .25})`;
+  ctx.lineWidth = 2.6; ctx.setLineDash([8, 6]); ctx.lineDashOffset = t * 28; ctx.beginPath(); ctx.arc(0, 0, R * .44, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.font = 'bold 15px "Microsoft YaHei", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(4,20,32,.82)'; ctx.fillStyle = rage ? '#ffd2c4' : '#dcf8ff';
+  ctx.strokeText('溟流落点锁定 · 离开预警圈', 0, -R - 20); ctx.fillText('溟流落点锁定 · 离开预警圈', 0, -R - 20);
+  ctx.restore();
+}
+function rateColor(rage, a) { return rage ? `rgba(255,160,142,${a})` : `rgba(150,234,255,${a})`; }
+function drawSharkVortex(e, t) {
+  const v = e && e.v7Vortex; if (!v) return;
+  const rage = !!v.rage, R = v.radius, pulse = .5 + .5 * Math.sin(t * 8), spin = v.spin || 0;
+  ctx.save(); ctx.translate(v.x, v.y);
+  ctx.globalCompositeOperation = 'lighter';
+  const gr = ctx.createRadialGradient(0, 0, R * .1, 0, 0, R * 1.15);
+  gr.addColorStop(0, rage ? 'rgba(255,140,122,.26)' : 'rgba(126,233,255,.23)');
+  gr.addColorStop(.5, rage ? 'rgba(145,220,255,.12)' : 'rgba(83,169,255,.11)');
+  gr.addColorStop(.86, rage ? 'rgba(255,140,110,.2)' : 'rgba(142,238,255,.15)');
+  gr.addColorStop(1, 'rgba(90,160,255,0)');
+  ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, R * 1.15, 0, TAU); ctx.fill();
+  ctx.lineCap = 'round';
+  for (let ring = 0; ring < 5; ring++) {
+    const rr = R * (.18 + ring * .19), dir = ring % 2 ? -1 : 1;
+    ctx.strokeStyle = rage ? (ring % 2 ? 'rgba(127,235,255,.55)' : 'rgba(255,137,129,.6)') : (ring % 2 ? 'rgba(178,247,255,.46)' : 'rgba(108,209,255,.55)');
+    ctx.lineWidth = (ring === 0 ? 3 : 2) * (1 + pulse * .2);
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) { const a0 = spin * dir + i * TAU / 4; ctx.arc(0, 0, rr, a0, a0 + .82); }
+    ctx.stroke();
+  }
+  // 向心水线
+  ctx.strokeStyle = rage ? 'rgba(255,180,158,.3)' : 'rgba(172,242,255,.28)'; ctx.lineWidth = 1.4;
+  for (let i = 0; i < 10; i++) {
+    const a = spin * 1.5 + i * TAU / 10, r0 = R * (1.02 + .06 * Math.sin(t * 3 + i)), r1 = R * .42;
+    ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); ctx.quadraticCurveTo(Math.cos(a + .5) * R * .7, Math.sin(a + .5) * R * .7, Math.cos(a + .22) * r1, Math.sin(a + .22) * r1); ctx.stroke();
+  }
+  // 中心咬合区警示
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.strokeStyle = `rgba(255,${rage ? 199 : 237},${rage ? 169 : 214},${.58 + pulse * .32})`; ctx.lineWidth = 2.6; ctx.setLineDash([9, 7]); ctx.lineDashOffset = -t * 32;
+  ctx.beginPath(); ctx.arc(0, 0, R * .44, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+  // 旋转的鳍刃标记
+  for (let i = 0; i < 6; i++) {
+    const a = spin * 2.1 + i * TAU / 6;
+    ctx.save(); ctx.rotate(a); ctx.translate(R * .82, 0); ctx.rotate(-.45);
+    ctx.fillStyle = i % 2 ? 'rgba(172,246,255,.7)' : (rage ? 'rgba(255,142,130,.78)' : 'rgba(112,221,255,.72)');
+    ctx.beginPath(); ctx.moveTo(-11, 0); ctx.quadraticCurveTo(0, -5.5, 17, 0); ctx.quadraticCurveTo(0, 5.5, -11, 0); ctx.fill(); ctx.restore();
+  }
+  ctx.restore();
+}
+/** 刃鲨三段拼装立绘：尾→胸→头，重叠盖住切面；狂暴时青红双色潮光从头到尾扫过。 */
+function drawSharkArt(e, t, fallbackOnly = false) {
+  drawSharkMireTelegraph(e, t);
+  drawSharkVortex(e, t);
+  // v8：主人视频抽出的 12 帧低像素游泳循环。固定锚点、最近邻硬边，体型约为旧三片拼装的两倍。
+  const frames = v8Art.shark.filter(Boolean);
+  if (!fallbackOnly && frames.length >= 8) {
+    const look = e.v7Aim || e.facing;
+    const submerged = e.mode === 'mireDive' || e.mode === 'mireSpin' || (e.v7Submerged || 0) > 0;
+    const frozenWarn = e.mode === 'dashWind';
+    const bob = e.mode === 'mireDive' || e.mode === 'mireSpin' ? 0 : Math.sin(t * 2.2 + e.id) * 2.6;
+    const rage = !!e.v7Enraged || (e.v7EnrageAnim || 0) > 0;
+    const fps = e.mode === 'dashWind' || e.mode === 'dash' ? 15 : e.mode === 'mireDive' ? 14 : (rage ? 11 : 8);
+    const fi = ((Math.floor(t * fps + (e.id || 0) * 1.7) % frames.length) + frames.length) % frames.length;
+    const img = frames[fi];
+    const S = 3;
+    // 水下软影让大鱼有重量，但不带黑描边。
+    ctx.save(); ctx.translate(e.x, e.y + 25); ctx.fillStyle = 'rgba(3,18,30,.3)'; ctx.beginPath(); ctx.ellipse(0, 0, 108, 27, 0, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.save();
+    ctx.translate(e.x, e.y + bob); ctx.rotate(look + Math.PI);
+    ctx.imageSmoothingEnabled = false;
+    if (submerged) ctx.globalAlpha = e.mode === 'mireSpin' ? .5 : .4;
+    // 原视频的 96×43 逻辑像素画布，以身体中心 (32,22) 为锚点整体放大 3 倍。
+    ctx.drawImage(img, -32 * S, -22 * S, img.naturalWidth * S, img.naturalHeight * S);
+    if (rage) {
+      ctx.globalCompositeOperation = 'lighter';
+      const gr = ctx.createLinearGradient(-132, 0, 126, 0);
+      if ((e.v7EnrageAnim || 0) > 0) {
+        const k = clamp(1 - e.v7EnrageAnim / 1.65, 0, 1);
+        gr.addColorStop(0, 'rgba(255,96,92,.48)'); gr.addColorStop(clamp(k, .05, .95), 'rgba(255,181,125,.38)'); gr.addColorStop(clamp(k + .08, .1, 1), 'rgba(116,231,255,.3)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(-8, 0, 132, 48, 0, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,171,145,.8)'; ctx.lineWidth = 3.6; ctx.beginPath();
+        for (let i = 0; i < 6; i++) { const x = -124 + k * 236 - i * 10; ctx.moveTo(x, -30 + i * 12); ctx.lineTo(x + 20, -22 + i * 11); }
+        ctx.stroke();
+      } else {
+        const pulse = .5 + .5 * Math.sin(t * 6);
+        gr.addColorStop(0, `rgba(255,94,94,${.25 + pulse * .1})`); gr.addColorStop(.55, 'rgba(255,152,120,.16)'); gr.addColorStop(1, `rgba(102,229,255,${.2 + pulse * .09})`);
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(-8, 0, 128, 44, 0, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
+    if (frozenWarn) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const k = 1 - clamp((e.v7SkillT || 0) / (e.v7Enraged ? .30 : .44), 0, 1);
+      const ex = e.x + Math.cos(look) * 560, ey = e.y + Math.sin(look) * 560;
+      ctx.strokeStyle = e.v7Enraged ? `rgba(255,138,125,${.22 + k * .34})` : `rgba(142,235,255,${.22 + k * .34})`; ctx.lineWidth = 30 + k * 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,248,232,${.38 + k * .38})`; ctx.lineWidth = 2.2; ctx.setLineDash([14, 10]); ctx.lineDashOffset = -t * 120; ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(ex, ey); ctx.stroke(); ctx.restore();
+    }
+    return true;
+  }
+  const head = v7Art.sharkHead, chest = v7Art.sharkChest, tail = v7Art.sharkTail;
+  if (!fallbackOnly && head && chest && tail) {
+    const look = e.v7Aim || e.facing;
+    const submerged = e.mode === 'mireDive' || e.mode === 'mireSpin' || (e.v7Submerged || 0) > 0;
+    const frozenWarn = e.mode === 'dashWind';
+    const bob = Math.sin(t * 2.2 + e.id) * 2.2;
+    const rage = !!e.v7Enraged || (e.v7EnrageAnim || 0) > 0;
+    ctx.save();
+    ctx.translate(e.x, e.y + bob);
+    ctx.rotate(look + Math.PI);
+    ctx.scale(1.22, 1.22);
+    if (submerged) ctx.globalAlpha = .36;
+    // 尾→胸→头，左右重叠 20~30px，任何角度都看不到拆分切口。
+    const wT = 126, hT = wT * tail.naturalHeight / tail.naturalWidth;
+    const wC = 76, hC = wC * chest.naturalHeight / chest.naturalWidth;
+    const wH = 102, hH = wH * head.naturalHeight / head.naturalWidth;
+    const kick = e.mode === 'tailWind' ? Math.sin(t * 26) * .14 : Math.sin(t * 4.6 + e.id) * .035;
+    ctx.save(); ctx.translate(48, 1); ctx.rotate(kick); ctx.drawImage(tail, -wT * .50, -hT * .5, wT, hT); ctx.restore();
+    ctx.drawImage(chest, 4 - wC * .5, -hC * .5, wC, hC);
+    ctx.drawImage(head, -40 - wH * .5, -hH * .5, wH, hH);
+    if (rage) {
+      ctx.globalCompositeOperation = 'lighter';
+      const gr = ctx.createLinearGradient(-88, 0, 76, 0);
+      if ((e.v7EnrageAnim || 0) > 0) {
+        const k = clamp(1 - e.v7EnrageAnim / 1.65, 0, 1);
+        gr.addColorStop(0, 'rgba(255,96,92,.42)'); gr.addColorStop(clamp(k, .05, .95), 'rgba(255,181,125,.34)'); gr.addColorStop(clamp(k + .08, .1, 1), 'rgba(116,231,255,.26)');
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(-8, 0, 88, 38, 0, 0, TAU); ctx.fill();
+        // 从头到尾推进的红纹潮光
+        ctx.strokeStyle = 'rgba(255,171,145,.74)'; ctx.lineWidth = 3.2; ctx.beginPath();
+        for (let i = 0; i < 5; i++) { const x = -78 + k * 150 - i * 9; ctx.moveTo(x, -22 + i * 10); ctx.lineTo(x + 14, -16 + i * 9); }
+        ctx.stroke();
+      } else {
+        const pulse = .5 + .5 * Math.sin(t * 6);
+        gr.addColorStop(0, `rgba(255,94,94,${.22 + pulse * .08})`); gr.addColorStop(.55, 'rgba(255,152,120,.14)'); gr.addColorStop(1, `rgba(102,229,255,${.18 + pulse * .08})`);
+        ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(-8, 0, 84, 35, 0, 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
+    // 蓄力冲刺：画出直线预警走廊
+    if (frozenWarn) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; const k = 1 - clamp((e.v7SkillT || 0) / ((e.v7Enraged ? .30 : .44)), 0, 1);
+      const ex = e.x + Math.cos(look) * 560, ey = e.y + Math.sin(look) * 560;
+      ctx.strokeStyle = e.v7Enraged ? `rgba(255,138,125,${.22 + k * .34})` : `rgba(142,235,255,${.22 + k * .34})`; ctx.lineWidth = 30 + k * 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(ex, ey); ctx.stroke();
+      ctx.strokeStyle = `rgba(255,248,232,${.38 + k * .38})`; ctx.lineWidth = 2.2; ctx.setLineDash([14, 10]); ctx.lineDashOffset = -t * 120; ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(ex, ey); ctx.stroke(); ctx.restore();
+    }
+    return true;
+  }
+  if (!fallbackOnly) return false;
+  // 无贴图时的保底矢量刃鲨：深蓝鱼身、青鳍与红纹。
+  ctx.save(); ctx.translate(e.x, e.y); ctx.rotate((e.v7Aim || e.facing) + Math.PI);
+  ctx.fillStyle = '#173f5c'; ctx.strokeStyle = '#8fe6ff'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.ellipse(0, 0, 72, 34, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#3c86ab'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-24 + i * 18, -27); ctx.lineTo(-18 + i * 18, -46); ctx.lineTo(-8 + i * 18, -28); ctx.fill(); }
+  ctx.beginPath(); ctx.moveTo(62, 0); ctx.lineTo(104, -36); ctx.lineTo(92, 0); ctx.lineTo(104, 36); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = e.v7Enraged ? '#ff9a8c' : '#aef8ff'; ctx.beginPath(); ctx.moveTo(-42, 4); ctx.lineTo(-68, 12); ctx.lineTo(-44, 14); ctx.fill();
+  ctx.restore(); return true;
+}
+/** v8 六种新敌的像素立绘与状态反馈；贴图未就绪时退化为轮廓，不阻断战斗。 */
+function drawV8EnemyArt(e, t) {
+  if (e.type === 'thunderloach') {
+    const L = e.v8Line;
+    if (L) {
+      const k = clamp(1 - (L.t || 0) / Math.max(.01, L.delay || 1), 0, 1);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      ctx.strokeStyle = `rgba(102,214,255,${.18 + k * .16})`; ctx.lineWidth = 18 + k * 6;
+      ctx.beginPath(); ctx.moveTo(L.x1, L.y1); ctx.lineTo(L.x2, L.y2); ctx.stroke();
+      ctx.strokeStyle = `rgba(222,252,255,${.42 + k * .36})`; ctx.lineWidth = 2.2; ctx.setLineDash([12, 9]); ctx.lineDashOffset = -t * 90;
+      ctx.beginPath(); ctx.moveTo(L.x1, L.y1); ctx.lineTo(L.x2, L.y2); ctx.stroke(); ctx.setLineDash([]);
+      for (let i = 0; i < 4; i++) { const f = (i + 1) / 5, x = L.x1 + (L.x2 - L.x1) * f, y = L.y1 + (L.y2 - L.y1) * f; ctx.strokeStyle = `rgba(188,246,255,${.35 + .3 * Math.sin(t * 30 + i)})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, 4 + 2 * Math.sin(t * 15 + i), 0, TAU); ctx.stroke(); }
+      ctx.restore();
+    }
+    if ((e.v8ZapT || 0) > 0 && e.v8LastLine) {
+      const Z = e.v8LastLine, k = clamp(e.v8ZapT / .28, 0, 1);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (let j = 0; j < 3; j++) {
+        ctx.strokeStyle = j === 0 ? `rgba(255,247,200,${.85 * k})` : `rgba(102,224,255,${.62 * k})`; ctx.lineWidth = j === 0 ? 3.2 : 8.5;
+        ctx.beginPath(); ctx.moveTo(Z.x1, Z.y1);
+        const segs = 14;
+        for (let i = 1; i <= segs; i++) { const f = i / segs, nx = -(Z.y2 - Z.y1), ny = Z.x2 - Z.x1, nl = Math.hypot(nx, ny) || 1, jitter = i === segs ? 0 : Math.sin(i * 9.7 + j * 2.4 + t * 45) * 14; ctx.lineTo(Z.x1 + (Z.x2 - Z.x1) * f + nx / nl * jitter, Z.y1 + (Z.y2 - Z.y1) * f + ny / nl * jitter); }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  if (e.type === 'spinedray' && e.v8Burrow === 2) return;
+  const img = v8Art.enemies[e.type];
+  const BaseH = { reefturtle: 100, barnacle: 88, thunderloach: 78, crownstar: 88, spinedray: 82, inksquid: 88 }[e.type] || 86;
+  ctx.save();
+  ctx.translate(e.x, e.y);
+  // 特有状态光效：缩壳、回血、蓄力、墨雾、伏沙。
+  if (e.type === 'reefturtle' && e.v8Shell > 0) {
+    const p = .5 + .5 * Math.sin(t * 8);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(172,246,232,${.55 + p * .25})`; ctx.lineWidth = 2.2; ctx.setLineDash([8, 7]); ctx.lineDashOffset = -t * 22;
+    ctx.beginPath(); ctx.arc(0, 0, e.r * 1.38 + p * 3, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(220,255,246,.38)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(0, 0, e.r * 1.18, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+    ctx.restore();
+  }
+  if (e.type === 'crownstar') {
+    if ((e.v8CastT || 0) > 0) {
+      const p = .5 + .5 * Math.sin(t * 18), charge = clamp(1 - (e.v8CastT || 0) / .6, 0, 1), cnt = e.elite ? 10 : 7;
+      ctx.save(); ctx.rotate(t * .55);
+      for (let i = 0; i < cnt; i++) {
+        const a = i * TAU / cnt, r0 = e.r * (1.0 + .12 * charge), r1 = e.r * (1.62 + .62 * charge), ca = Math.cos(a), sa = Math.sin(a);
+        ctx.strokeStyle = '#7c204a'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(ca * r0, sa * r0); ctx.lineTo(ca * r1, sa * r1); ctx.stroke();
+        ctx.strokeStyle = `rgba(255,126,170,${.82 + p * .18})`; ctx.lineWidth = 4.4;
+        ctx.beginPath(); ctx.moveTo(ca * r0, sa * r0); ctx.lineTo(ca * r1, sa * r1); ctx.stroke();
+        const tx = ca * (r1 + 6), ty = sa * (r1 + 6), nx = -sa, ny = ca;
+        ctx.fillStyle = '#ffe1ea'; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx - ca * 12 + nx * 5, ty - sa * 12 + ny * 5); ctx.lineTo(tx - ca * 12 - nx * 5, ty - sa * 12 - ny * 5); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+      ctx.save(); ctx.strokeStyle = `rgba(255,214,138,${.5 + p * .35})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, e.r * (1.2 + .35 * p), 0, TAU); ctx.stroke(); ctx.restore();
+    }
+    if ((e.v8RegenDelay || 0) > 2.1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(128,250,192,${.35 + .25 * Math.sin(t * 6)})`; for (let i = 0; i < 3; i++) { const a = t * 1.1 + i * TAU / 3; ctx.beginPath(); ctx.arc(Math.cos(a) * e.r * .85, -e.r * .3 + Math.sin(a) * e.r * .5, 2.5, 0, TAU); ctx.fill(); } ctx.restore(); }
+  }
+  if (e.type === 'barnacle' && (e.v8CastT || 0) > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,176,112,${.35 + .25 * Math.sin(t * 22)})`; ctx.beginPath(); ctx.arc(0, -e.r * .25, 15 + e.r * .25, 0, TAU); ctx.fill(); ctx.restore(); }
+  if (e.type === 'inksquid' && (e.v8CastT || 0) > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const a = t * 2.2 + i * TAU / 4; ctx.strokeStyle = `rgba(196,150,255,${.4 + .2 * Math.sin(t * 12 + i)})`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, e.r * (1.15 + i * .12), a, a + .9); ctx.stroke(); } ctx.restore(); }
+  if (img) {
+    let H = BaseH * (e.elite ? 1.16 : 1);
+    if (e.type === 'spinedray' && e.v8Burrow === 1) { ctx.globalAlpha = .34; ctx.translate(0, e.r * .32); ctx.scale(1.08, .48); }
+    if (e.type === 'reefturtle' && e.v8Shell > 0) { H *= 1.04; ctx.translate(0, 2); }
+    const W = H * img.naturalWidth / Math.max(1, img.naturalHeight);
+    const bob = e.type === 'barnacle' || e.type === 'crownstar' ? 0 : Math.sin(t * 2.6 + (e.id || 0)) * 2.4;
+    const flip = Math.cos(e.facing || 0) < 0 && (e.type === 'thunderloach' || e.type === 'spinedray' || e.type === 'inksquid');
+    ctx.translate(0, bob);
+    if (flip) ctx.scale(-1, 1);
+    ctx.imageSmoothingEnabled = false;
+    if (e.hitFlash > 0) ctx.globalAlpha *= .72;
+    ctx.drawImage(img, -W / 2, -H / 2 + (e.type === 'inksquid' ? 4 : 0), W, H);
+  } else {
+    const col = ({ reefturtle: '#4f8d76', barnacle: '#a8b8a0', thunderloach: '#46b8e8', crownstar: '#ff9aa2', spinedray: '#4c6ca8', inksquid: '#7b58b8' })[e.type] || '#7fd6ee';
+    ctx.fillStyle = col; ctx.strokeStyle = 'rgba(230,252,255,.72)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(0, 0, e.r * 1.15, e.r * .86, 0, 0, TAU); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** v8：新敌的延迟落点（藤壶爆孢、刺尾鳐伏沙、乌贼墨囊）预警圈。 */
+function drawV8Strikes(t) {
+  if (!v8Strikes.length) return;
+  ctx.save();
+  for (const s of v8Strikes) {
+    if (s.cancel || s.done) continue;
+    const k = clamp(s.t / Math.max(.01, s.delay || 1), 0, 1), rem = 1 - k;
+    const stR = s.radius || 60;
+    const isInk = s.kind === 'ink';
+    const col = isInk ? [176, 132, 238] : s.dmg > 0 ? [255, 150, 112] : [146, 226, 255];
+    ctx.save(); ctx.translate(s.x, s.y);
+    const gr = ctx.createRadialGradient(0, 0, stR * .15, 0, 0, stR);
+    gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${.05 + k * .12})`); gr.addColorStop(.8, `rgba(${col[0]},${col[1]},${col[2]},${.14 + k * .10})`); gr.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, stR, 0, TAU); ctx.fill();
+    ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${.55 + k * .35})`; ctx.lineWidth = 2.3; ctx.setLineDash([9, 8]); ctx.lineDashOffset = -t * 36;
+    ctx.beginPath(); ctx.arc(0, 0, stR * (.94 + .04 * k), 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    // 收缩倒计时环
+    ctx.strokeStyle = `rgba(255,248,224,${.7 + .2 * Math.sin(t * 18)})`; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.arc(0, 0, stR * (.2 + .72 * rem), -Math.PI / 2, -Math.PI / 2 + TAU * (1 - k)); ctx.stroke();
+    ctx.fillStyle = `rgba(255,248,236,${.75})`; ctx.font = '700 11px "Microsoft YaHei UI","Microsoft YaHei",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(isInk ? '墨囊' : s.dmg > 0 ? (s.kind === 'ray' ? '伏沙' : '爆裂') : '落点', 0, 0);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
 function drawEnemyBody(e, t) {
   const flash = e.hitFlash > 0;
+  if (e.type === 'v7shark') { if (!drawSharkArt(e, t, false)) drawSharkArt(e, t, true); return; }
   if (e.type === 'horner' || e.type === 'vice') { drawHeraldEnemy(e, t); return; }
   if (e.elite) {
     ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(t * .6);
@@ -6602,6 +8518,7 @@ function drawEnemyBody(e, t) {
     ctx.beginPath(); ctx.arc(0, 0, e.r + (e.type === 'oyster' ? 20 : e.type === 'shrimp' ? 25 : e.type === 'angler' ? 23 : e.type === 'jelly' ? 34 : 8), 0, TAU); ctx.stroke();
     ctx.setLineDash([]); ctx.restore();
   }
+  if (V8_NEW_TYPES.includes(e.type)) { drawV8EnemyArt(e, t); return; }
   if (e.type === 'oyster' && oart.ready && drawOysterArt(e, t)) return;
   if (e.type === 'shrimp' && sart.ready && drawShrimpArt(e, t)) return;
   if (e.type === 'angler' && aart.ready && drawAnglerArt(e, t)) return;
@@ -7238,6 +9155,39 @@ function drawDiveDen(e, t) {
   const sleeping = !e.aggro;
   const opening = e.aggro ? (e.spawnT > 0 ? clamp(1 - e.spawnT / 1.45, 0, 1) : 1) : 0;
   const pulse = .5 + .5 * Math.sin(t * 2.2 + (e.id || 0) * .9);
+  if (v8Art.den) {
+    const img = v8Art.den, W = Math.max(116, r * 3.5) * (1 + .025 * pulse), H = W * img.naturalHeight / Math.max(1, img.naturalWidth);
+    ctx.save(); ctx.translate(e.x, e.y + 3);
+    ctx.fillStyle = 'rgba(0,4,10,.4)'; ctx.beginPath(); ctx.ellipse(0, H * .23, W * .42, H * .18, 0, 0, TAU); ctx.fill();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = sleeping ? .14 : .26 + .1 * pulse;
+    const gr = ctx.createRadialGradient(0, 0, W * .08, 0, 0, W * .6); gr.addColorStop(0, sleeping ? 'rgba(126,226,244,.35)' : 'rgba(255,193,124,.42)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.ellipse(0, 0, W * .62, H * .62, 0, 0, TAU); ctx.fill(); ctx.restore();
+    ctx.imageSmoothingEnabled = false; ctx.globalAlpha = sleeping ? .86 : 1;
+    ctx.drawImage(img, -W / 2, -H / 2, W, H); ctx.globalAlpha = 1;
+    // 洞口中心跟着沉睡/惊醒呈现冷/暖光；潮膜仍在洞口上按 opening 淡出。
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(0, 2, 1, 0, 2, W * .19);
+    if (sleeping) { g.addColorStop(0, `rgba(122,224,246,${.18 + .12 * pulse})`); g.addColorStop(1, 'rgba(60,120,180,0)'); }
+    else { g.addColorStop(0, `rgba(255,214,150,${(.5 + .2 * pulse) * opening})`); g.addColorStop(.5, 'rgba(255,134,90,.2)'); g.addColorStop(1, 'rgba(255,92,60,0)'); }
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 3, W * .2, H * .22, 0, 0, TAU); ctx.fill(); ctx.restore();
+    const closed = 1 - opening;
+    if (closed > .02) { ctx.save(); ctx.globalAlpha = .55 * closed; ctx.fillStyle = '#2b6a7a'; ctx.beginPath(); ctx.ellipse(0, 3, W * .19, Math.max(2, H * .2 * closed), 0, 0, TAU); ctx.fill(); ctx.strokeStyle = `rgba(174,244,255,${.45 + .3 * pulse})`; ctx.lineWidth = 1.4; ctx.stroke(); ctx.restore(); }
+    if (e.aggro && (e.alertT || 0) > 0) {
+      const q = clamp((e.alertT || 0) / .6, 0, 1); ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = `rgba(255,213,146,${q * .65})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 2, W * (.48 + (1 - q) * .16), H * (.42 + (1 - q) * .12), 0, 0, TAU); ctx.stroke(); ctx.restore();
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 11.5px "Microsoft YaHei UI","Microsoft YaHei",sans-serif';
+    ctx.fillStyle = sleeping ? 'rgba(178,234,244,.84)' : 'rgba(255,234,196,.98)';
+    ctx.fillText(sleeping ? '潮穴 · 沉睡' : '潮穴', 0, -H * .52 - 20);
+    if (e.aggro || e.hp < e.maxHp) {
+      const bw = 66, bh = 6, bx = -bw / 2, by = -H * .52 - 12;
+      ctx.fillStyle = 'rgba(3,12,22,.86)'; ctx.beginPath(); ctx.roundRect(bx - 1, by - 1, bw + 2, bh + 2, 3.5); ctx.fill();
+      const pct = clamp(e.hp / Math.max(1, e.maxHp), 0, 1), hg = ctx.createLinearGradient(bx, 0, bx + bw, 0); hg.addColorStop(0, '#ff8a66'); hg.addColorStop(1, '#ffd38a');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.roundRect(bx, by, Math.max(2, bw * pct), bh, 3); ctx.fill();
+    }
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.translate(e.x, e.y);
   // 礁盘与投影：一眼能认出这是「潮穴」，而不是一个漂浮的生成环。
@@ -7338,6 +9288,27 @@ function drawEnemy(e, t) {
     drawEnemyBody(e, t);
     ctx.restore();
     return;
+  }
+  // v7 水母蓄力电场、灯鮟鱇空扑硬直与破防破绽提示。
+  if (e.type === 'jelly' && (e.v7JellyCharge || 0) > 0) {
+    const k = clamp(1 - e.v7JellyCharge / (e.elite ? .68 : .95), 0, 1), R = e.elite ? 96 : 78;
+    ctx.save(); ctx.translate(e.x, e.y); ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(148,236,255,${.28 + k * .55})`; ctx.lineWidth = 2.4; ctx.setLineDash([7, 6]); ctx.lineDashOffset = -t * 38;
+    ctx.beginPath(); ctx.arc(0, 0, R * (.32 + .68 * k), 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = `rgba(255,227,188,${.34 + k * .4})`; ctx.lineWidth = 1.5;
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + t * .8; ctx.beginPath(); ctx.moveTo(Math.cos(a) * R * .3, Math.sin(a) * R * .3); ctx.lineTo(Math.cos(a + .16) * R * k, Math.sin(a + .16) * R * k); ctx.stroke(); }
+    ctx.restore();
+  }
+  if (e.type === 'angler' && (e.v7MissT || 0) > 0) {
+    ctx.save(); ctx.translate(e.x, e.y - e.r - 20);
+    ctx.fillStyle = 'rgba(255,204,152,.9)'; ctx.font = '700 12px "Microsoft YaHei UI",sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('空扑硬直 · 破绽', 0, 0);
+    for (let i = 0; i < 3; i++) { const a = t * 3 + i * TAU / 3; ctx.fillStyle = '#ffe0a0'; ctx.beginPath(); ctx.arc(Math.cos(a) * 15, -13 + Math.sin(a) * 3, 1.8, 0, TAU); ctx.fill(); }
+    ctx.restore();
+  }
+  if (e.v7Exposed && e.spawnT <= 0) {
+    ctx.save(); ctx.strokeStyle = `rgba(255,224,166,${.55 + .22 * Math.sin(t * 9 + e.id)})`; ctx.lineWidth = 2.3; ctx.setLineDash([5, 6]);
+    ctx.beginPath(); ctx.arc(e.x, e.y, e.r + 13, 0, TAU); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
   }
   // 蓄力预警
   if (e.type === 'angler' && e.mode === 'tele') {
@@ -7462,7 +9433,7 @@ function drawGunnerEnemyUi(e, t) {
   const w = e.isBoss ? 150 : Math.max(52, r * 2.15), bx = x - w/2, by = y - r - 28;
   ctx.fillStyle = 'rgba(2,12,22,.86)'; ctx.beginPath(); ctx.roundRect(bx-1,by-1,w+2,7,3); ctx.fill();
   ctx.fillStyle = ev.broken > 0 ? '#ffe08a' : '#76deef'; ctx.beginPath(); ctx.roundRect(bx,by,Math.max(1,w*clamp(ev.daze/ev.dazeMax,0,1)),5,2); ctx.fill();
-  if (ev.broken > 0) { ctx.fillStyle = '#ffe7a3'; ctx.font = '700 12px "Microsoft YaHei UI",sans-serif'; ctx.fillText((e.isBoss ? '巨螯失衡！乘胜输出 ' : '失衡 ') + ev.broken.toFixed(1) + 's', x, by - 5); }
+  if (ev.broken > 0) { ctx.fillStyle = '#ffe7a3'; ctx.font = '700 12px "Microsoft YaHei UI",sans-serif'; ctx.fillText((e.isBoss ? '首领破防！乘胜输出 ' : '失衡 ') + ev.broken.toFixed(1) + 's', x, by - 5); }
   else if (e.isBoss) { ctx.fillStyle = '#ffdca6'; ctx.font = '700 12px "Microsoft YaHei UI",sans-serif'; ctx.fillText('金色破绽 · 打空失衡', x, by - 5); }
   ctx.restore();
 }
@@ -7512,7 +9483,7 @@ function render() {
 }
 
 /* ───────────────────────────── DOM 界面 ───────────────────────────── */
-const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+const CN_NUM = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'];
 function formatTime(sec) {
   sec = Math.max(0, Math.round(sec));
   return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
@@ -7533,7 +9504,7 @@ function updateHud() {
   const ds = $('depthSub');
   if (ds) {
     const alive = enemies.filter(e => !e.dead).length;
-    ds.textContent = boss ? `讨伐渊底巨螯 · 潮压 ${Math.ceil(clamp(boss.hp / boss.maxHp, 0, 1) * 100)}%` : state.clearing ? '潮光汇聚 · 遗迹正在平息' : `${state.battleKind === 'elite' ? '精锐沉影' : '遗迹守卫'} ${alive} · 潮光为引`;
+    ds.textContent = boss ? `讨伐${(boss.type === 'v7shark' || boss.v7Shark || boss.v5Role === '刃鲨') ? '刃鲨' : '渊底巨螯'} · 潮压 ${Math.ceil(clamp(boss.hp / boss.maxHp, 0, 1) * 100)}%` : state.clearing ? '潮光汇聚 · 遗迹正在平息' : `${state.battleKind === 'elite' ? '精锐沉影' : '遗迹守卫'} ${alive} · 潮光为引`;
   }
   const kt = $('killText'); if (kt) kt.textContent = '击败 ' + state.kills;
   const heat = battleHeat(state.battles);
@@ -7543,7 +9514,9 @@ function updateHud() {
   bossHud.classList.toggle('hidden', !showBoss);
   if (showBoss) {
     const bf = $('bossFill'); if (bf) bf.style.width = clamp(boss.hp / boss.maxHp * 100, 0, 100).toFixed(1) + '%';
-    const bp = $('bossPhase'); if (bp) bp.textContent = boss.phaseTwo ? '第二阶段 · 潮压失控' : '潮压 · 一阶段';
+    const shark = boss.type === 'v7shark' || boss.v7Shark || boss.v5Role === '刃鲨';
+    const bn = $('bossName'); if (bn) bn.textContent = shark ? '刃鲨 · 溟刃' : '渊底巨螯 · 遗迹守卫';
+    const bp = $('bossPhase'); if (bp) bp.textContent = shark ? (boss.v7Enraged ? '狂暴 · 潮血沸腾' : (boss.v7EnrageAnim > 0 ? '狂暴蜕变' : '溟流 · 一阶段')) : (boss.phaseTwo ? '第二阶段 · 潮压失控' : '潮压 · 一阶段');
   }
   paintStatus('classicStatus', false);
   refreshDiveDashTouch();
@@ -7551,8 +9524,9 @@ function updateHud() {
 
 function refreshTouchUI() {
   const ar = $('btnAttack'), sw = $('btnSwitch');
-  if (ar) ar.innerHTML = state.mode === 'dive' || player.weapon === 1 ? '珠光铳<small>按住连射</small>' : '珊瑚刃<small>按住挥砍</small>';
-  if (sw) sw.innerHTML = '换武<small>' + (player.weapon === 0 ? '→ 珠光铳' : '→ 珊瑚刃') + '</small>';
+  const blade = state.mode === 'dive' ? state.runWeapon === 'blade' : player.weapon === 0;
+  if (ar) ar.innerHTML = blade ? '珊瑚刃<small>按住挥砍 · 第3刀重击</small>' : '珠光铳<small>按住连射</small>';
+  if (sw) sw.innerHTML = state.mode === 'dive' ? `固定武器<small>${blade ? '珊瑚刃 · 近战' : '珠光铳 · 远程'}</small>` : '换武<small>' + (player.weapon === 0 ? '→ 珠光铳' : '→ 珊瑚刃') + '</small>';
   refreshDiveDashTouch();
 }
 function refreshDiveDashTouch() {
@@ -7633,7 +9607,7 @@ function renderMenuMain() {
   const b = state.best;
   const save = loadSave(), diveSave = loadDiveSave();
   const bestLine = b
-    ? `最深抵达 <b>第${CN_NUM[b.depth] || b.depth}层</b>${b.victory ? ' · 已讨伐渊底巨螯' : ''}　最佳战绩 <b>击败 ${b.kills} 名守卫</b>`
+    ? `最深抵达 <b>第${CN_NUM[b.depth] || b.depth}层</b>${b.victory ? ' · 已通关潮心王座' : ''}　最佳战绩 <b>击败 ${b.kills} 名守卫</b>`
     : save ? '这次潜入还在继续 · 灯塔会一直替你留着位置' : '还没有留下足迹 · 第一局，由你来点亮潮汐';
   let diveActions, classicActions;
   if (diveSave) {
@@ -7644,7 +9618,10 @@ function renderMenuMain() {
     </div>
     <div class="save-line dive-save-line"><span class="save-dot"></span><b>潜游存档</b><span>第${CN_NUM[diveSave.depth]}层 · ${place} · ${savedMoment(diveSave.savedAt)}</span></div>`;
   } else {
-    diveActions = `<div class="menu-actions dive-actions"><button class="start-btn dive-start-btn" id="btnStartDive" type="button">潜入静海 <i>›</i></button></div>`;
+    diveActions = `<div class="menu-actions dive-actions v7-weapon-pick"><div class="v7-weapon-title">选择初始武器 · 一局只带一把</div><div class="v7-weapon-options">
+      <button class="start-btn dive-start-btn v7-weapon-btn" id="btnStartDive" data-dive-weapon="gun" type="button"><b>珠光铳</b><small>远程 · 弹丸</small><span>按住连射，吃满弹丸、追发与哨灯牌；100% 原有流派。</span></button>
+      <button class="start-btn dive-start-btn v7-weapon-btn blade" id="btnStartBlade" data-dive-weapon="blade" type="button"><b>珊瑚刃</b><small>近战 · 重击</small><span>近身挥砍、每第3刀重击；32 张近战专属潮印。</span></button>
+    </div></div>`;
   }
   if (save) {
     const place = save.scene === 'combat' ? '作战起点' : save.scene === 'reward' ? '潮印待择' : save.map.pending ? '奇遇停泊' : '航图探索';
@@ -7660,15 +9637,16 @@ function renderMenuMain() {
   }
   const curDiff = clamp(state.menuDifficulty || 1, 1, 10), curRoute = V5_ROUTES[state.tideRoute] ? state.tideRoute : 'calm';
   const curRec = state.tideRecords && state.tideRecords[curDiff];
-  const recText = curRec ? `本档最高：${curRec.victory ? '已讨伐巨螯' : `抵达第${curRec.depth}层`} · 击败 ${curRec.kills}` : '本档尚无战绩';
+  const recText = curRec ? `本档最高：${curRec.victory ? '已通关潮心王座' : `抵达第${curRec.depth}层`} · 击败 ${curRec.kills}` : '本档尚无战绩';
   const savedBeans = diveSave ? Number(diveSave.runBeans || 0) : 0;
-  const vb = (id, label, hint, on) => `<button type="button" data-${id.replace(/[^a-z]/g,'')}="${id}" title="${hint}" style="padding:5px 9px;border-radius:10px;border:1px solid ${on ? '#ffd687' : 'rgba(133,164,175,.3)'};background:${on ? 'rgba(255,199,115,.17)' : 'transparent'};color:inherit;font:inherit;cursor:pointer;opacity:${on ? 1 : .68};white-space:nowrap">${label}</button>`;
-  const diffBtns = V5_DIFFICULTY.slice(1).map((x,i) => `<button type="button" data-difficulty="${i+1}" title="${x.name}：敌血×${x.hp} 敌伤×${x.dmg}" style="padding:5px 9px;border-radius:10px;border:1px solid ${i+1 === curDiff ? '#ffd687' : 'rgba(133,164,175,.3)'};background:${i+1 === curDiff ? 'rgba(255,199,115,.17)' : 'transparent'};color:inherit;font:inherit;cursor:pointer;opacity:${i+1 === curDiff ? 1 : .68};white-space:nowrap">${i+1}·${x.name}</button>`).join('');
-  const routeBtns = Object.entries(V5_ROUTES).map(([id,x]) => `<button type="button" data-route="${id}" title="${x.desc}" style="padding:5px 12px;border-radius:11px;border:1px solid ${id === curRoute ? x.color : 'rgba(133,164,175,.3)'};background:${id === curRoute ? 'rgba(255,255,255,.08)' : 'transparent'};color:${id === curRoute ? x.color : '#a6c4ce'};font:inherit;cursor:pointer">${x.glyph} ${x.name}</button>`).join('');
-  const rankPanel = `<div class="tide-v5-panel" style="display:flex;flex-direction:column;align-items:center;gap:7px;margin:6px auto 3px;padding:8px 12px;max-width:900px;border:1px solid rgba(255,211,138,.28);border-radius:14px;background:rgba(5,22,36,.74);color:#ffecbe;font:12px 'Microsoft YaHei UI',sans-serif">
-    <div style="display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap"><b style="color:#9ff1ed;letter-spacing:.04em">局外潮阶 ${curDiff}/10 · ${v5Difficulty().name}</b>${diffBtns}</div>
-    <div style="opacity:.86;text-align:center">敌血 ×${v5Difficulty().hp} · 敌伤 ×${v5Difficulty().dmg} · 词条随潮阶增多（寂渊：普通 3 / 精锐 5–6 / 首领 5）<br><span style="color:#ffd687">${recText}</span>　<span style="opacity:.78">只加敌压，不改节点、领牌次数与掉落。</span></div>
-    <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap"><b style="color:#9ff1ed">本次潮路</b>${routeBtns}<span style="opacity:.76">${V5_ROUTES[curRoute].desc}</span></div>
+  const diffBtns = V5_DIFFICULTY.slice(1).map((x,i) => `<button type="button" data-difficulty="${i+1}" class="${i+1 === curDiff ? 'on' : ''}" title="${x.name}：敌血×${x.hp} 敌伤×${x.dmg}" aria-pressed="${i+1 === curDiff}">${i+1}·${x.name}</button>`).join('');
+  const routeBtns = Object.entries(V5_ROUTES).map(([id,x]) => `<button type="button" data-route="${id}" class="${id === curRoute ? 'on' : ''}" title="${x.desc}" style="--rc:${x.color}" aria-pressed="${id === curRoute}">${x.glyph} ${x.name}</button>`).join('');
+  const rankPanel = `<div class="tide-v5-panel menu-rank">
+    <div class="rank-head"><span class="rank-kicker">局外潮阶</span><b>${curDiff}/10 · ${v5Difficulty().name}</b><span class="rank-record">${recText}</span></div>
+    <div class="rank-diffs" role="group" aria-label="局外潮阶">${diffBtns}</div>
+    <div class="rank-meta">敌血 ×${v5Difficulty().hp} · 敌伤 ×${v5Difficulty().dmg} · 词条随潮阶增多（寂渊：普通 3 / 精锐 5–6 / 首领 5）<br><span>${recText}</span>　高难度（8–10阶）改以固定的玩家负面规则施压，不再只堆敌人数值。</div>
+    <div class="rank-routes"><b>本次潮路</b>${routeBtns}</div>
+    <div class="rank-route-desc">${V5_ROUTES[curRoute].desc}</div>
   </div>`;
   const portraitSrc = ART && ART.portrait ? ART.portrait : '';
   const portrait = portraitSrc ? `<aside class="menu-portrait-wrap" aria-label="小鲸灵 · 像素立绘">
@@ -7684,30 +9662,45 @@ function renderMenuMain() {
     <div class="menu-layout${portraitSrc ? ' has-portrait' : ''}">
       ${portrait}
       <div class="menu-content">
-        ${whaleEmblemSVG()}
-        <div class="menu-eyebrow">A DEEP-SEA TACTICAL ROGUELIKE</div>
-        <h1 class="menu-title">潮汐遗迹</h1>
-        <div class="menu-sub">T I D E　R U I N S</div>
+        <div class="menu-head">
+          <div class="menu-head-mark">${whaleEmblemSVG()}</div>
+          <div class="menu-head-copy">
+            <div class="menu-eyebrow">A DEEP-SEA TACTICAL ROGUELIKE</div>
+            <h1 class="menu-title">潮汐遗迹</h1>
+            <div class="menu-sub">T I D E　R U I N S</div>
+          </div>
+        </div>
         <div class="menu-rule"><span>✦ 潜潮 ✦</span></div>
-<p class="menu-desc">潮声退去，沉没的遗迹在生物光里醒来。<br><b>白鲸 · 逐潮铳士 · 85 张潮印，把每一枪打成自己的流派。</b><br>绕到金色破绽后齐射、打空失衡让强敌踉跄；潮群营地、号手与暗潮旗手、潮穴唤潮；十八种敌怪词条、三套卡框、四章十二层、潮贝商船与潮辉技能树。十档潮阶与三条潮路由你选：越深越险，但领牌、泉水与涡流从不缩水。</p>
-<div class="menu-tags"><span class="tag">白鲸 · 逐潮铳士 · 85 张潮印</span><span class="tag">18 敌怪词条 · 号手与旗手</span><span class="tag">四章十二层 · 潮贝与潮辉</span></div>
-        <div class="menu-wallet" role="status" aria-label="货币">
-          <span class="wallet-chip glow" title="潮辉：潜海结算获得，用于局外技能树">潮辉 <b>${ceilCurrency(state.metaGlow)}</b></span>
-          ${diveSave ? `<span class="wallet-chip beans" title="本局潮贝：正在进行的潜游中可用，结算后清空">本局潮贝 <b>${ceilCurrency(savedBeans)}</b></span>` : `<span class="wallet-chip beans dim" title="潮贝：潜入后通过击败、化解与商船获得，结算后清空">潮贝 <b>潜入中获取</b></span>`}
+        <p class="menu-desc">潮声退去，沉没的遗迹在生物光里醒来。<br><b>白鲸 · 逐潮铳士 · 127 张潮印，每一局只拿一次、靠独立淬炼炉无限升层。</b><br>选珠光铳连射，或珊瑚刃重击；五章二十层，每四层固定首领：4/12/20巨螯、8/16刃鲨；清场后只推来随机两处潮域；商店双掌柜常驻，其他节点偶遇黑市；六种深海凶物逐层登场，号手加攻、旗手加速。</p>
+        <div class="menu-tags"><span class="tag">白鲸 · 127 张潮印</span><span class="tag">珠光铳 / 珊瑚刃 · 二选一</span><span class="tag">五章二十层 · 双掌柜与黑市</span></div>
+        <div class="menu-dashboard">
+          <section class="menu-launch" aria-label="启航准备">
+            <div class="menu-side-head"><span class="menu-side-icon">⚓</span><div><small>LAUNCH</small><b>启航准备</b></div><em>一局只带一把潮器</em></div>
+            <div class="dive-entry">${diveActions}</div>
+            <div class="classic-entry"><span class="classic-label">经典航路</span>${classicActions}</div>
+          </section>
+          <section class="menu-profile" aria-label="潜航档案">
+            <div class="menu-side-head"><span class="menu-side-icon">✧</span><div><small>ARCHIVE</small><b>潜航档案</b></div><em>本机保存</em></div>
+            <div class="menu-wallet" role="status" aria-label="货币">
+              <span class="wallet-chip glow" title="潮辉：潜海结算获得，用于局外技能树">潮辉 <b>${ceilCurrency(state.metaGlow)}</b></span>
+              ${diveSave ? `<span class="wallet-chip beans" title="本局潮贝：正在进行的潜游中可用，结算后清空">本局潮贝 <b>${ceilCurrency(savedBeans)}</b></span>` : `<span class="wallet-chip beans dim" title="潮贝：潜入后通过击败、化解与商船获得，结算后清空">潮贝 <b>潜入中获取</b></span>`}
+            </div>
+            ${rankPanel}
+            <div class="v6-tabs menu-tabs" aria-label="局外功能">
+              <button data-menu-ui="skills" type="button">潮辉技能树</button>
+              <button data-codex-open="1" type="button">局外图鉴</button>
+              <button data-history-open="1" type="button">潜海战绩</button>
+              <button data-menu-ui="settings" type="button">键位与操控</button>
+            </div>
+          </section>
         </div>
-        ${rankPanel}
-        <div class="v6-tabs" aria-label="局外功能">
-          <button data-menu-ui="skills" type="button">潮辉技能树</button>
-          <button data-codex-open="1" type="button">局外图鉴</button>
-          <button data-history-open="1" type="button">潜海战绩</button>
-          <button data-menu-ui="settings" type="button">键位与操控</button>
-        </div>
-        <div class="dive-entry">${diveActions}</div>
-        <div class="classic-entry"><span class="classic-label">经典航路</span>${classicActions}</div>
-        <div class="menu-controls">
-          <div class="ctrl-card"><span class="ctrl-icon">≈</span><div><h4>潜游 · 键盘 / 鼠标</h4><p><kbd>${keyDisplay(v6Bindings.moveUp)}</kbd><kbd>${keyDisplay(v6Bindings.moveLeft)}</kbd><kbd>${keyDisplay(v6Bindings.moveDown)}</kbd><kbd>${keyDisplay(v6Bindings.moveRight)}</kbd> 游动，鼠标瞄准、<kbd>${keyDisplay(v6Bindings.attack)}</kbd> 按住珠光铳连射；<kbd>${keyDisplay(v6Bindings.dash)}</kbd> 闪避，<kbd>${keyDisplay(v6Bindings.sonar)}</kbd> 声呐，<kbd>${keyDisplay(v6Bindings.song)}</kbd> 白鲸之歌，<kbd>${keyDisplay(v6Bindings.spout)}</kbd> 喷潮，<kbd>${keyDisplay(v6Bindings.pause)}</kbd> 暂歇。闪避后 0.8 秒内首次开火有回身强化。键位可在「键位与操控」里重绑。<br>经典潮图：点相邻格或方向键走格；<kbd>F</kbd> 声呐，数字键选奇遇，<kbd>Q</kbd> 换武，<kbd>Space</kbd> 闪避。</p></div></div>
-          <div class="ctrl-card"><span class="ctrl-icon">◉</span><div><h4>手机 · 触屏</h4><p>左摇杆游动，右侧按住连射、闪避——就在海床上打，不切场。擦肩不会惊醒巡卫；声呐回波或先手命中会惊动整群，打退一波还有下一波。潮印光球会自己追来。「潮汐声呐」在键群上方，靠近遗珍、泉眼与涡流即可交互。<br>经典潮图：轻点相邻节点或选项；点右上声呐再点墨雾格远探。建议横屏。</p></div></div>
-        </div>
+        <details class="menu-controls">
+          <summary><span class="ctrl-summary-icon">?</span><b>操控说明</b><small>潜游键鼠 · 触屏 · 经典航路</small><i></i></summary>
+          <div class="ctrl-grid">
+            <div class="ctrl-card"><span class="ctrl-icon">≈</span><div><h4>潜游 · 键盘 / 鼠标</h4><p><kbd>${keyDisplay(v6Bindings.moveUp)}</kbd><kbd>${keyDisplay(v6Bindings.moveLeft)}</kbd><kbd>${keyDisplay(v6Bindings.moveDown)}</kbd><kbd>${keyDisplay(v6Bindings.moveRight)}</kbd> 游动，鼠标瞄准、<kbd>${keyDisplay(v6Bindings.attack)}</kbd> 按住攻击（珠光铳连射 / 珊瑚刃挥砍）；<kbd>${keyDisplay(v6Bindings.dash)}</kbd> 闪避，<kbd>${keyDisplay(v6Bindings.sonar)}</kbd> 声呐，<kbd>${keyDisplay(v6Bindings.song)}</kbd> 白鲸之歌，<kbd>${keyDisplay(v6Bindings.spout)}</kbd> 喷潮，<kbd>${keyDisplay(v6Bindings.pause)}</kbd> 暂歇。闪避后 0.8 秒内首次开火有回身强化。键位可在「键位与操控」里重绑。<br>经典潮图：点相邻格或方向键走格；<kbd>F</kbd> 声呐，数字键选奇遇，<kbd>Q</kbd> 换武，<kbd>Space</kbd> 闪避。</p></div></div>
+            <div class="ctrl-card"><span class="ctrl-icon">◉</span><div><h4>手机 · 触屏</h4><p>左摇杆游动，右侧按住攻击、闪避——就在海床上打，不切场。擦肩不会惊醒巡卫；声呐回波或先手命中会惊动整群，打退一波还有下一波。潮印光球会自己追来。「潮汐声呐」在键群上方，靠近遗珍、泉眼与涡流即可交互。<br>经典潮图：轻点相邻节点或选项；点右上声呐再点墨雾格远探。建议横屏。</p></div></div>
+          </div>
+        </details>
         <div class="menu-foot">离线可玩 · 无需安装 · 玩法纯属原创 · 自动存档、最佳战绩与音效仅保存在本机</div>
       </div>
     </div>
@@ -7737,21 +9730,31 @@ function renderCodexPanel() {
   const tabs = [['enemy','敌怪'],['boss','Boss'],['card','卡牌'],['affix','词条'],['weapon','武器'],['race','白鲸与规则'],['guide','攻略']];
   let body = '';
   if (tab === 'enemy' || tab === 'boss') {
-    const list = V6_ENEMY_CODEX.filter(e => tab === 'boss' ? e.id === 'crab' : true);
+    const bossIds = ['crab', 'v7shark'];
+    const list = V6_ENEMY_CODEX.filter(e => tab === 'boss' ? bossIds.includes(e.id) : !bossIds.includes(e.id));
     body = list.map(e => `<div class="v6-row"><b>${e.name}</b> <small>${e.role}</small><br>${e.desc}<br><small>应对：${e.counter}</small></div>`).join('');
-    if (tab === 'boss') body += `<div class="v6-row"><b>首领词条：</b>${Object.entries(V6_AFFIX_DEFS).filter(([,v])=>v.kind==='王冠').map(([k,v])=>`${k}（${v.desc}）`).join('；')}</div><div class="v6-row"><small>重力场与珠弹偏移只在巨螯护盾存在时生效；护盾消失即停场。</small></div>`;
+    if (tab === 'boss') body += `<div class="v6-row"><b>首领层：</b>第4、12、20层为渊底巨螯；第8、16层为溟刃·刃鲨；首领层固定不放商店、事件、淬炼或黑市绕路。</div><div class="v6-row"><b>首领词条：</b>${Object.entries(V6_AFFIX_DEFS).filter(([,v])=>v.kind==='王冠').map(([k,v])=>`${k}（${v.desc}）`).join('；')}</div><div class="v6-row"><small>重力场与珠弹偏移只在巨螯护盾存在时生效；护盾消失即停场。刃鲨半血后进入红纹狂暴，尾扇刃、连续冲刺与溟流漩涡都会加快。</small></div>`;
   } else if (tab === 'card') {
     const tier = state.codexTier ?? -1;
     const cards = GUNNER_CARDS.filter(c => tier < 0 || c.tier === tier);
-    body = `<div class="v6-tabs"><button data-codex-tier="-1" class="${tier<0?'on':''}">全部 85</button><button data-codex-tier="0" class="${tier===0?'on':''}">白 30</button><button data-codex-tier="1" class="${tier===1?'on':''}">蓝 30</button><button data-codex-tier="2" class="${tier===2?'on':''}">金 25</button></div>` + cards.map(c => `<div class="v6-row"><b>${c.name}</b> <small>${GUNNER_SUIT_LABEL[c.tier]} · ${c.glyph} · 层数无上限${c.dir ? ' · '+c.dir : ''}${state.codexSeen[c.id] ? ' · 已见' : ''}</small><br>${c.desc}<br><small>已持有 ${gunN(c.id)} 层${c.forms ? ' · 形态：'+c.forms.join('、') : ''}</small></div>`).join('');
+    const nTier = t => GUNNER_CARDS.filter(c => c.tier === t).length;
+    body = `<div class="v6-tabs"><button data-codex-tier="-1" class="${tier<0?'on':''}">全部 ${GUNNER_CARDS.length}</button><button data-codex-tier="0" class="${tier===0?'on':''}">白 ${nTier(0)}</button><button data-codex-tier="1" class="${tier===1?'on':''}">蓝 ${nTier(1)}</button><button data-codex-tier="2" class="${tier===2?'on':''}">金 ${nTier(2)}</button></div>` + cards.map(c => `<div class="v6-row"><b>${c.name}</b> <small>${GUNNER_SUIT_LABEL[c.tier]} · ${c.glyph} · ${c.weapon==='gun'?'珠光铳专属':c.weapon==='blade'?'珊瑚刃专属':'双武器通用'}${c.dir ? ' · '+c.dir : ''}${state.codexSeen[c.id] ? ' · 已见' : ''}</small><br>${c.desc}<br><small>已持有 ${gunN(c.id)} 层 · 每局仅获取一次，独立潮铸炉可无限淬炼${c.forms ? ' · 形态：'+c.forms.join('、') : ''}</small></div>`).join('');
   } else if (tab === 'affix') {
     body = Object.entries(V6_AFFIX_DEFS).map(([k,v]) => `<div class="v6-row"><span class="badge-dot" style="--bc:${v.color}">${v.glyph}</span><b>${k}</b> <small>${v.kind}</small><br>${v.desc}<br><small>对策：${v.counter}</small></div>`).join('');
   } else if (tab === 'weapon') {
     body = V6_WEAPON_CODEX.map(w => `<div class="v6-row"><b>${w.name}</b> <small>${w.type}</small><br>${w.desc}<br><small>${w.stats}</small><br><small>形态：${w.forms.join('、')} · ${w.note}</small></div>`).join('') + `<div class="v6-row"><b>统一伤害口径</b>：武器伤害＝当前装备武器直接伤害；弹丸/近战/重击/持续是形态标签；技能伤害＝白鲸之声等主动技能；派生伤害＝回声/溅射/星火/反击/回马珠，不再触发命中类；持续/环境不暴击、不触发命中类。</div>`;
   } else if (tab === 'race') {
-    body = `<div class="v6-row"><b>小鲸灵 · 种族 ${V6_RACE.name} · 职业 ${V6_RACE.role}</b><br><b>被动 · ${V6_RACE.passive}</b>：${V6_RACE.passiveDesc}</div>` + V6_RACE.skills.map(s => `<div class="v6-row"><b>主动 · ${s.name}</b>（冷却 ${s.cd}s · 默认 ${s.defaultKey}）<br>${s.desc}</div>`).join('') + `<div class="v6-row"><b>潮汐评分/潮辉</b>：白印+6、蓝印+14、金印+35；击杀普通+1、精锐+4、巨螯+20；未出场但化解的营地波次同样计满。潮辉＝评分×[1+5%×(难度-1)]÷10×通关系数（通关1.00，未通关0.01），有小数的货币一律向上取整为整数。难度每档评分+5%，局内潮贝不受难度影响。</div>`;
+    body = `<div class="v6-row"><b>小鲸灵 · 种族 ${V6_RACE.name} · 职业 ${V6_RACE.role}</b><br><b>被动 · ${V6_RACE.passive}</b>：${V6_RACE.passiveDesc}</div>` + V6_RACE.skills.map(s => `<div class="v6-row"><b>主动 · ${s.name}</b>（冷却 ${s.cd}s · 默认 ${s.defaultKey}）<br>${s.desc}</div>`).join('') + `<div class="v6-row"><b>按键</b>：F＝进入商店/黑市，E＝潮汐声呐，Q＝白鲸之歌，R＝喷潮，Space＝闪避，X＝切换武器（逐潮一局一把，仅经典起效）。<br><b>潮汐评分/潮辉</b>：白印+6、蓝印+14、金印+35；击杀普通+1、精锐+4、首领+20；未出场但化解的营地波次同样计满。潮辉＝评分×[1+5%×(难度-1)]÷10×通关系数（通关1.00，未通关0.01），有小数的货币一律向上取整为整数。难度每档评分+5%，局内潮贝不受难度影响。</div>`;
   } else {
-    body = `<div class="v6-row"><b>章节</b>：四章十二层——微光浅海（1–3）、沉船暗流（4–6）、热泉裂谷（7–9）、潮心王座（10–12）。第3、6、9、12层是章末/终局巨螯；每3层结束可选下一条潮路。</div><div class="v6-row"><b>潮群营地</b>：首波是预置巡游队，后续波次从2–4个可见潮穴游出。号手与暗潮旗手是独立敌怪：潮号手用金色号螺、旗手用暗蓝旗杆蓄力扇射潮音弹；主号手倒下后旗手会接过号角补位，失衡/眩晕可打断吹号。号手/潮穴在首波前有潮膜保护；首波后无论斩首、拆巢或误杀，未出场波次全额化解潮贝与评分；击破潮穴还会额外爆出整数潮贝与生命珠（精锐营地更多）。想拿「满潮击溃」徽章：清掉每波普通潮群时留下号手/副旗手一命，让号手继续吹号唤出全部波次，最后再击倒号手；奖励与误杀化解完全相同，只多这枚徽章。</div><div class="v6-row"><b>自由游群</b>：每层另有 1–2 支独立巡游群（每群 2–3 只），没有号手与潮穴；它们绕着海床巡游，不会因为擦肩而醒，声呐照到或先手命中会整群追来。击败只给正常击杀分与潮贝，不影响据点清场或满潮徽章。</div><div class="v6-row"><b>潮印与商店</b>：逐潮铳士的全部潮印层数无上限，满层后仍会出现在三选一、金印奖励与商船货单，也可继续淬炼；图鉴里的旧层数只作历史记录，不再限制叠层。每个货栈均陈列至少一枚金印（白 14 / 蓝 30 / 金 30 潮贝，受折扣影响），沉船支路另多一枚黑市寄售金印（95 潮贝，受折扣影响）。<br><b>商船与淬炼</b>：每层一艘可选商船；靠近触发圈只亮出提示，按 Enter 或点按提示主动登船，关闭后原地不会自动重开。用局内潮贝购买白蓝金潮印、刷新货单（刷新后仍至少有一枚金印）、淬炼任意已持有潮印；潮贝共鸣每持有 100 潮贝使武器伤害 +4%×层，不再限定 800 潮贝，层数也无上限。潮贝、潮辉与所有价格只保留整数，小数一律向上进位；潮贝结算清空，货单存档防重进重抽。</div><div class="v6-row"><b>操作</b>：默认 WASD 移动、鼠标瞄准/左键连射、Space 闪避、F 声呐、Q 切武器、E 白鲸之歌、R 喷潮；全部可在设置中重绑，鼠标键重绑不会误触界面；主菜单与各子面板左上角均有返回灯塔按钮。手机可拖动布局。闪避按钮/面板显示真实冷却余量。</div>`;
+    body = `<div class="v6-row"><b>章节</b>：五章二十层——微光浅海（1–4）、沉船暗流（5–8）、热泉裂谷（9–12）、无光回廊（13–16）、潮心王座（17–20）。第4、12、20层是渊底巨螯，第8、16层是溟刃·刃鲨；首领层固定为纯首领战，没有商店、事件、淬炼或黑市绕路，每四层章末可选下一条潮路。</div>
+      <div class="v6-row"><b>层后潮域</b>：非首领层每次清场后，潮水只推来两张不同的潮域牌，从战斗、事件、淬炼、商店四类里随机抽取，不再固定三选一；下一层为首领时只给固定的首领战。当前潮贝、潮印、藏品与生命全部保留。</div>
+      <div class="v6-row"><b>六种新敌</b>：第5层起逐层解锁——礁甲龟（重甲爬行，缩壳减伤，架势打空才震碎礁壳）、墨囊乌贼（致盲，墨雾遮目并减速）、雷纹电鳗（蛇形远攻，直线雷纹预警后沿整条雷线电击）、噬星海星（再生棘刺，三秒未受击回血，蓄力后放射棘刺）、刺尾鳐（伏沙刺客，暗影圈追踪后破沙而出）、潮岩藤壶（固定炮台，预判落点圈延迟爆裂）。各层只从已解锁的种族与旧敌中按层数取池。</div>
+      <div class="v6-row"><b>潮群营地与巡游队</b>：战斗节点更密，每处营地约 4–7 只一波、最多 5 波；巡游护卫身边固定有潮号手与暗潮旗手。号手与暗潮旗手也是自由巡游队的固定成员（每层 1–2 支独立巡游群，每群 4–5 只，其余成员按层数池抽取）。潮号手用金色号螺扇射潮音弹，只要未被破防或击杀，周围 250 范围内的其他敌人攻击力 +20%；暗潮旗手用暗蓝旗杆扇射潮弹并贴身护卫，只要未被破防或击杀，周围 250 范围内的其他敌人移速 +20%。两种光环不叠加、不作用于自己；破防、眩晕或死亡会立即失效。主号手倒下后旗手会接过号角补位。号手/潮穴在首波前有潮膜保护，首波后误杀号手也会全额化解未出场波次；击破潮穴额外爆潮贝与生命珠。</div>
+      <div class="v6-row"><b>潮印与淬炼</b>：127 张潮印（白 43 / 蓝 45 / 金 39；通用 63、珠光铳专属 32、珊瑚刃专属 32，两把武器各可用 95 张）。每张潮印每局只能获得一次；升层改在独立的潮铸炉节点，已持有的潮印可无限淬炼，不占奖励。</div>
+      <div class="v6-row"><b>商店与黑市</b>：商店节点固定出现两位掌柜——珠贝掌柜卖未持有的白蓝金潮印，货单全随机、可能出金但不再保证有金印；藏宝掌柜另售 2 件局内藏品（藏品只在本局生效，带不出局）。其他节点不会出现这两种掌柜，但小概率随机出现「潮影黑市」商人：随机出售补给、祝福、改潮签等货物，也会出售带代价的黑潮契约（当前四种：薄血契、迟滞契、哑言契、短鳍契，受击或改潮等触发）。商店与黑市都不自动弹出，靠近后按 F 或点提示进入；按 F 进店，E 潮汐声呐，Q 白鲸之歌，R 喷潮，Space 闪避，X 切换武器。主动登船，关闭后原地不自动重开。刷新货单只出未持有的当前武器可用潮印，刷新后仍随机，不保留金印。</div>
+      <div class="v6-row"><b>事件与藏品</b>：「潮声里的低语」先做一个命名事件：打捞封闭遗珍匣（随机一件未持有藏品，无则 +40 潮贝）、让潮水改写一枚潮印（随机未持有金印或普通印）、汲取暖潮（回复 30% 最大生命并 +25 潮贝）三选一。局内共 12 件藏品，来自事件、潮底遗珍、沉船与观潮碑，HUD 左上显示本局藏品徽章。</div>
+      <div class="v6-row"><b>难度与负面规则</b>：1–5 档主要提升敌人数值；6 档起每档追加固定的玩家负面规则，不随机、不随层乱叠：6 档受疗 -15%，7 档闪避冷却 +18%，8 档最大生命 -12%，9 档白鲸之歌与喷潮冷却 +20%，10 档声呐初始与上限各 -1。高难度不再只无脑堆敌人数值；前期层也会压低基础倍率，避免前几层就数值爆炸。</div>
+      <div class="v6-row"><b>潮汐评分/潮辉</b>：白印 +6、蓝印 +14、金印 +35；击杀普通 +1、精锐 +4、首领 +20；未出场但化解的波次同样计满。潮辉 = 评分 × [1 + 5% × (难度 − 1)] ÷ 10 × 通关系数（通关 1.00，未通关 0.01），小数货币向上取整。</div>`;
   }
   overlay.innerHTML = `<section class="screen reward-screen">${v6BackFab()}<div class="end-kicker">局外图鉴 · 全量开放 · 随时查阅</div><h2 class="reward-title">潮汐图鉴与攻略</h2>
     <div class="v6-tabs" style="justify-content:center">${tabs.map(([k,n]) => `<button data-codex-tab="${k}" class="${tab===k?'on':''}" type="button">${n}</button>`).join('')}</div>
@@ -7784,35 +9787,61 @@ function v6ShopCardHtml(b) {
 }
 /** 所有潮汐商船都至少陈列一枚金印；可排除已有黑市金印避免同单重复。 */
 function v6ShopGoldCard(excludeIds = []) {
-  const all = GUNNER_CARDS.filter(c => c.tier === 2);
+  const all = GUNNER_CARDS.filter(c => c.tier === 2 && gunN(c.id) <= 0 && v7CardAllowed(c));
   const pool = all.filter(c => !excludeIds.includes(c.id));
   const arr = pool.length ? pool : all;
+  if (!arr.length) return null;
   return arr[Math.floor(Math.random() * arr.length)];
 }
 function v6EnsureShopGold(site) {
   if (!site || !Array.isArray(site.shopStock)) return false;
-  if (site.shopStock.some(it => GUNNER_BY_ID[it.id]?.tier === 2)) return false;
+  if (site.shopStock.some(it => GUNNER_BY_ID[it.id]?.tier === 2 && gunN(it.id) <= 0)) return false;
   const g = v6ShopGoldCard(site.shopStock.filter(it => it.black).map(it => it.id));
+  if (!g) return false;
   site.shopStock.push({ id: g.id, sold: false, black: false });
   return true;
 }
 function genShopStock(site, d) {
-  const base = rollBoons(3 + Math.min(2, gunN('caravan')));
-  const stock = base.map(c => ({ id:c.id, sold:false, black:false }));
-  const gold = v6ShopGoldCard();
-  stock.push({ id: gold.id, sold:false, black:false });
-  if ((d.route || state.tideRoute) === 'wreck') {
-    const blackGold = v6ShopGoldCard([gold.id]);
-    stock.push({ id: blackGold.id, sold:false, black:true });
-  }
+  // v8：货栈完全随机，白/蓝/金按权重抽取、不保证金印；同时备好本店藏品商的两件遗珍。
+  const stock = v8RollShopCards(4 + Math.min(2, gunN('caravan'))).map(c => ({ id:c.id, sold:false, black:false }));
   site.shopStock = stock; site.shopFreeUsed = false; site.shopVisits = (site.shopVisits || 0) + 1;
+  if (!Array.isArray(site.collectibleStock)) {
+    const pool = V7_COLLECTIBLES.filter(c => !v7HasCol(c.id));
+    site.collectibleStock = [];
+    for (let i = 0; i < 2 && pool.length; i++) { const j = Math.floor(Math.random() * pool.length); site.collectibleStock.push({ id: pool.splice(j, 1)[0].id, sold: false }); }
+  }
   return stock;
+}
+function v8RollShopCards(count) {
+  const pool = GUNNER_CARDS.filter(c => (gunN(c.id) || 0) <= 0 && v7CardAllowed(c));
+  const out = [];
+  while (out.length < count && pool.length) {
+    const weights = pool.map(c => c.tier === 2 ? 17 : c.tier === 1 ? 30 : 53);
+    let total = weights.reduce((a, b) => a + b, 0), r = Math.random() * total, idx = 0;
+    for (; idx < pool.length - 1; idx++) { r -= weights[idx]; if (r <= 0) break; }
+    out.push(pool.splice(idx, 1)[0]);
+  }
+  return out;
+}
+function buyCollectibleFromShop(index) {
+  const d = state.dive, site = d && d.sites.find(s => s.id === state.shopSiteId); if (!site) return false;
+  const it = (site.collectibleStock || [])[index]; if (!it || it.sold) return false;
+  const c = V7_COL_BY_ID[it.id]; if (!c) return false;
+  if (v7HasCol(c.id)) { it.sold = true; renderShop(); saveRunDiveFromShop(); return false; }
+  const price = ceilCurrency(55 * shopPriceMod());
+  if (!spendBeans(price)) { showToast(`潮贝不足 · 藏品需要 ${price}`); return false; }
+  it.sold = true; grantCollectible(c.id); Sound.pickup(); showToast(`购得藏品 · ${c.name}`); renderShop(); saveRunDiveFromShop(); return true;
 }
 function openShop(site) {
   const d = state.dive; if (!d || !site) return;
   if (!site.shopStock) genShopStock(site, d);
-  else v6EnsureShopGold(site);
+  else if (!Array.isArray(site.collectibleStock)) {
+    const pool = V7_COLLECTIBLES.filter(c => !v7HasCol(c.id));
+    site.collectibleStock = [];
+    for (let i = 0; i < 2 && pool.length; i++) { const j = Math.floor(Math.random() * pool.length); site.collectibleStock.push({ id: pool.splice(j, 1)[0].id, sold: false }); }
+  }
   state.shopSiteId = site.id; state.shop = { siteId:site.id }; state.scene = 'shop';
+  Sound.setMusicMode('shop');
   input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); refreshTouchUI();
   hideDiveUi(); renderShop(); saveRunDiveFromShop();
 }
@@ -7822,10 +9851,71 @@ function saveRunDiveFromShop() {
 }
 function closeShop() {
   state.scene = 'dive'; state.shop = null; state.shopSiteId = null;
+  Sound.setMusicMode('abyss');
   hideOverlayAndResume();
 }
 function hideOverlayAndResume() {
   overlay.innerHTML = ''; state.divePaused = false; state.paused = false; showDiveUi(); resumeDive(); updateDiveUi(); saveRun('dive');
+}
+function v8EnsureBlackStock(site) {
+  if (Array.isArray(site.blackStock)) return;
+  const pool = [...V8_BLACK_GOODS];
+  site.blackStock = [];
+  const count = Math.min(3, pool.length);
+  for (let i = 0; i < count; i++) { const j = Math.floor(Math.random() * pool.length); site.blackStock.push({ id: pool.splice(j, 1)[0].id, sold: false }); }
+}
+function openBlackMarket(site) {
+  if (!state.dive || !site) return false;
+  v8EnsureBlackStock(site); site.revealed = true; site.cleared = true;
+  state.blackSiteId = site.id; state.scene = 'blackmarket';
+  input.mouseDown = false; input.keyAttack = false; input.touchAttack = false; input.keys.clear(); refreshTouchUI();
+  hideDiveUi(); renderBlackMarketScreen(); saveRunDiveFromShop(); return true;
+}
+function closeBlackMarket() {
+  state.blackSiteId = null; state.scene = 'dive'; hideOverlayAndResume();
+}
+function renderBlackMarketScreen() {
+  const d = state.dive, site = d && d.sites.find(s => s.id === state.blackSiteId); if (!d || !site) { closeBlackMarket(); return; }
+  const cards = (site.blackStock || []).map((it, i) => {
+    const g = V8_BLACK_GOODS.find(x => x.id === it.id); if (!g) return '';
+    const price = ceilCurrency((g.price || 0) * shopPriceMod() * v8GoldMul());
+    return `<div class="shop-item v8-black-item"><div class="v8-black-card" style="--bc:${g.color}"><div class="v8-black-top"><span class="boon-icon">${g.glyph}</span><span class="boon-rarity">黑市货 · ${i + 1}</span></div><h3>${g.name}</h3><p class="boon-desc">${g.desc}</p><div class="boon-foot"><span class="boon-stack">随机暗摊 · 每次仅一份</span></div></div><button class="btn-mini shop-buy" data-blackmarket-buy="${i}" type="button" ${it.sold ? 'disabled' : ''}>${it.sold ? '已售出' : price > 0 ? price + ' 潮贝' : '承接契约 · 免费'}</button></div>`;
+  }).join('');
+  const img = v8Art.blackmarket, imgHtml = img ? `<img class="v8-keeper-big" src="${img.src}" alt="潮影黑市商人">` : '';
+  overlay.innerHTML = `<section class="screen reward-screen v8-blackmarket-screen">
+    <div class="v8-keeper-head">${imgHtml}<div><div class="end-kicker">暗摊随潮漂来 · 只在潮域之间偶尔出现</div><h2 class="reward-title">潮影黑市</h2></div></div>
+    <div class="shop-wallet" role="status">◈ 当前持有潮贝 <b>${ceilCurrency(state.runBeans)}</b> 枚 <small>· 暗摊价格随已背负的诅咒上浮</small></div>
+    <p class="reward-sub">鱼龙混杂的袖珍暗摊：可能是补给与祝福，也可能是带着代价的黑潮契。每件货物只此一份，契约一旦签下就带在本局身上。</p>
+    <div class="shop-grid v8-black-grid">${cards || '<p>暗摊已经空了。</p>'}</div>
+    <div class="shop-bar"><button class="btn-mini" id="blackMarketClose" type="button">离开暗摊 · 返回海床</button></div>
+  </section>`;
+}
+function buyBlackMarketGood(index) {
+  const d = state.dive, site = d && d.sites.find(s => s.id === state.blackSiteId); if (!site) return false;
+  const it = (site.blackStock || [])[index]; if (!it || it.sold) return false;
+  const g = V8_BLACK_GOODS.find(x => x.id === it.id); if (!g) return false;
+  const price = ceilCurrency((g.price || 0) * shopPriceMod() * v8GoldMul());
+  if (g.kind === 'reroll') {
+    const owned = GUNNER_CARDS.filter(c => (gunN(c.id) || 0) > 0 && v7CardAllowed(c));
+    const can = owned.some(c => GUNNER_CARDS.some(x => x.tier === c.tier && (gunN(x.id) || 0) <= 0 && v7CardAllowed(x) && x.id !== c.id));
+    if (!can) { showToast('没有可以替换的潮印'); return false; }
+  }
+  if (price > 0 && !spendBeans(price)) { showToast(`潮贝不足 · 需要 ${price}`); return false; }
+  if (g.kind === 'tonic') healPlayer(Math.round(player.maxHp * .30), true);
+  else if (g.kind === 'bless') {
+    const gs = GUNNER_CARDS.filter(c => c.tier === 2 && (gunN(c.id) || 0) <= 0 && v7CardAllowed(c));
+    if (gs.length) { const pick = gs[Math.floor(Math.random() * gs.length)]; grantGunnerCard(pick.id); recomputeGunner(); saveTideMeta(); showToast(`黑市祝福 · 获得金印「${pick.name}」`); }
+    else { addBeans(50, { noBonus: true }); showToast('金印已尽 · 化作 50 潮贝'); }
+  } else if (g.kind === 'reroll') {
+    const owned = GUNNER_CARDS.filter(c => (gunN(c.id) || 0) > 0 && v7CardAllowed(c));
+    const options = owned.flatMap(c => GUNNER_CARDS.filter(x => x.tier === c.tier && (gunN(x.id) || 0) <= 0 && v7CardAllowed(x) && x.id !== c.id).map(x => ({ from: c, to: x })));
+    if (options.length) { const p = options[Math.floor(Math.random() * options.length)]; const lv = gunN(p.from.id); delete player.upgrades[p.from.id]; if (Array.isArray(state.runCards)) state.runCards = state.runCards.filter(id => id !== p.from.id); grantGunnerCard(p.to.id, { allowStack: true }); for (let k = 1; k < lv; k++) forgeGunnerCard(p.to.id); recomputeGunner(); saveTideMeta(); showToast(`改潮签 · 「${p.from.name}」换成「${p.to.name}」`); }
+  } else if (g.kind === 'curse') {
+    const free = V8_CURSES.filter(c => !v8HasCurse(c.id));
+    if (free.length) { const pick = free[Math.floor(Math.random() * free.length)]; state.v8Curses = Array.isArray(state.v8Curses) ? state.v8Curses : []; state.v8Curses.push(pick.id); addBeans(32, { noBonus: true }); recomputeGunner(); showToast(`黑潮契 · 背负「${pick.name}」，换得 32 潮贝`); }
+    else { addBeans(32, { noBonus: true }); showToast('黑潮契 · 已无新的诅咒可背负，仍得 32 潮贝'); }
+  }
+  it.sold = true; Sound.pickup(); renderBlackMarketScreen(); saveRunDiveFromShop(); return true;
 }
 function renderShop() {
   const d = state.dive, site = d && d.sites.find(s => s.id === state.shopSiteId);
@@ -7834,22 +9924,28 @@ function renderShop() {
   const cards = items.map((it, i) => {
     const b = GUNNER_BY_ID[it.id]; if (!b) return '';
     const price = ceilCurrency((it.black ? 95 : (b.tier === 0 ? 14 : 30)) * shopPriceMod());
-    return `<div class="shop-item">${v6ShopCardHtml(b)}<button class="btn-mini shop-buy" data-shop-buy="${i}" type="button" ${it.sold ? 'disabled' : ''}>${it.sold ? '已售出' : `${it.black ? '黑市寄售 · ' : ''}${price} 潮贝`}</button></div>`;
+    const owned = gunN(b.id) > 0;
+    return `<div class="shop-item">${v6ShopCardHtml(b)}<button class="btn-mini shop-buy" data-shop-buy="${i}" type="button" ${it.sold || owned ? 'disabled' : ''}>${it.sold ? '已售出' : owned ? '本局已持有' : `${price} 潮贝`}</button></div>`;
   }).join('');
-  const forgeCards = Object.entries(player.upgrades).filter(([id,v]) => v > 0 && !!GUNNER_BY_ID[id]).map(([id,v]) => {
-    const b = GUNNER_BY_ID[id]; if (!b) return '';
-    return `<button class="btn-mini" data-shop-forge="${id}" type="button">${b.name} +1层（${forgePrice(b.tier, v)} 潮贝）</button>`;
+  const colCards = (site.collectibleStock || []).map((it, i) => {
+    const c = V7_COL_BY_ID[it.id]; if (!c) return '';
+    const owned = v7HasCol(c.id), price = ceilCurrency(55 * shopPriceMod());
+    return `<div class="v8-collectible-item${it.sold || owned ? ' sold' : ''}"><span class="v8-col-glyph" style="--cc:${c.color}">${c.glyph}</span><div class="v8-col-info"><b>${c.name}</b><small>${c.desc}</small></div><button class="btn-mini" data-shop-collectible="${i}" type="button" ${it.sold || owned ? 'disabled' : ''}>${it.sold || owned ? '已持有' : price + ' 潮贝'}</button></div>`;
   }).join('');
   const freeLeft = metaLevel('t_free') > 0 && !site.shopFreeUsed;
   const rp = freeLeft ? 0 : refreshPrice();
+  const merchantSrc = (v8Art.merchant && v8Art.merchant.src) || (MERCHANT_ART && MERCHANT_ART.uri) || '';
+  const collectorSrc = v8Art.collector ? v8Art.collector.src : '';
+  const keepers = `<div class="shop-keepers">${merchantSrc ? `<div class="keeper"><img class="pixelated" src="${merchantSrc}" alt="珠贝掌柜"><span>珠贝掌柜<small>潮印商人</small></span></div>` : ''}${collectorSrc ? `<div class="keeper collector"><img class="pixelated" src="${collectorSrc}" alt="藏宝章鱼掌柜"><span>藏宝掌柜<small>藏品商人</small></span></div>` : ''}</div>`;
   overlay.innerHTML = `<section class="screen reward-screen shop-screen">
     <div class="end-kicker">第${CN_NUM[state.depth]}层「${depthMetaAt(state.depth).name}」· 潮汐商船</div>
     <h2 class="reward-title">浅滩货栈</h2>
+    ${keepers}
     <div class="shop-wallet" role="status">◈ 当前持有潮贝 <b>${ceilCurrency(state.runBeans)}</b> 枚 <small>· 只在本局使用，结算后清空</small></div>
-    <p class="reward-sub">每个货栈都陈列至少一枚金印${d.route === 'wreck' ? '，沉船支路另多一枚黑市溢价金印' : ''}。潮印层数无上限，货单随存档保存，不能刷新页面重抽。</p>
+    <p class="reward-sub">本店常驻两位掌柜：珠贝掌柜卖潮印，藏宝掌柜卖藏品。货架白/蓝/金全随机，不保证金印；每张潮印本局只拿一次，升层请走独立的「淬炼」节点；货单随存档保存，不能刷新页面重抽。</p>
     <div class="shop-grid">${cards || '<p>潮印已被买尽。</p>'}</div>
+    <div class="v8-collector-stall"><div class="v8-stall-head"><span>◈ 藏品商的遗珍摊</span><small>每位掌柜只在本店常驻，藏品只在本局生效、带不出局</small></div><div class="v8-collectible-list">${colCards || '<p>遗珍匣已经空了。</p>'}</div></div>
     <div class="shop-bar"><button class="btn-mini" id="shopReroll" type="button">刷新货单 · ${rp ? rp + ' 潮贝' : '免费'}</button><button class="btn-mini" id="shopClose" type="button">离开商船 · 返回海床</button></div>
-    <div class="v6-panel"><b>潮印淬炼</b> · 给已持有的潮印升一层（层数无上限），价格随品阶与已升层数上涨；每次仍计入物品评分。<div class="shop-bar" style="justify-content:flex-start">${forgeCards || '<span>还没有可淬炼的潮印。</span>'}</div></div>
   </section>`;
 }
 
@@ -7875,7 +9971,7 @@ function renderReward() {
       return `<button class="boon-card frame-card ${tierName}" data-index="${i}" type="button" style="background-image:url('${cardFrameUrl(b.tier)}')" aria-label="${b.name}：${b.desc}">
         <div class="boon-top"><span class="boon-icon">${b.glyph}</span><span class="boon-rarity">${GUNNER_SUIT_LABEL[b.tier]}<span class="card-dir">${b.dir || '通用'}</span></span></div>
         <h3>${b.name}</h3><p class="boon-desc">${b.desc}</p>
-        <div class="boon-foot"><span class="boon-stack">已持有 ${owned} 层 · 无上限</span><span class="boon-key">按 ${i + 1} 选择</span></div>
+        <div class="boon-foot"><span class="boon-stack">${owned > 0 ? `本局已持有 ${owned} 层` : '本局尚未持有 · 仅获取一次'}</span><span class="boon-key">按 ${i + 1} 选择</span></div>
       </button>`;
     }
     return `<button class="boon-card ${RARITY_CLASS[b.rarity]}" data-index="${i}" type="button" aria-label="${b.name}：${b.desc}">
@@ -7914,7 +10010,7 @@ function renderEnd(victory) {
   const emblem = victory ? '✦' : '❖';
   const diff = state.mode === 'dive' ? clamp(state.tideDifficulty || 1, 1, 10) : null;
   const bestRec = gunnerMode && diff ? state.tideRecords[diff] : null;
-  const bestText = bestRec ? `${bestRec.victory ? '已讨伐巨螯' : `抵达第${bestRec.depth}层`} · 击败 ${bestRec.kills}` : '尚无，下一次由你写下';
+  const bestText = bestRec ? `${bestRec.victory ? '已通关潮心王座' : `抵达第${bestRec.depth}层`} · 击败 ${bestRec.kills}` : '尚无，下一次由你写下';
   const last = gunnerMode ? (state.history || [])[0] : null;
   const glow = last ? Number(last.glow || 0) : Number(state.lastGlow || 0);
   const st = state.runStats || {};
@@ -7935,7 +10031,7 @@ function renderEnd(victory) {
     <h2 class="end-title ${victory ? 'victory' : 'defeat'}">${title}</h2>
     <p class="end-line">${line}</p>
     <div class="stats-grid">
-      <div class="stat-box"><span>抵达深度</span><b>${state.depth} / ${gunnerMode ? 12 : 8}</b></div>
+      <div class="stat-box"><span>抵达深度</span><b>${state.depth} / ${gunnerMode ? 20 : 8}</b></div>
       <div class="stat-box"><span>击败守卫</span><b>${state.kills}</b></div>
       <div class="stat-box"><span>潜行用时</span><b>${formatTime(state.runTime)}</b></div>
       <div class="stat-box"><span>潮印收集</span><b>${boonCount} 枚</b></div>
@@ -7964,6 +10060,7 @@ function togglePause(force) {
 function goMenu() {
   gunnerMode = false; state.tideDifficulty = state.menuDifficulty || state.tideDifficulty || 1;
   state.scene = 'menu'; state.paused = false; state.clearing = false; state.flash = 0; state.shake = 0; state.hitStop = 0; state.confirmNew = false; state.confirmDive = false;
+  Sound.setMusicMode('abyss');
   state.mode = 'chart'; state.dive = null; state.divePaused = false;
   state.map = null; state.battleKind = 'battle'; state.rewardContext = null; state.sonarMode = false;
   state.rewardChoices = []; state.rng = null;
@@ -8009,7 +10106,14 @@ function bindOverlayClicks() {
     if (target.dataset.historyBack !== undefined) { state.historyDetail = null; renderMenu(); return; }
     if (target.dataset.difficulty !== undefined) { setTideDifficulty(Number(target.dataset.difficulty)); return; }
     if (target.dataset.route !== undefined) { setTideRoute(target.dataset.route); return; }
-    if (target.dataset.chapterRoute !== undefined) { chooseChapterRoute(target.dataset.chapterRoute); return; }
+    if (target.dataset.chapterRoute !== undefined) { chooseChapterRoute(target.dataset.chapterRoute, true); return; }
+    if (target.dataset.nextNode) { chooseNextFloorNode(target.dataset.nextNode); return; }
+    if (target.dataset.eventChoice !== undefined) { chooseEventOption(Number(target.dataset.eventChoice)); return; }
+    if (target.dataset.forgeNode) { forgeAtNode(target.dataset.forgeNode); return; }
+    if (target.id === 'forgeLeave') { closeForgeNode(); return; }
+    if (target.id === 'blackMarketClose') { closeBlackMarket(); return; }
+    if (target.dataset.blackmarketBuy !== undefined) { buyBlackMarketGood(Number(target.dataset.blackmarketBuy)); return; }
+    if (target.dataset.shopCollectible !== undefined) { buyCollectibleFromShop(Number(target.dataset.shopCollectible)); return; }
     if (target.id === 'shopClose') { closeShop(); return; }
     if (target.id === 'shopReroll') {
       const d = state.dive, site = d && d.sites.find(s => s.id === state.shopSiteId); if (!site) return;
@@ -8017,17 +10121,15 @@ function bindOverlayClicks() {
       const cost = free ? 0 : refreshPrice();
       if (!free && !spendBeans(cost)) { showToast(`潮贝不足 · 刷新需要 ${cost}`); return; }
       if (free) site.shopFreeUsed = true;
-      const fresh = rollBoons(3).map(c => ({ id:c.id, sold:false, black:false }));
-      const black = (site.shopStock || []).filter(x => x.black);
-      const gold = v6ShopGoldCard(black.map(x => x.id));
-      fresh.push({ id:gold.id, sold:false, black:false });
-      site.shopStock = fresh.concat(black);
+      const fresh = v8RollShopCards(4 + Math.min(2, gunN('caravan'))).map(c => ({ id:c.id, sold:false, black:false }));
+      site.shopStock = fresh;
       Sound.reward(); renderShop(); saveRunDiveFromShop(); return;
     }
     if (target.dataset.shopBuy !== undefined) {
       const d = state.dive, site = d && d.sites.find(s => s.id === state.shopSiteId); if (!site) return;
       const it = (site.shopStock || [])[Number(target.dataset.shopBuy)]; if (!it || it.sold) return;
       const b = GUNNER_BY_ID[it.id]; if (!b) return;
+      if (gunN(b.id) > 0) { showToast(`本局已持有「${b.name}」· 每张潮印一局只拿一次`); renderShop(); return; }
       const price = ceilCurrency((it.black ? 95 : (b.tier === 0 ? 14 : 30)) * shopPriceMod());
       if (!spendBeans(price)) { showToast(`潮贝不足 · 需要 ${price}`); return; }
       const shellsongBefore = gunN('shellsong');
@@ -8045,6 +10147,7 @@ function bindOverlayClicks() {
     }
     if (target.id === 'btnStart') { startRun(); return; }
     if (target.id === 'btnStartDive') { startDiveRun(); return; }
+    if (target.id === 'btnStartBlade' || target.dataset.diveWeapon === 'blade') { startDiveRun({ weapon: 'blade' }); return; }
     if (target.id === 'btnContinueDive') { continueDive(); return; }
     if (target.id === 'btnDiveNew') { requestFreshDive(); return; }
     if (target.id === 'btnDiveResume') { closeDivePause(); return; }
@@ -8084,9 +10187,9 @@ window.addEventListener('keydown', e => {
   }
   if (state.scene === 'dive') {
     if (state.divePaused) { if (code === 'Escape' || code === 'KeyP' || act === 'pause') { e.preventDefault(); closeDivePause(); } return; }
-    // 商船主动登船：只有站在潮汐商船的触发圈里，Enter 才会打开货栈。
-    if (code === 'Enter' || code === 'NumpadEnter') {
-      const ns = diveFx.near && diveFx.near.site && diveFx.near.site.kind === 'shop' && diveFx.near.site.id === diveFx.nearShopId ? diveFx.near.site : null;
+    // 商船与黑市主动交互：站在触发圈里按 F（或 Enter 兼容）才会进入。
+    if (code === 'Enter' || code === 'NumpadEnter' || act === 'shop') {
+      const ns = diveFx.near && diveFx.near.site && (diveFx.near.site.kind === 'shop' || diveFx.near.site.kind === 'blackmarket') && diveFx.near.site.id === diveFx.nearShopId ? diveFx.near.site : null;
       if (ns && !ns.cleared) { e.preventDefault(); if (triggerDiveSite(ns)) return; }
     }
     if (act || ['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(code)) e.preventDefault();
@@ -8106,7 +10209,7 @@ window.addEventListener('keydown', e => {
     const m = state.map; if (!m) return;
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) e.preventDefault();
     if (m.pending) { if (/^(Digit|Numpad)[12]$/.test(code)) applyMapOption(Number(code.slice(-1)) - 1); return; }
-    if (code === 'KeyF') { e.preventDefault(); toggleSonar(); return; }
+    if (actionForCode(code) === 'sonar' || code === 'KeyF') { e.preventDefault(); toggleSonar(); return; }
     if (state.sonarMode) { if (code === 'Escape') { e.preventDefault(); state.sonarMode = false; renderMap(); } return; }
     const dir = { KeyW: [-1, 0], ArrowUp: [-1, 0], KeyS: [1, 0], ArrowDown: [1, 0], KeyA: [0, -1], ArrowLeft: [0, -1], KeyD: [0, 1], ArrowRight: [0, 1] }[code];
     if (!dir) return;
@@ -8117,6 +10220,18 @@ window.addEventListener('keydown', e => {
   }
   if (state.scene === 'reward') {
     if (['Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3'].includes(code)) { e.preventDefault(); chooseReward(Number(code.slice(-1)) - 1); }
+    return;
+  }
+  if (state.scene === 'nodePick') {
+    if (['Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3'].includes(code)) { e.preventDefault(); const i = Number(code.slice(-1)) - 1; if (state.nodeChoices && state.nodeChoices[i]) chooseNextFloorNode(state.nodeChoices[i]); }
+    return;
+  }
+  if (state.scene === 'event') {
+    if (['Digit1', 'Digit2', 'Digit3', 'Numpad1', 'Numpad2', 'Numpad3'].includes(code)) { e.preventDefault(); chooseEventOption(Number(code.slice(-1)) - 1); }
+    return;
+  }
+  if (state.scene === 'forge') {
+    if (code === 'Escape' || code === 'Enter') { e.preventDefault(); closeForgeNode(); }
     return;
   }
   if (state.scene === 'victory' || state.scene === 'gameover') {
@@ -8281,7 +10396,7 @@ const divePromptBtn = $('divePrompt');
 if (divePromptBtn) divePromptBtn.addEventListener('click', () => {
   const near = diveFx.near;
   if (state.scene !== 'dive' || state.divePaused) return;
-  if (near && near.site.kind === 'shop' && near.site.id === diveFx.nearShopId) { Sound.init(); triggerDiveSite(near.site); }
+  if (near && (near.site.kind === 'shop' || near.site.kind === 'blackmarket') && near.site.id === diveFx.nearShopId) { Sound.init(); triggerDiveSite(near.site); }
 });
 
 /* ───────────────────────────── 启动与主循环 ───────────────────────────── */
@@ -8295,6 +10410,7 @@ function frame(now) {
   const inDive = state.scene === 'dive' && state.mode === 'dive' && (!state.divePaused || state.touchEditing);
   if (document.body.classList.contains('touch-playing') !== inCombat) document.body.classList.toggle('touch-playing', inCombat);
   if (document.body.classList.contains('touch-diving') !== inDive) document.body.classList.toggle('touch-diving', inDive);
+  Sound.setMusicMode(state.scene === 'shop' ? 'shop' : 'abyss');
   update(dt);
   if (inCombat) updateHud();
   render();
@@ -8308,15 +10424,25 @@ const V6_ACTIONS = [
   {id:'moveUp',name:'向上移动',def:'KeyW'}, {id:'moveDown',name:'向下移动',def:'KeyS'},
   {id:'moveLeft',name:'向左移动',def:'KeyA'}, {id:'moveRight',name:'向右移动',def:'KeyD'},
   {id:'attack',name:'瞄准 / 普通攻击',def:'Mouse0'}, {id:'dash',name:'闪避',def:'Space'},
-  {id:'sonar',name:'潮汐声呐',def:'KeyF'}, {id:'switchWeapon',name:'切换武器',def:'KeyQ'},
-  {id:'song',name:'白鲸之歌',def:'KeyE'}, {id:'spout',name:'喷潮',def:'KeyR'},
-  {id:'pause',name:'暂停',def:'Escape'},
+  {id:'sonar',name:'潮汐声呐',def:'KeyE'}, {id:'shop',name:'登船 / 进入市场',def:'KeyF'},
+  {id:'switchWeapon',name:'切换武器（经典）',def:'KeyX'}, {id:'song',name:'白鲸之歌',def:'KeyQ'},
+  {id:'spout',name:'喷潮',def:'KeyR'}, {id:'pause',name:'暂停',def:'Escape'},
 ];
 const V6_DEFAULT_BINDINGS = Object.fromEntries(V6_ACTIONS.map(a=>[a.id,a.def]));
 let v6Bindings = { ...V6_DEFAULT_BINDINGS };
 let v6TouchLayout = {};
 try { const b = readJSON(V6_INPUT_KEY, null); if (b && typeof b === 'object') for (const a of V6_ACTIONS) if (typeof b[a.id] === 'string') v6Bindings[a.id] = b[a.id]; } catch (_) {}
 try { const t = readJSON(V6_LAYOUT_KEY, null); if (t && typeof t === 'object') v6TouchLayout = t; } catch (_) {}
+/* v8 默认键位迁移：旧版 v2 默认的 F=声呐 / E=歌 / Q=切武器自动换到新默认；玩家自己改过的键位尽量保留。 */
+try {
+  const legacyDefaults = { sonar:'KeyF', song:'KeyE', switchWeapon:'KeyQ' };
+  let migrated = false;
+  if (v6Bindings.sonar === legacyDefaults.sonar) { v6Bindings.sonar = 'KeyE'; migrated = true; }
+  if (v6Bindings.song === legacyDefaults.song) { v6Bindings.song = 'KeyQ'; migrated = true; }
+  if (v6Bindings.switchWeapon === legacyDefaults.switchWeapon) { v6Bindings.switchWeapon = 'KeyX'; migrated = true; }
+  if (!v6Bindings.shop) v6Bindings.shop = 'KeyF';
+  if (migrated) saveBindings();
+} catch (_) {}
 function saveBindings() { writeJSON(V6_INPUT_KEY, v6Bindings); }
 function keyDisplay(code) {
   if (!code) return '—';
@@ -8439,7 +10565,7 @@ function resetMetaTree() {
   state.metaGlow = ceilCurrency(state.metaGlow) + refund;
   saveTideMeta(); recomputeGunner(); renderMenu(); showToast(`技能树已免费重置，退还 ${refund} 潮辉`); return true;
 }
-function modeIsActive() { return ['dive','playing','reward','shop','pause','routePick'].includes(state.scene); }
+function modeIsActive() { return ['dive','playing','reward','shop','pause','routePick','nodePick','event','forge'].includes(state.scene); }
 function glowForRun(victory) {
   const score = (state.scoreItems || 0) + (state.scoreEnemies || 0) + (state.scoreResolved || 0);
   const diff = clamp(Math.round(state.tideDifficulty || 1), 1, 10);
@@ -8465,18 +10591,31 @@ function cardTierValue(tier) { return tier === 2 ? 35 : tier === 1 ? 14 : 6; }
 function grantGunnerCard(id, opts = {}) {
   const c = GUNNER_BY_ID[id]; if (!c) return false;
   const cur = gunN(id);
+  if (!opts.forge && !opts.allowStack) {
+    if (cur > 0) return false;
+    if (!v7CardAllowed(c)) return false;
+  }
   player.upgrades[id] = cur + 1;
   state.scoreItems = (state.scoreItems || 0) + cardTierValue(c.tier);
   if (opts.recompute !== false) recomputeStats();
+  if (gunnerMode && cur === 0 && v7HasCol('twinbell')) addBeans(20, { noBonus: true });
   return true;
 }
 function shopPriceMod() {
   const n = gunN, m = metaLevel('t_price');
-  return Math.max(.35, 1 - .07 * n('merchantmark') - .03 * n('haggle') - .10 * n('caravan') - .03 * m);
+  return Math.max(.2, (1 - .07 * n('merchantmark') - .03 * n('haggle') - .10 * n('caravan') - .03 * m) * (1 - .15 * v7ColBonus('pipe')) * (v8HasCurse('fee') ? 1.15 : 1));
 }
-function refreshPriceMod() { const m = metaLevel('t_refresh'); return Math.max(.3, 1 - .07 * gunN('merchantmark') - .03 * gunN('haggle') - .10 * gunN('caravan') - .10 * m); }
+function refreshPriceMod() { const m = metaLevel('t_refresh'); return Math.max(.2, (1 - .07 * gunN('merchantmark') - .03 * gunN('haggle') - .10 * gunN('caravan') - .10 * m) * (1 - .15 * v7ColBonus('pipe')) * (v8HasCurse('fee') ? 1.15 : 1)); }
 function forgePrice(tier, level) { return ceilCurrency((tier === 0 ? 9 : tier === 1 ? 17 : 28) * (level + 1) * shopPriceMod()); }
 function refreshPrice() { return Math.max(1, ceilCurrency(4 * refreshPriceMod())); }
+/** 独立淬炼：不限层数，仅给已经拥有的潮印 +1 层。 */
+function forgeGunnerCard(id) {
+  const c = GUNNER_BY_ID[id]; if (!c || gunN(id) <= 0) return false;
+  return grantGunnerCard(id, { forge: true });
+}
+function v7UnforgeableCount() {
+  return GUNNER_CARDS.filter(c => v7CardAllowed(c) && gunN(c.id) <= 0).length;
+}
 
 // 调试接口：仅用于本地自动化试玩 / 数值核对
 window.__tide = {
@@ -8510,6 +10649,9 @@ window.__tide = {
   abyssMapImage, decorLayer, generateDiveDecor, ensureDiveDecor,
   get abyssDecorLayers() { return adecor.layers; },
   get abyssBgmArt() { return ABYSS_BGM_ART; }, get abyssBgm() { return Sound.music; },
+  get shopBgmArt() { return SHOP_BGM_ART; }, get shopBgm() { return Sound.shopMusic; }, get musicMode() { return Sound.mode; },
+  get merchantArt() { return MERCHANT_ART; }, get merchantImage() { return merchantState.img; }, get merchantImageState() { return merchantState; }, get merchantImageReady() { return merchantReady(); },
+  drawShopMerchantNode,
   DIVE_COMBAT_TUNING, diveEnemyScales, DIVE_DEPTH_PLANS, diveDepthPlan, DIVE_LAYOUT_ANCHORS, DIVE_BOSS_ANCHOR_GAP,
   CRAB_KIT, crabActive, crabFieldAt, crabStartSlam, crabSlamImpact, crabGrabPath, crabBezier, startCrabGrip, crabEndGrab, attemptCrabStruggle,
   get cameraFx() { return cameraFx; },
@@ -8529,6 +10671,20 @@ window.__tide = {
   gunHitEnemy, v6ChainDamage, v6ApplyBurn, v6WarbannerBlast, updateV6Hazards, refreshDiveDashTouch,
   chooseChapterRoute, openChapterChoice, rollV5Affixes, v5AffixWeight, v5AffixCounts, metaNode, closeDivePause,
   gunN, grantGunnerCard, updateDiveUi, renderEnd, v6CampWaveCombatAlive,
+  V7_COLLECTIBLES, V7_NODE_META, V7_WEAPON_META: (typeof V7_WEAPON_META !== 'undefined' ? V7_WEAPON_META : null),
+  openNodeChoice, chooseNextFloorNode, openEventSite, chooseEventOption, renderEventScreen,
+  openForgeAt, renderForgeScreen, forgeAtNode, closeForgeNode, forgeGunnerCard,
+  grantCollectible, v7HasCol, v7ColBonus, v7CardAllowed, v7UnforgeableCount, sonarCap,
+  doBladeAttack, get v7Zones() { return v7Zones; }, get v7Waves() { return v7Waves; }, get v7Delayed() { return v7Delayed; },
+  get v7ArtReady() { return !!(v7Art.pearlgun && v7Art.coralblade && v7Art.slash && v7Art.sharkHead && v7Art.sharkChest && v7Art.sharkTail); },
+  get v8ArtReady() { return !!(v8Art.merchant && v8Art.collector && v8Art.blackmarket && v8Art.den && v8Art.pearlgun && v8Art.coralblade && v8Art.horner.every(Boolean) && v8Art.vice.every(Boolean) && v8Art.shark.length >= 12 && v8Art.shark.every(Boolean)); },
+  get v8Art() { return v8Art; },
+  V8_DIFF_DEBUFFS, V8_CURSES, V8_CURSE_BY_ID, V8_BLACK_GOODS, V8_NEW_ENEMY_TYPES: ['reefturtle','barnacle','thunderloach','crownstar','spinedray','inksquid'], DIVE_TYPE_POOLS,
+  v8DiffDebuffs, v8HasDiffDebuff, v8HasCurse, v8CurseCount, v8GoldMul, v8RollShopCards,
+  buyCollectibleFromShop, openBlackMarket, closeBlackMarket, renderBlackMarketScreen, buyBlackMarketGood, v8EnsureBlackStock,
+  get v8Strikes() { return v8Strikes; },
+  v8UpdateAuras, v8SpawnStrike, v8UpdateStrikes, v8DistSeg, diveTypeFor, v8EnemyActive,
+  v7UpdateBladeFx,
 };
 
 resetPlayer();
